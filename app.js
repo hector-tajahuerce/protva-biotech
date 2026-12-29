@@ -1363,6 +1363,16 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const heroVideo = $('#hero-video');
+    if (heroVideo) {
+      const revealVideo = () => heroVideo.classList.add('is-ready');
+      if (heroVideo.readyState >= 2) {
+        revealVideo();
+      } else {
+        heroVideo.addEventListener('loadeddata', revealVideo, { once: true });
+        heroVideo.addEventListener('canplay', revealVideo, { once: true });
+      }
+    }
     renderAll();
     bindEvents();
   });
