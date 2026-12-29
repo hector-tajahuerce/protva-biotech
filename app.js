@@ -246,7 +246,7 @@
      ------------------------------------------------------------------- */
   const STUDIES = {
     alpha: {
-      img: 'assets/images/product-vial.jpg',
+      img: 'assets/images/alpha-therapy-petct.jpg',
       code: { en: 'PB-225Ac-HER2 · PHASE III', ru: 'PB-225Ac-HER2 · ФАЗА III' },
       stat: { en: 't½ 9.92 d', ru: 't½ 9,92 дн.' },
       title: { en: 'Targeted Alpha-Therapy for Solid Tumors', ru: 'Таргетная альфа-терапия солидных опухолей' },
