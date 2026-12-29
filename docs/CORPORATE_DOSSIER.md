@@ -1,6 +1,6 @@
-# АО «ПротонБио» / ProtonBio JSC — Complete Corporate Dossier
+# АО «Протва Биотех» / Protva Biotech JSC — Complete Corporate Dossier
 
-> **Notice:** ProtonBio JSC (АО «ПротонБио») is a comprehensive **concept & demonstration pharmaceutical company** created as a fully integrated architectural, operational, regulatory, and digital design benchmark anchored in real-world scientific infrastructure characteristics of Óbninsk, Kaluga Region, Russia. All registration identifiers, clinical approvals, financial figures, and executive biographies are illustrative prototype data.
+> **Notice:** Protva Biotech JSC (АО «Протва Биотех») is a comprehensive **concept & demonstration pharmaceutical company** created as a fully integrated architectural, operational, regulatory, and digital design benchmark anchored in real-world scientific infrastructure characteristics of Óbninsk, Kaluga Region, Russia. All registration identifiers, clinical approvals, financial figures, and executive biographies are illustrative prototype data.
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Attribute | English | Русский |
 | :--- | :--- | :--- |
-| **Legal Form & Name** | ProtonBio Joint-Stock Company (`ProtonBio JSC`) | Акционерное общество «ПротонБио» (`АО «ПротонБио»`) |
+| **Legal Form & Name** | Protva Biotech Joint-Stock Company (`Protva Biotech JSC`) | Акционерное общество «Протва Биотех» (`АО «Протва Биотех»`) |
 | **Founded** | 2019 (Phase II Campus commissioned 2024) | 2019 г. (вторая очередь комплекса — 2024 г.) |
 | **Headquarters** | 139 Lenina Ave, Bldg. A–D, Obninsk, Kaluga Region, 249035, Russia | Россия, 249035, Калужская область, г. Обнинск, пр-кт Ленина, стр. 139 |
 | **Coordinates** | `55.1078° N, 36.6054° E` (First Science City) | `55.1078° с.ш., 36.6054° в.д.` (Первый наукоград России) |
@@ -132,7 +132,7 @@ flowchart LR
     S2 --> S3["3. ISO 5 Isolator\nSterile Fill-Finish"]
     S3 --> S4["4. Analytical QC & QP\nIndependent Batch Release"]
     S4 --> S5["5. Shielded Cold-Chain\nDispatch (< 4h Moscow / 14h RF)"]
-    S5 --> S6["6. Hospital Verification\nvia ProtonBio Clinical App"]
+    S5 --> S6["6. Hospital Verification\nvia Protva Biotech Clinical App"]
 ```
 
 - **Target SLA:** `99.4%` on-time cold-chain arrival (illustrative operational target; measured per calibrated dose arriving inside its half-life activity window).
@@ -145,7 +145,7 @@ flowchart LR
 
 1. **Public Bilingual Corporate Platform (`EN` / `РУ`):** Full architectural presentation, interactive Óbninsk campus map, filterable R&D pipeline, interactive 642-FTE org chart, and direct physician access.
 2. **Physician & Partner Portal (Web):** Zero-friction batch lookup, cold-chain certificate verification (no silent timeouts; clear retry/unknown-state handling), and Lean UX clinical-trial workflow tracking.
-3. **ProtonBio Clinical Companion (iOS Native Concept — HIG-Aligned):** Native Liquid Glass tab bar, Dynamic Type support, semantic Light/Dark adaptation, accessible `44×44 pt` minimum targets, FaceID-gated batch release sign-off, and ethical adherence reminders without guilt or manipulative streaks.
+3. **Protva Biotech Clinical Companion (iOS Native Concept — HIG-Aligned):** Native Liquid Glass tab bar, Dynamic Type support, semantic Light/Dark adaptation, accessible `44×44 pt` minimum targets, FaceID-gated batch release sign-off, and ethical adherence reminders without guilt or manipulative streaks.
 
 ---
 

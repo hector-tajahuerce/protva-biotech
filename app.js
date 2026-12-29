@@ -1,13 +1,13 @@
 /* =====================================================================
-   ProtonBio JSC (АО «ПротонБио») — Interactive EN/RU Web Application
+   Protva Biotech JSC (АО «Протва Биотех») — Interactive EN/RU Web Application
    Zero external dependencies · WCAG AA · Full Cyrillic/Latin parity
    ===================================================================== */
 
 (() => {
   'use strict';
 
-  const STORAGE_KEY_LANG = 'protonbio_lang';
-  const STORAGE_KEY_ALERTS = 'protonbio_alerts_enabled';
+  const STORAGE_KEY_LANG = 'Protva Biotech_lang';
+  const STORAGE_KEY_ALERTS = 'Protva Biotech_alerts_enabled';
 
   let currentLang = localStorage.getItem(STORAGE_KEY_LANG) === 'ru' ? 'ru' : 'en';
   let currentWing = 'A';
@@ -25,16 +25,16 @@
      ------------------------------------------------------------------- */
   const I18N = {
     en: {
-      title: 'ProtonBio — Obninsk Radiopharmaceuticals & Biologics',
+      title: 'Protva Biotech — Obninsk Radiopharmaceuticals & Biologics',
       'nav.skip': 'Skip to main content',
-      'brand.name': 'ProtonBio',
+      'brand.name': 'Protva Biotech',
       'nav.campus': 'Obninsk',
       'nav.pipeline': 'Pipeline',
       'nav.org': 'Organization',
       'nav.facilities': 'Manufacturing',
       'nav.portal': 'Clinical Portal',
       'nav.ux': 'Research',
-      'hero.kicker': 'AO «ProtonBio» · Obninsk Science City',
+      'hero.kicker': 'AO «Protva Biotech» · Obninsk Science City',
       'hero.title': 'Precision isotopes.<br>Engineered for oncology.',
       'hero.subtitle': 'Radiopharmaceutical synthesis, ISO Class 5 sterile biologics, and decay-calibrated delivery to oncology clinics in under four hours.',
       'hero.ctaPrimary': 'Explore pipeline →',
@@ -188,8 +188,8 @@
       'footer.col2': 'Documentation',
       'footer.dossier': 'Corporate Dossier (MD)',
       'footer.audit': '11-Skill UX Audit (MD)',
-      'footer.legal': '© 2026 ProtonBio JSC (АО «ПротонБио»). Illustrative concept & architectural demonstration dossier — registration IDs and clinical approvals are prototype figures.',
-      'search.title': 'Search ProtonBio',
+      'footer.legal': '© 2026 Protva Biotech JSC (АО «Протва Биотех»). Illustrative concept & architectural demonstration dossier — registration IDs and clinical approvals are prototype figures.',
+      'search.title': 'Search Protva Biotech',
       'search.label': 'Search compounds, departments, or buildings',
       'search.ph': 'e.g. PSMA, Cyclotron, Morozova, Building C…',
       'search.empty': 'No matches found. Try "PSMA", "QP", or "Wing B".',
@@ -203,16 +203,16 @@
       'res.formula': 'Calculated via exponential decay A(t) = A₀ · 2^(−t/t½) from calibration reference.'
     },
     ru: {
-      title: 'ПротонБио — Радиофармацевтика и биопрепараты, Обнинск',
+      title: 'Протва Биотех — Радиофармацевтика и биопрепараты, Обнинск',
       'nav.skip': 'Перейти к основному содержимому',
-      'brand.name': 'ПротонБио',
+      'brand.name': 'Протва Биотех',
       'nav.campus': 'Обнинск',
       'nav.pipeline': 'Портфель',
       'nav.org': 'Структура',
       'nav.facilities': 'Производство',
       'nav.portal': 'Портал клиники',
       'nav.ux': 'Исследования',
-      'hero.kicker': 'АО «ПротонБио» · Наукоград Обнинск',
+      'hero.kicker': 'АО «Протва Биотех» · Наукоград Обнинск',
       'hero.title': 'Точные изотопы.<br>Для онкологии.',
       'hero.subtitle': 'Синтез радиофармпрепаратов, стерильный розлив ISO класс 5 и калиброванная доставка в онкоцентры менее чем за 4 часа.',
       'hero.ctaPrimary': 'Открыть портфель →',
@@ -366,8 +366,8 @@
       'footer.col2': 'Документация',
       'footer.dossier': 'Корпоративное досье (MD)',
       'footer.audit': 'Аудит 11 UX-скиллов (MD)',
-      'footer.legal': '© 2026 АО «ПротонБио». Иллюстративный концепт и демонстрационное досье — идентификаторы и клинические статусы являются прототипными данными.',
-      'search.title': 'Поиск по ПротонБио',
+      'footer.legal': '© 2026 АО «Протва Биотех». Иллюстративный концепт и демонстрационное досье — идентификаторы и клинические статусы являются прототипными данными.',
+      'search.title': 'Поиск по Протва Биотех',
       'search.label': 'Поиск препаратов, подразделений или корпусов',
       'search.ph': 'Например: PSMA, Циклотрон, Морозова, Корпус C…',
       'search.empty': 'Совпадений нет. Попробуйте «PSMA», «QP» или «Корпус B».',

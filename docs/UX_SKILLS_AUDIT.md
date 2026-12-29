@@ -1,6 +1,6 @@
-# ProtonBio (АО «ПротонБио») — Complete 11-Skill UX & Product Design Audit
+# Protva Biotech (АО «Протва Биотех») — Complete 11-Skill UX & Product Design Audit
 
-This document maps **every single one of the 11 installed `ux-design` skills** to concrete, verifiable engineering and product decisions implemented inside the ProtonBio bilingual web platform, clinical companion app, and corporate blueprint.
+This document maps **every single one of the 11 installed `ux-design` skills** to concrete, verifiable engineering and product decisions implemented inside the Protva Biotech bilingual web platform, clinical companion app, and corporate blueprint.
 
 ---
 
@@ -14,7 +14,7 @@ This document maps **every single one of the 11 installed `ux-design` skills** t
 | 4 | **`design-everyday-things`** | Navigation, Org Chart, Batch Lookup Form | Narrow **Gulfs of Execution & Evaluation**: clear perceived affordances (raised interactive buttons, pointer/hover/focus states), natural mapping (campus map buttons mirror wing positions A–D; org chart matches hierarchy), constraints (valid batch ID formatting, never silent mutation), immediate visible feedback, undo-safe filter reset. | 10 / 10 |
 | 5 | **`ux-heuristics`** | Site Architecture & Forms | **Trunk Test** passed (persistent brand logo, clear active nav highlighting, bilingual EN/RU switch always visible, global search/jump filter for pipeline & org units), Krug's *"Get Rid of Half the Words"* crisp clinical copy, inline error messages saying *what went wrong + how to fix* while preserving user input, zero dark patterns. | 10 / 10 |
 | 6 | **`microinteractions`** | Every Button, Filter, Toggle, Batch Check, Toast | Dan Saffer's 4-part structure (**Trigger → Rules → Feedback → Loops & Modes**): distinct states (`default`, `hover`, `active`, `focus-visible`, `loading`, `done`, `refused`, `no-answer/timeout`), sub-100ms tactile response, honest deterministic state transitions (distinguishing *invalid format* from *timeout/unknown* in Batch Verifier demo), reversible filter Undo toast, signature isotope-decay status pulse (subtle, motion-safe). | 10 / 10 |
-| 7 | **`ios-hig-design`** | ProtonBio Clinical Companion iOS Preview | Interactive iPhone frame styled with **iOS 26 Liquid Glass** floating translucent tab bar (4 single-word tabs, zero hamburger menus), semantic Light/Dark appearance switch (`preferredColorScheme` preview), Dynamic Type preview toggle, `44×44 px` minimum touch targets, native grouped inset lists, crisp SF-style geometric vector icons, honest pre-permission priming copy for notifications. | 9.5 / 10 |
+| 7 | **`ios-hig-design`** | Protva Biotech Clinical Companion iOS Preview | Interactive iPhone frame styled with **iOS 26 Liquid Glass** floating translucent tab bar (4 single-word tabs, zero hamburger menus), semantic Light/Dark appearance switch (`preferredColorScheme` preview), Dynamic Type preview toggle, `44×44 px` minimum touch targets, native grouped inset lists, crisp SF-style geometric vector icons, honest pre-permission priming copy for notifications. | 9.5 / 10 |
 | 8 | **`hooked-ux`** | Physician Cold-Chain & Adherence Workflow | Ethical **Facilitator** position on the Manipulation Matrix (zero Dealer tactics, zero guilt streaks, zero artificial loss). Internal trigger: *clinical uncertainty before dose administration* → Dead-simple action: *1-tap batch verification* → Variable *useful* reward: *live decay-corrected MBq readout + updated hospital slot status* → Investment: *saved oncology center roster & preferred protocols* loading the next scheduled dispatch cleanly. | 10 / 10 |
 | 9 | **`improve-retention`** | Portal First-Run & Onboarding Flow | **Fogg B=MAP** engineering: optimizes **Ability** first (reduces friction via pre-filled sample batch codes, single-field starter step, smart defaults) instead of relying on motivation spikes; prompts tied exclusively to real clinical events (*"Batch PB-177-2641 cleared QP release"*), never *"We miss you!"*; immediate calm confirmation state (micro-celebration without blocking). | 10 / 10 |
 | 10 | **`lean-ux`** | Clinical UX Experiment Board | Interactive **Hypothesis & Experiment Canvas** inside the website & below: declared assumptions, testable hypotheses (`We believe [outcome] will happen if [persona] attains [benefit] with [feature]`), lowest-fidelity experiment types, pre-committed success criteria & decision rules, **outcome metrics** (not vanity opens), plus an explicitly **invalidated hypothesis** demonstrating real learning. | 10 / 10 |
@@ -45,7 +45,7 @@ This document maps **every single one of the 11 installed `ux-design` skills** t
 
 ### 3. Behavior Design (`B=MAP`) Bottleneck Analysis (`improve-retention`)
 
-| Ability Chain Link | Current Bottleneck Before Fix | Fix Engineered in ProtonBio |
+| Ability Chain Link | Current Bottleneck Before Fix | Fix Engineered in Protva Biotech |
 | :--- | :--- | :--- |
 | **Time** | Multi-page PDF login before seeing batch info | Instant 1-field starter lookup on Portal & iOS App |
 | **Mental Effort** | Converting raw reference MBq manually for elapsed time | Automatic decay-corrected calculation with formula transparency |
