@@ -8,18 +8,15 @@
   <link rel="icon" type="image/png" href="assets/images/logo-protva.png">
   <title>Protva Biotech — Obninsk Radiopharmaceuticals &amp; Biologics</title>
 
-  <!-- Clean Geometric Sans (Manrope: designed by Mikhail Sharanda, superb Cyrillic + Latin) + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="preload" as="image" href="assets/images/hq-obninsk-doc.jpg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
 
-  <!-- ==================== WHISPER-QUIET HEADER (CHAI / XAIRA STYLE) ==================== -->
+  <!-- ==================== WHISPER-QUIET HEADER ==================== -->
   <header class="site-header" id="site-header" role="banner">
     <div class="header-inner">
       <a href="#hero" class="brand" aria-label="Protva Biotech Home">
@@ -28,12 +25,12 @@
       </a>
 
       <nav class="primary-nav" id="primary-nav" aria-label="Primary">
-        <a href="#campus" class="nav-link" data-section="campus" data-i18n="nav.campus">Obninsk</a>
+        <a href="#innovation" class="nav-link" data-section="innovation" data-i18n="nav.innovation">Science</a>
         <a href="#pipeline" class="nav-link" data-section="pipeline" data-i18n="nav.pipeline">Pipeline</a>
         <a href="#organization" class="nav-link" data-section="organization" data-i18n="nav.org">Organization</a>
         <a href="#facilities" class="nav-link" data-section="facilities" data-i18n="nav.facilities">Manufacturing</a>
-        <a href="#portal" class="nav-link" data-section="portal" data-i18n="nav.portal">Clinical Portal</a>
-        <a href="#ux-lab" class="nav-link" data-section="ux-lab" data-i18n="nav.ux">Research</a>
+        <a href="#publications" class="nav-link" data-section="publications" data-i18n="nav.publications">Research</a>
+        <a href="story.html" class="nav-link" data-i18n="nav.story">Our Story</a>
       </nav>
 
       <div class="header-tools">
@@ -56,17 +53,17 @@
     </div>
 
     <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <a href="#campus" class="mobile-nav-link" data-i18n="nav.campus">Obninsk</a>
+      <a href="#innovation" class="mobile-nav-link" data-i18n="nav.innovation">Science</a>
       <a href="#pipeline" class="mobile-nav-link" data-i18n="nav.pipeline">Pipeline</a>
       <a href="#organization" class="mobile-nav-link" data-i18n="nav.org">Organization</a>
       <a href="#facilities" class="mobile-nav-link" data-i18n="nav.facilities">Manufacturing</a>
-      <a href="#portal" class="mobile-nav-link" data-i18n="nav.portal">Clinical Portal</a>
-      <a href="#ux-lab" class="mobile-nav-link" data-i18n="nav.ux">Research</a>
+      <a href="#publications" class="mobile-nav-link" data-i18n="nav.publications">Research</a>
+      <a href="story.html" class="mobile-nav-link" data-i18n="nav.story">Our Story</a>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- ==================== INSET FRAMED HERO (CHAI DISCOVERY STYLE) ==================== -->
+    <!-- ==================== INSET FRAMED VIDEO HERO (#9aaafe) ==================== -->
     <section class="hero-section" id="hero" aria-labelledby="hero-title">
       <div class="hero-frame">
         <video class="hero-img hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
@@ -85,40 +82,36 @@
             </p>
             <div class="hero-actions">
               <a href="#pipeline" class="ghost-btn ghost-btn-light" data-i18n="hero.ctaPrimary">Explore pipeline →</a>
-              <a href="#portal" class="text-link-light" data-i18n="hero.ctaSecondary">Verify batch dose</a>
+              <a href="story.html" class="text-link-light" data-i18n="hero.ctaSecondary">Our story</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 01 · MISSION & OBNINSK CAMPUS (XAIRA OPEN NEGATIVE SPACE) ==================== -->
-    <section class="editorial-section" id="campus" aria-labelledby="campus-title">
+    <!-- ==================== 01 · MISSION & SCIENTIFIC INNOVATION ==================== -->
+    <section class="editorial-section" id="innovation" aria-labelledby="innovation-title">
       <div class="container">
         <div class="editorial-split reveal-scroll">
           <div class="split-label">
             <span class="soft-dot" aria-hidden="true"></span>
-            <span class="eyebrow" data-i18n="campus.eyebrow">Our Campus</span>
+            <span class="eyebrow" data-i18n="innov.eyebrow">Our Science</span>
           </div>
           <div class="split-body">
-            <h2 class="statement-heading" id="campus-title">
-              <span data-i18n="campus.stmtStrong">Built in Russia's First Science City,</span>
-              <span class="muted-clause" data-i18n="campus.stmtMuted"> uniting cyclotron radiochemistry, sterile biologics, and four-hour cold-chain dispatch under one roof.</span>
+            <h2 class="statement-heading" id="innovation-title">
+              <span data-i18n="innov.stmtStrong">Built around precision radiochemistry,</span>
+              <span class="muted-clause" data-i18n="innov.stmtMuted"> turning short-lived isotopes and targeted biologics into calibrated oncology therapies.</span>
             </h2>
 
-            <!-- Borderless Typographic Metrics -->
-            <dl class="minimal-metrics">
+            <!-- 3 Clean Scientific Metrics (Campus Area removed) -->
+            <dl class="minimal-metrics minimal-metrics-3">
               <div>
-                <dd class="tabular"><span data-i18n="hero.m1Val">38,400</span> <span class="unit" data-i18n="hero.m2Unit">m²</span></dd>
-                <dt data-i18n="hero.m1Label">Campus area</dt>
+                <dd class="tabular">6</dd>
+                <dt data-i18n="hero.m1New">Oncology programs</dt>
               </div>
               <div>
-                <dd class="tabular">642 <span class="unit" data-i18n="hero.fte">FTE</span></dd>
-                <dt data-i18n="hero.m2Label">Specialists</dt>
-              </div>
-              <div>
-                <dd class="tabular">99.4<span class="unit">%</span></dd>
-                <dt data-i18n="hero.m3Label">On-time target</dt>
+                <dd class="tabular">24</dd>
+                <dt data-i18n="hero.m2New">Partner cancer centers</dt>
               </div>
               <div>
                 <dd class="tabular">&lt; 4 <span class="unit" data-i18n="hero.hrs">hrs</span></dd>
@@ -128,47 +121,47 @@
           </div>
         </div>
 
-        <!-- Clean Borderless Campus Explorer -->
+        <!-- Interactive Innovation & Studies Explorer (replaces BLDG A-D) -->
         <div class="campus-minimal reveal-scroll">
-          <div class="underline-tabs" role="tablist" aria-label="Campus Buildings">
-            <button type="button" role="tab" aria-selected="true" class="u-tab is-active" data-wing="A">
-              <span class="mono-micro" data-i18n="campus.wingA.code">BLDG A</span>
-              <span data-i18n="campus.wingA.title">HQ &amp; Translational R&amp;D</span>
+          <div class="underline-tabs" role="tablist" aria-label="Core Scientific Innovations">
+            <button type="button" role="tab" aria-selected="true" class="u-tab is-active" data-study="alpha">
+              <span class="mono-micro">01</span>
+              <span data-i18n="innov.t1">Targeted Alpha-Therapy</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" class="u-tab" data-wing="B">
-              <span class="mono-micro" data-i18n="campus.wingB.code">BLDG B</span>
-              <span data-i18n="campus.wingB.title">Cyclotron &amp; Hot-Cells</span>
+            <button type="button" role="tab" aria-selected="false" class="u-tab" data-study="synthesis">
+              <span class="mono-micro">02</span>
+              <span data-i18n="innov.t2">Closed Cassette Synthesis</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" class="u-tab" data-wing="C">
-              <span class="mono-micro" data-i18n="campus.wingC.code">BLDG C</span>
-              <span data-i18n="campus.wingC.title">ISO 5 Fill-Finish</span>
+            <button type="button" role="tab" aria-selected="false" class="u-tab" data-study="bispecific">
+              <span class="mono-micro">03</span>
+              <span data-i18n="innov.t3">Bispecific Engineering</span>
             </button>
-            <button type="button" role="tab" aria-selected="false" class="u-tab" data-wing="D">
-              <span class="mono-micro" data-i18n="campus.wingD.code">BLDG D</span>
-              <span data-i18n="campus.wingD.title">QA/QC &amp; Cold Chain</span>
+            <button type="button" role="tab" aria-selected="false" class="u-tab" data-study="kinetics">
+              <span class="mono-micro">04</span>
+              <span data-i18n="innov.t4">Decay-Aware Delivery</span>
             </button>
           </div>
 
-          <div class="campus-stage" id="wing-detail" role="tabpanel" aria-live="polite">
+          <div class="campus-stage" id="study-detail" role="tabpanel" aria-live="polite">
             <figure class="clean-figure">
-              <img id="campus-active-img" src="assets/images/hq-obninsk-doc.jpg" alt="Protva Biotech concrete and dark aluminum pharmaceutical institute in Obninsk" class="clean-photo doc-grade">
+              <img id="study-active-img" src="assets/images/product-vial.jpg" alt="Sterile radioligand glass vial" class="clean-photo doc-grade">
               <figcaption class="clean-caption">
-                <span class="mono-micro" id="campus-active-code">BLDG A · 55.1078° N, 36.6054° E</span>
-                <span class="mono-micro tabular" id="campus-active-area">9,200 m²</span>
+                <span class="mono-micro" id="study-active-code">PB-225Ac-HER2 · PHASE III</span>
+                <span class="mono-micro tabular" id="study-active-stat">t½ 9.92 d</span>
               </figcaption>
             </figure>
 
             <div class="campus-stage-meta">
-              <h3 id="wing-detail-title">Building A — HQ &amp; Translational R&amp;D</h3>
-              <p id="wing-detail-desc"></p>
-              <dl class="inline-meta-list" id="wing-specs"></dl>
+              <h3 id="study-detail-title">Targeted Alpha-Therapy for Solid Tumors</h3>
+              <p id="study-detail-desc"></p>
+              <dl class="inline-meta-list" id="study-specs"></dl>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02 · PIPELINE (BORDERLESS HAIRLINE LIST + SOFT MIST BAND) ==================== -->
+    <!-- ==================== 02 · PIPELINE ==================== -->
     <section class="editorial-section section-mist" id="pipeline" aria-labelledby="pipeline-title">
       <div class="container">
         <div class="editorial-split reveal-scroll">
@@ -182,7 +175,6 @@
               <span class="muted-clause" data-i18n="pipe.stmtMuted"> from companion PET tracers to targeted alpha-therapy.</span>
             </h2>
 
-            <!-- Quiet Flagship Row (no heavy split box) -->
             <div class="flagship-strip">
               <img src="assets/images/product-vial.jpg" alt="Macro photograph of sterile oncology radioligand vial" class="flagship-thumb doc-grade" loading="lazy">
               <div class="flagship-copy">
@@ -198,7 +190,6 @@
               </div>
             </div>
 
-            <!-- Quiet Filter Bar -->
             <div class="quiet-controls" role="region" aria-label="Pipeline Filters">
               <div class="quiet-filters" role="group" aria-label="Filter by stage">
                 <button type="button" class="q-filter is-active" data-stage="all" aria-pressed="true" data-i18n="pipe.fAll">All (6)</button>
@@ -213,7 +204,6 @@
               </label>
             </div>
 
-            <!-- Borderless Hairline Pipeline Table -->
             <div class="table-wrap">
               <table class="hairline-table" id="pipeline-table">
                 <thead>
@@ -238,7 +228,7 @@
       </div>
     </section>
 
-    <!-- ==================== 03 · LEADERSHIP & 642 FTE ORGANIGRAMA (BOXLESS HAIRLINES) ==================== -->
+    <!-- ==================== 03 · ORGANIZATION (CLEAN EXPANDABLE DIRECTORY, NO PHOTOS) ==================== -->
     <section class="editorial-section" id="organization" aria-labelledby="org-title">
       <div class="container">
         <div class="editorial-split reveal-scroll">
@@ -247,51 +237,28 @@
             <span class="eyebrow" data-i18n="org.eyebrow">Organization</span>
           </div>
           <div class="split-body">
-            <div class="leader-row">
-              <figure class="portrait-minimal">
-                <img src="assets/images/cso-bw-portrait.jpg" alt="Black-and-white 35mm portrait of Prof. Elena Morozova, Chief Scientific Officer" loading="lazy">
-                <figcaption class="mono-micro" data-i18n="org.csoCaption">Prof. Elena Morozova, DSc · CSO</figcaption>
-              </figure>
-              <div>
-                <h2 class="statement-heading" id="org-title">
-                  <span data-i18n="org.stmtStrong">642 specialists organized around</span>
-                  <span class="muted-clause" data-i18n="org.stmtMuted"> independent quality release and radiation safety veto authority.</span>
-                </h2>
-                <p class="body-prose" data-i18n="org.lead">
-                  Both the Qualified Person (QP) and Radiation Safety Director can halt manufacturing or batch release independently of commercial schedules. Select any directorate below to inspect sub-units.
-                </p>
-              </div>
+            <h2 class="statement-heading" id="org-title">
+              <span data-i18n="org.stmtStrong">642 specialists structured around</span>
+              <span class="muted-clause" data-i18n="org.stmtMuted"> independent quality release and radiation safety veto authority.</span>
+            </h2>
+            <p class="body-prose" data-i18n="org.lead">
+              Both the Qualified Person (QP) and Radiation Safety Director can halt manufacturing or batch release independently of commercial schedules. Select any division to expand its mandate and teams.
+            </p>
+
+            <!-- New Minimalist Expandable Directory -->
+            <div class="org-directory" id="org-directory" role="list">
+              <!-- Populated dynamically via app.js -->
             </div>
 
-            <!-- Minimalist Hairline Organigrama -->
-            <div class="org-minimal">
-              <div class="org-top-row">
-                <button type="button" class="org-item is-selected" data-dept="exec" aria-pressed="true">
-                  <span class="mono-micro" data-i18n="org.ceoRole">CEO · Executive Office</span>
-                  <strong data-i18n="org.ceoName">Dr. Alexey Voronov</strong>
-                  <span class="org-fte tabular">18 <span data-i18n="hero.fte">FTE</span></span>
-                </button>
-                <button type="button" class="org-item org-item-veto" data-dept="hse" aria-pressed="false">
-                  <span class="mono-micro" data-i18n="org.hseRole">Radiation Safety · Veto Line</span>
-                  <strong data-i18n="org.hseName">Andrei Petrov</strong>
-                  <span class="org-fte tabular" data-i18n="org.hseMeta">Independent · 12 FTE*</span>
-                </button>
-              </div>
-
-              <div class="org-grid-minimal" id="org-grid" role="group" aria-label="Directorates"></div>
-
-              <div class="org-detail-minimal" id="org-detail-panel" aria-live="polite"></div>
-
-              <p class="footnote" data-i18n="org.footnote">
-                * Radiation Safety &amp; HSE (12 FTE) is funded inside Corporate Support (38 FTE) with an independent veto line to the CEO. Exact headcount: 18 + 164 + 196 + 82 + 88 + 56 + 38 = 642 FTE.
-              </p>
-            </div>
+            <p class="footnote" data-i18n="org.footnote">
+              * Radiation Safety &amp; HSE (12 FTE) is funded inside Corporate Support (38 FTE) with an independent veto line to the CEO. Total headcount: 642 FTE.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04 · GMP MANUFACTURING (XAIRA OVERSIZED PASTEL NUMERALS) ==================== -->
+    <!-- ==================== 04 · MANUFACTURING ==================== -->
     <section class="editorial-section section-mist" id="facilities" aria-labelledby="fac-title">
       <div class="container">
         <div class="editorial-split reveal-scroll">
@@ -305,7 +272,6 @@
               <span class="muted-clause" data-i18n="fac.stmtMuted"> from cyclotron irradiation to calibrated clinical infusion.</span>
             </h2>
 
-            <!-- Xaira-style Numbered Editorial Rows (no boxes, generous negative space) -->
             <ol class="xaira-list">
               <li>
                 <span class="big-num num-1" aria-hidden="true">01</span>
@@ -337,19 +303,18 @@
               </li>
             </ol>
 
-            <!-- Clean Documentary Triptych (borderless photography) -->
             <div class="doc-triptych">
               <figure class="clean-figure">
-                <img src="assets/images/hotcell-doc.jpg" alt="Radiochemist operating mechanical manipulator arms through leaded glass hot-cell" class="clean-photo" loading="lazy">
-                <figcaption class="mono-micro" data-i18n="fac.tag1">Wing B · Hot-cell manipulators</figcaption>
+                <img src="assets/images/hotcell-doc.jpg" alt="Closed leaded-glass hot-cell synthesis manipulators" class="clean-photo" loading="lazy">
+                <figcaption class="mono-micro" data-i18n="fac.tag1">Hot-cell radiochemistry</figcaption>
               </figure>
               <figure class="clean-figure">
-                <img src="assets/images/cleanroom-lab.jpg" alt="Scientists working in ISO Class 5 sterile cleanroom" class="clean-photo doc-grade" loading="lazy">
-                <figcaption class="mono-micro" data-i18n="fac.tag2">Wing C · ISO Class 5 cleanroom</figcaption>
+                <img src="assets/images/cleanroom-lab.jpg" alt="ISO Class 5 sterile cleanroom manufacturing" class="clean-photo doc-grade" loading="lazy">
+                <figcaption class="mono-micro" data-i18n="fac.tag2">ISO Class 5 cleanroom</figcaption>
               </figure>
               <figure class="clean-figure">
-                <img src="assets/images/coldchain-dispatch.jpg" alt="Specialist preparing shielded Type-A cold-chain courier dispatch" class="clean-photo doc-grade" loading="lazy">
-                <figcaption class="mono-micro" data-i18n="fac.tag3">Wing D · Shielded Type-A dispatch</figcaption>
+                <img src="assets/images/coldchain-dispatch.jpg" alt="Shielded Type-A cold-chain dispatch" class="clean-photo doc-grade" loading="lazy">
+                <figcaption class="mono-micro" data-i18n="fac.tag3">Shielded Type-A dispatch</figcaption>
               </figure>
             </div>
           </div>
@@ -357,129 +322,37 @@
       </div>
     </section>
 
-    <!-- ==================== 05 · CLINICAL PORTAL & NATIVE iOS COMPANION ==================== -->
-    <section class="editorial-section" id="portal" aria-labelledby="portal-title">
+    <!-- ==================== 05 · PUBLICATIONS, RESEARCH & COLLABORATIONS (replaces portal/iOS) ==================== -->
+    <section class="editorial-section" id="publications" aria-labelledby="pub-title">
       <div class="container">
         <div class="editorial-split reveal-scroll">
           <div class="split-label">
             <span class="soft-dot" aria-hidden="true"></span>
-            <span class="eyebrow" data-i18n="portal.eyebrow">Clinical Portal</span>
+            <span class="eyebrow" data-i18n="pub.eyebrow">Research &amp; News</span>
           </div>
           <div class="split-body">
-            <h2 class="statement-heading" id="portal-title">
-              <span data-i18n="portal.stmtStrong">Verify any batch in one step,</span>
-              <span class="muted-clause" data-i18n="portal.stmtMuted"> with live decay math and native iOS clinical tools.</span>
+            <h2 class="statement-heading" id="pub-title">
+              <span data-i18n="pub.stmtStrong">Recent scientific notes,</span>
+              <span class="muted-clause" data-i18n="pub.stmtMuted"> clinical readouts, and oncology center collaborations.</span>
             </h2>
 
-            <div class="portal-minimal-grid">
-              <!-- Left: Borderless Batch Verifier -->
-              <div class="verifier-minimal">
-                <form id="batch-form" class="batch-form" novalidate>
-                  <label for="batch-input" class="mono-micro form-label" data-i18n="portal.inputLabel">Batch ID (e.g., PB-177-2641)</label>
-                  <div class="input-line">
-                    <input
-                      type="text"
-                      id="batch-input"
-                      name="batchId"
-                      class="minimal-input mono-code"
-                      placeholder="PB-177-2641"
-                      maxlength="14"
-                      autocomplete="off"
-                      spellcheck="false"
-                      aria-describedby="batch-error batch-hint"
-                    >
-                    <button type="submit" class="ghost-btn ghost-btn-dark" id="batch-submit-btn">
-                      <span class="btn-text" data-i18n="portal.checkBtn">Verify lot</span>
-                      <span class="btn-spinner" aria-hidden="true" hidden></span>
-                    </button>
-                  </div>
-                  <p class="form-hint" id="batch-hint" data-i18n="portal.hint">Select a sample code or simulate an offline timeout.</p>
-                  <p class="form-error" id="batch-error" role="alert" hidden></p>
-                </form>
-
-                <div class="sample-links" role="group" aria-label="Sample batch codes">
-                  <button type="button" class="sample-link" data-sample="PB-177-2641">PB-177-2641 (¹⁷⁷Lu)</button>
-                  <button type="button" class="sample-link" data-sample="PB-068-1904">PB-068-1904 (⁶⁸Ga)</button>
-                  <button type="button" class="sample-link" data-sample="PB-225-0812" data-i18n="portal.chipHold">PB-225-0812 (Hold)</button>
-                  <button type="button" class="sample-link" data-sample="TIMEOUT-TEST" data-i18n="portal.simTimeout">Simulate timeout</button>
-                </div>
-
-                <div class="batch-result-minimal" id="batch-result" aria-live="polite" hidden></div>
-
-                <div class="alert-row">
-                  <div>
-                    <strong data-i18n="portal.bayTitle">Event-only QP release alerts</strong>
-                    <span data-i18n="portal.baySub">Notifications only when a lot clears release — no streaks or reminders.</span>
-                  </div>
-                  <button type="button" class="ios-toggle" id="alert-toggle" role="switch" aria-checked="false" aria-label="Enable QP release alerts">
-                    <span class="ios-toggle-thumb" aria-hidden="true"></span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Right: Clean iOS HIG Companion -->
-              <div class="ios-minimal-wrap">
-                <div class="ios-controls" role="group" aria-label="iOS Preview Settings">
-                  <button type="button" class="q-filter" id="ios-theme-btn" aria-pressed="false" data-i18n="ios.darkMode">Dark Mode</button>
-                  <button type="button" class="q-filter" id="ios-type-btn" aria-pressed="false" data-i18n="ios.largeType">Larger Text</button>
-                </div>
-
-                <div class="iphone-frame" id="iphone-frame" data-ios-theme="light" data-ios-type="regular" aria-label="Protva Biotech Clinical Companion iOS app preview">
-                  <div class="iphone-status-bar" aria-hidden="true">
-                    <span class="tabular">09:41</span>
-                    <div class="dynamic-island"></div>
-                    <span>5G</span>
-                  </div>
-                  <div class="ios-screen" id="ios-screen"></div>
-                  <nav class="ios-tab-bar" role="tablist" aria-label="iOS App Tabs">
-                    <button type="button" role="tab" class="ios-tab is-active" data-ios-tab="today" aria-selected="true">
-                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
-                      <span data-i18n="ios.tabToday">Today</span>
-                    </button>
-                    <button type="button" role="tab" class="ios-tab" data-ios-tab="batches" aria-selected="false">
-                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
-                      <span data-i18n="ios.tabBatches">Lots</span>
-                    </button>
-                    <button type="button" role="tab" class="ios-tab" data-ios-tab="cold" aria-selected="false">
-                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0a3 3 0 100 6 3 3 0 000-6z"/><path d="M9 6h6"/></svg>
-                      <span data-i18n="ios.tabCold">Transit</span>
-                    </button>
-                    <button type="button" role="tab" class="ios-tab" data-ios-tab="alerts" aria-selected="false">
-                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-                      <span data-i18n="ios.tabAlerts">Alerts</span>
-                    </button>
-                  </nav>
-                  <div class="ios-home-indicator" aria-hidden="true"></div>
-                </div>
-              </div>
+            <div class="pub-list" id="pub-list">
+              <!-- Populated dynamically via app.js -->
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== 06 · LEAN UX RESEARCH & 11-SKILL INDEX ==================== -->
-    <section class="editorial-section section-mist" id="ux-lab" aria-labelledby="ux-title">
-      <div class="container">
-        <div class="editorial-split reveal-scroll">
-          <div class="split-label">
-            <span class="soft-dot" aria-hidden="true"></span>
-            <span class="eyebrow" data-i18n="ux.eyebrow">UX Research</span>
-          </div>
-          <div class="split-body">
-            <h2 class="statement-heading" id="ux-title">
-              <span data-i18n="ux.stmtStrong">Tested assumptions,</span>
-              <span class="muted-clause" data-i18n="ux.stmtMuted"> including features we invalidated and cut before launch.</span>
-            </h2>
-
-            <div class="exp-list" id="exp-grid"></div>
-
-            <div class="skills-footer-row">
-              <span class="mono-micro" data-i18n="ux.stripTitle">11 / 11 UX Frameworks Applied</span>
-              <p class="skills-inline-list">
-                top-design · refactoring-ui · web-typography · design-everyday-things · ux-heuristics · microinteractions · ios-hig-design · hooked-ux · improve-retention · lean-ux · steve-jobs-design-review
+            <div class="partner-strip">
+              <span class="mono-micro" data-i18n="pub.collabLabel">Collaborating Clinical &amp; Research Ecosystem</span>
+              <p class="partner-names" data-i18n="pub.collabNames">
+                Obninsk Medical Radiological Research Cluster · Kaluga Pharmaceutical Cluster · EAEU Oncology Trial Network · MEPhI Nuclear Medicine Faculty
               </p>
-              <a href="docs/UX_SKILLS_AUDIT.md" class="inline-arrow-link" data-i18n="ux.auditLink">Read complete 11-skill audit →</a>
+            </div>
+
+            <div class="contact-inline-row">
+              <div>
+                <h3 data-i18n="pub.ctaTitle">Clinical &amp; Research Partnerships</h3>
+                <p data-i18n="pub.ctaSub">For investigator-initiated trials, isotope supply agreements, or institutional inquiries.</p>
+              </div>
+              <a href="story.html" class="ghost-btn ghost-btn-dark" data-i18n="pub.ctaBtn">Read our story →</a>
             </div>
           </div>
         </div>
@@ -487,7 +360,7 @@
     </section>
   </main>
 
-  <!-- ==================== QUIET FOOTER ==================== -->
+  <!-- ==================== QUIET FOOTER WITH OFFICIAL LOGOS ==================== -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-grid">
       <div>
@@ -496,57 +369,56 @@
           <span class="brand-name" data-i18n="brand.name">Protva Biotech</span>
         </a>
         <p class="footer-address" data-i18n="footer.address">
-          139 Lenina Ave, Bldg. A–D · Obninsk, Kaluga Region, 249035, Russia<br>
+          139 Lenina Ave · Obninsk, Kaluga Region, 249035, Russia<br>
           55.1078° N, 36.6054° E · First Science City Cluster
         </p>
       </div>
 
       <div class="footer-links">
-        <a href="#campus" data-i18n="nav.campus">Obninsk</a>
+        <a href="#innovation" data-i18n="nav.innovation">Science</a>
         <a href="#pipeline" data-i18n="nav.pipeline">Pipeline</a>
         <a href="#organization" data-i18n="nav.org">Organization</a>
-        <a href="docs/CORPORATE_DOSSIER.md" data-i18n="footer.dossier">Corporate Dossier</a>
-        <a href="docs/UX_SKILLS_AUDIT.md" data-i18n="footer.audit">UX Audit</a>
+        <a href="story.html" data-i18n="nav.story">Our Story</a>
+        <a href="docs/CORPORATE_DOSSIER.md" data-i18n="footer.dossier">Dossier</a>
       </div>
     </div>
 
-    <!-- Institutional Co-Branding Strip (Illustrative layout per Kaluga Region / Moy Biznes / National Projects) -->
     <div class="container footer-institutions">
       <span class="mono-micro footer-inst-label" data-i18n="footer.instLabel">Institutional Support Layout (Concept Demo)</span>
       <div class="inst-row">
         <a href="https://admoblkaluga.ru" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="Government of Kaluga Region">
-          <img src="assets/images/logo-kaluga-crest.svg" alt="Official Coat of Arms of Kaluga Region" class="inst-logo inst-logo-crest" width="38" height="44" loading="lazy">
+          <img src="assets/images/logo-kaluga-crest.svg" alt="Official Coat of Arms of Kaluga Region" class="inst-logo" loading="lazy">
           <span class="inst-text">
             <strong data-i18n="footer.inst1Title">Правительство Калужской области</strong>
             <small data-i18n="footer.inst1Sub">admoblkaluga.ru · Regional authority</small>
           </span>
         </a>
 
-        <a href="https://mbkaluga.ru" target="_blank" rel="noopener noreferrer" class="inst-badge inst-badge-wordmark" aria-label="Moy Biznes Kaluga">
-          <img src="assets/images/logo-moy-biznes.svg" alt="Official Moy Biznes logo" class="inst-logo inst-logo-wide" width="142" height="34" loading="lazy">
+        <a href="https://mbkaluga.ru" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="Moy Biznes Kaluga">
+          <img src="assets/images/logo-moy-biznes.svg" alt="Official Moy Biznes logo" class="inst-logo" loading="lazy">
         </a>
 
-        <a href="https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/" target="_blank" rel="noopener noreferrer" class="inst-badge inst-badge-wordmark" aria-label="National Projects of Russia">
-          <img src="assets/images/logo-national-projects.svg" alt="Official National Projects of Russia logo" class="inst-logo inst-logo-wide inst-logo-np" width="150" height="42" loading="lazy">
+        <a href="https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="National Projects of Russia">
+          <img src="assets/images/logo-national-projects.svg" alt="Official National Projects of Russia logo" class="inst-logo" loading="lazy">
         </a>
       </div>
     </div>
 
     <div class="container footer-legal">
       <p data-i18n="footer.legal">
-        © 2026 Protva Biotech JSC (АО «Протва Биотех»). Illustrative concept &amp; architectural demonstration dossier — registration IDs and clinical approvals are prototype figures.
+        © 2026 Protva Biotech JSC (АО «Протва Биотех»). Illustrative concept &amp; demonstration dossier — registration IDs and clinical approvals are prototype figures.
       </p>
     </div>
   </footer>
 
-  <!-- ==================== CLEAN LIGHT MODALS & TOAST ==================== -->
+  <!-- ==================== MODALS & TOAST ==================== -->
   <dialog id="search-modal" class="modal" aria-labelledby="search-modal-title">
     <div class="modal-head">
       <h2 id="search-modal-title" data-i18n="search.title">Search Protva Biotech</h2>
       <button type="button" class="modal-close" data-close-modal="search-modal" aria-label="Close">&times;</button>
     </div>
     <label for="global-search-input" class="sr-only" data-i18n="search.label">Search</label>
-    <input type="search" id="global-search-input" class="minimal-input modal-search-input" placeholder="PSMA, Cyclotron, Morozova, Building C…" data-i18n-placeholder="search.ph" autocomplete="off">
+    <input type="search" id="global-search-input" class="minimal-input modal-search-input" placeholder="PSMA, Alpha-therapy, GMP, Story…" data-i18n-placeholder="search.ph" autocomplete="off">
     <ul id="search-results" class="search-results" role="list"></ul>
   </dialog>
 
