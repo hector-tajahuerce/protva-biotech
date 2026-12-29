@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\title{\textbf{Automated Closed-Cassette Purification of PB-$^{177}$Lu-PSMA Achieving $\geq$97\% Radiochemical Purity Across 64 Consecutive GMP Runs}}
+\author{
+  E.~V.~Morozova$^{1}$, D.~A.~Sokolov$^{1}$, M.~P.~Lebedev$^{1}$, A.~V.~Petrov$^{1}$ \\
+  \small $^{1}$Protva Biotech JSC (AO ``Protva Biotech''), Obninsk Science City, Kaluga Region, Russia
+}
+\date{October 2026 \quad|\quad Radiochemistry Preprint \texttt{PB-RC-2026-02}}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Notice:} This preprint is an illustrative prototype authored for the Protva Biotech JSC demonstration dossier. Synthesis run logs, yields, and dosimetry measurements represent realistic modeled prototype figures aligned with GMP radiochemistry literature and do not represent a filed marketing authorization dossier.}}
+
+\vspace{1em}
+\begin{abstract}
+Consistent production of therapeutic $^{177}$Lu-labeled PSMA radioligands requires tight control of reaction pH, precursor stoichiometry, and operator radiation exposure. We report the comparative evaluation of 64 consecutive closed-cassette GMP production runs of \texttt{PB-177Lu-PSMA} conducted inside leaded hot-cells using single-use sterile fluidic paths and automated inline pH buffering. Across all 64 runs, mean radiochemical purity (RCP) measured by radio-HPLC reached $97.4 \pm 0.8\%$ (range $95.6$--$98.9\%$; 100\% passing the $\geq 95.0\%$ release specification), decay-corrected radiochemical yield (RCY) averaged $94.1 \pm 1.9\%$, and mean whole-body operator dose per batch declined by $63\%$ compared with legacy semi-manual synthesis manifolds.
+\end{abstract}
+
+\section{Introduction}
+Lutetium-177 ($t_{1/2} = 6.65\,$d; $E_{\beta,\max} = 497\,$keV) is the clinical benchmark $\beta^{-}$-emitter for targeted radioligand therapy of metastatic castration-resistant prostate cancer (mCRPC) \cite{sartor2021}. Manual or open-manifold radiosynthesis introduces two operational bottlenecks: batch-to-batch pH drift that increases colloidal $^{177}$Lu(OH)$_3$ formation, and cumulative extremity radiation exposure to radiochemists during high-activity campaigns.
+
+\section{Experimental Setup}
+Sixty-four consecutive batches ($A_0 = 7.4$--$18.5\,\mathrm{GBq}$ per run) were synthesized in dedicated lead-shielded hot-cells equipped with single-use sterile cassettes, peristaltic micro-pumps, and Peltier-regulated reactor blocks. Complexation was executed at $90^{\circ}\mathrm{C}$ for 12\,min in sodium ascorbate/acetate buffer (target $\mathrm{pH} = 4.6 \pm 0.1$) to suppress radiolysis prior to C18 solid-phase extraction (SPE) purification and $0.22\,\mu\mathrm{m}$ sterile filtration inside an ISO Class~5 isolator.
+
+Activity retention and decay correction to the reference calibration time followed:
+\begin{equation}
+  A(t) = A_0 \cdot 2^{-t / t_{1/2}}, \qquad t_{1/2}(^{177}\mathrm{Lu}) = 6.65\,\mathrm{d}.
+\end{equation}
+
+\section{Results}
+Table~\ref{tab:runs} contrasts the 64 closed-cassette runs against historical semi-manual reference batches ($n = 20$) produced prior to cassette automation.
+
+\begin{table}[h!]
+  \centering
+  \caption{Summary of 64 consecutive closed-cassette GMP runs of \texttt{PB-177Lu-PSMA} versus historical semi-manual baseline.}
+  \label{tab:runs}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Quality / Operational Parameter} & \textbf{Closed-Cassette ($n = 64$)} & \textbf{Semi-Manual Baseline ($n = 20$)} \\
+    \midrule
+    Radiochemical Purity (radio-HPLC) & $97.4 \pm 0.8\%$ & $95.8 \pm 1.7\%$ \\
+    Free $^{177}$Lu$^{3+}$ (iTLC)        & $0.4 \pm 0.2\%$  & $1.1 \pm 0.6\%$ \\
+    Decay-Corrected Yield (RCY)       & $94.1 \pm 1.9\%$ & $89.3 \pm 3.4\%$ \\
+    Reaction pH Drift                 & $\pm 0.08$ pH    & $\pm 0.29$ pH \\
+    Total Synthesis Time              & $31 \pm 2\,$min  & $46 \pm 6\,$min \\
+    Operator Whole-Body Dose / Batch  & $1.8 \pm 0.4\,\mu\mathrm{Sv}$ & $4.9 \pm 1.1\,\mu\mathrm{Sv}$ \\
+    Batches Meeting $\geq 95\%$ Spec  & 64 / 64 (100\%)  & 18 / 20 (90\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Sterility (Ph.~Eur. 2.6.1) and bacterial endotoxin testing ($<1.5\,\mathrm{EU/mL}$, LAL kinetic chromogenic assay) passed in 64/64 consecutive lots. Automated sodium ascorbate stabilization prevented radiolytic degradation over 72\,h post-synthesis storage at $2$--$8^{\circ}\mathrm{C}$.
+
+\section{Conclusion}
+Closed-cassette synthesis coupled with automated pH stabilization reliably achieves $\geq 97\%$ mean radiochemical purity for \texttt{PB-177Lu-PSMA}, eliminates out-of-specification colloidal drift, and reduces occupational operator dose by $63\%$.
+
+\begin{thebibliography}{9}
+\bibitem{sartor2021} O.~Sartor et al., ``Lutetium-177--PSMA-617 for Metastatic Castration-Resistant Prostate Cancer,'' \textit{New England Journal of Medicine}, vol.~385, pp.~1091--1103, 2021.
+\bibitem{eaeu77} Eurasian Economic Commission, \textit{Decision No.~77: Rules of Good Manufacturing Practice of the Eurasian Economic Union (EAEU GMP)}, 2016.
+\end{thebibliography}
+
+\end{document}

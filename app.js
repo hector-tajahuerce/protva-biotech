@@ -480,6 +480,7 @@
   const PUBLICATIONS = [
     {
       date: 'DEC 2026',
+      href: 'docs/papers/alpha-breast-dosimetry.tex',
       tag: { en: 'Clinical Readout', ru: 'Клинические данные' },
       title: { en: 'ALPHA-BREAST Phase III crosses interim dosimetry review milestone', ru: 'Фаза III ALPHA-BREAST прошла промежуточный аудит дозиметрии' },
       body: {
@@ -489,6 +490,7 @@
     },
     {
       date: 'OCT 2026',
+      href: 'docs/papers/lu177-closed-cassette.tex',
       tag: { en: 'Preprint · Radiochemistry', ru: 'Препринт · Радиохимия' },
       title: { en: 'Closed-cassette ¹⁷⁷Lu purification exceeding 97% radiochemical purity', ru: 'Закрытый кассетный синтез ¹⁷⁷Lu с чистотой выше 97%' },
       body: {
@@ -498,6 +500,7 @@
     },
     {
       date: 'AUG 2026',
+      href: 'docs/papers/obninsk-moscow-coldchain.tex',
       tag: { en: 'Partnership', ru: 'Партнёрство' },
       title: { en: 'Obninsk–Moscow express cold-chain expands to 24 partner clinics', ru: 'Экспресс-доставка Обнинск–Москва расширена до 24 клиник' },
       body: {
@@ -661,6 +664,7 @@
         <div>
           <h3>${pub.title[currentLang]}</h3>
           <p>${pub.body[currentLang]}</p>
+          <a href="${pub.href}" class="pub-paper-link">${currentLang === 'ru' ? 'Открыть LaTeX (.tex) →' : 'View LaTeX paper (.tex) →'}</a>
         </div>
         <span class="pub-tag">${pub.tag[currentLang]}</span>
       </article>
@@ -889,6 +893,34 @@
         $('#toast').hidden = true;
         undoCallback = null;
       });
+    }
+
+    // Manufacturing 4-Card Carousel controls
+    const carousel = $('#fac-carousel');
+    if (carousel) {
+      const cards = $$('.fac-card', carousel);
+      const dots = $$('.fac-dot');
+      const setDot = idx => dots.forEach((d, i) => {
+        const active = i === idx;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+      const goToSlide = idx => {
+        const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+        const card = cards[clamped];
+        if (card) carousel.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+        setDot(clamped);
+      };
+      dots.forEach(d => d.addEventListener('click', () => goToSlide(Number(d.dataset.slide))));
+      const activeIndex = () => {
+        const sl = carousel.scrollLeft + 24;
+        let best = 0;
+        cards.forEach((c, i) => { if (c.offsetLeft <= sl) best = i; });
+        return best;
+      };
+      $('#fac-prev')?.addEventListener('click', () => goToSlide(activeIndex() - 1));
+      $('#fac-next')?.addEventListener('click', () => goToSlide(activeIndex() + 1));
+      carousel.addEventListener('scroll', () => setDot(activeIndex()), { passive: true });
     }
 
     // Sticky header border + Scroll-spy

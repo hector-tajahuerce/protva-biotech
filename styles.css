@@ -355,6 +355,8 @@ button, input { font-family: inherit; }
 }
 .pub-row h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.32; }
 .pub-row p { margin: 0; font-size: 0.92rem; color: var(--ink-secondary); max-width: 58ch; }
+.pub-paper-link { display: inline-block; margin-top: 10px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); border-bottom: 1px solid rgba(47, 102, 208, 0.35); }
+.pub-paper-link:hover { border-bottom-color: var(--accent); }
 .pub-tag { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); white-space: nowrap; }
 
 .partner-strip { margin-top: 40px; padding: 24px 0; border-bottom: 1px solid var(--hairline); }
@@ -378,25 +380,47 @@ button, input { font-family: inherit; }
 .story-timeline h3 { margin: 0 0 6px; font-size: 1.18rem; font-weight: 600; }
 .story-timeline p { margin: 0; color: var(--ink-secondary); max-width: 58ch; }
 
-/* ==================== XAIRA OVERSIZED PASTEL NUMERALS ==================== */
-.xaira-list { list-style: none; margin: 0 0 64px; padding: 0; border-top: 1px solid var(--hairline); }
-.xaira-list li {
-  display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; align-items: baseline;
-  padding: 36px 0; border-bottom: 1px solid var(--hairline);
+/* ==================== 4-CARD GRADIENT CAROUSEL (NO PHOTOS, WHITE NUMBERS) ==================== */
+.fac-carousel-wrap { position: relative; }
+.fac-carousel {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; padding-bottom: 8px; scrollbar-width: none;
 }
-.big-num {
-  font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1;
-  background-clip: text; -webkit-background-clip: text; color: transparent;
+.fac-carousel::-webkit-scrollbar { display: none; }
+.fac-card {
+  flex: 0 0 min(86%, 400px); scroll-snap-align: start;
+  min-height: 320px; padding: 36px 32px; border-radius: 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: #FFFFFF;
 }
-.num-1 { background-image: linear-gradient(135deg, #2F66D0, #8BAEEB); }
-.num-2 { background-image: linear-gradient(135deg, #1F8A8C, #7CCBC9); }
-.num-3 { background-image: linear-gradient(135deg, #5B5BD6, #A8A6F2); }
-.num-4 { background-image: linear-gradient(135deg, #0B2241, #5B7BA6); }
-.xaira-list h3 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 600; color: var(--ink); }
-.xaira-list p { margin: 0; color: var(--ink-secondary); max-width: 56ch; }
+.fac-grad-1 { background: linear-gradient(145deg, #275AC0 0%, #729BE8 100%); }
+.fac-grad-2 { background: linear-gradient(145deg, #126C6E 0%, #4FB0AE 100%); }
+.fac-grad-3 { background: linear-gradient(145deg, #4343BA 0%, #8E8BE8 100%); }
+.fac-grad-4 { background: linear-gradient(145deg, #0B2241 0%, #436794 100%); }
+.fac-card-num {
+  font-size: clamp(3rem, 5vw, 4.4rem); font-weight: 600; line-height: 0.95;
+  letter-spacing: -0.04em; color: #FFFFFF; margin-bottom: 36px;
+}
+.fac-card h3 { margin: 0 0 10px; font-size: 1.28rem; font-weight: 600; line-height: 1.25; color: #FFFFFF; }
+.fac-card p { margin: 0; font-size: 0.94rem; line-height: 1.55; color: rgba(255, 255, 255, 0.90); }
 
-.doc-triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.doc-triptych figcaption { margin-top: 10px; }
+.fac-carousel-controls {
+  margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.fac-dots { display: flex; align-items: center; gap: 8px; }
+.fac-dot {
+  width: 10px; height: 6px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
+  background: rgba(11, 34, 65, 0.22); transition: width var(--dur-base) var(--ease-expo), background var(--dur-fast);
+}
+.fac-dot.is-active { width: 28px; background: var(--ink); }
+.fac-arrows { display: flex; gap: 10px; }
+.fac-arrow {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hairline-strong);
+  background: transparent; color: var(--ink); font-size: 1rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.fac-arrow:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 
 /* ==================== CLINICAL PORTAL & iOS COMPANION (LIGHT & OPEN) ==================== */
 .portal-minimal-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(40px, 5vw, 72px); align-items: start; }

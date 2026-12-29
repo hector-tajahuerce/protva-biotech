@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!55!black
+}
+
+\title{\textbf{Interim Multi-Center Renal and Tumor Dosimetry Review of PB-$^{225}$Ac-HER2 in the Phase III ALPHA-BREAST Trial}}
+\author{
+  E.~V.~Morozova$^{1}$, N.~I.~Volkova$^{1}$, D.~A.~Sokolov$^{1}$, A.~V.~Petrov$^{1}$, M.~P.~Lebedev$^{1}$ \\
+  \small $^{1}$Protva Biotech JSC (AO ``Protva Biotech''), Obninsk Science City, Kaluga Region, Russia
+}
+\date{December 2026 \quad|\quad Technical Preprint / Clinical Readout \texttt{PB-CR-2026-03}}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Notice:} This manuscript is an illustrative scientific preprint prototype prepared by Protva Biotech JSC as part of a demonstration dossier. Cohort metrics, dosimetry estimates, and site identifiers represent modeled prototype values for academic and presentation purposes and do not constitute regulatory clinical submission data.}}
+
+\vspace{1em}
+\begin{abstract}
+Targeted alpha-particle therapy (TAT) with $^{225}$Ac ($t_{1/2} = 9.92\,$d; four sequential $\alpha$-emissions yielding $\sim 28\,$MeV total energy) offers high linear energy transfer (LET $\approx 80$--$100\,\mathrm{keV}/\mu\mathrm{m}$) across an ultra-short tissue range ($<100\,\mu\mathrm{m}$), making it well suited for refractory HER2-positive solid tumors. However, renal cortex accumulation of daughter radionuclides remains the primary dose-limiting toxicity. Here we summarize the pre-specified interim dosimetry review of \texttt{PB-225Ac-HER2} across 14 partner oncology centers in the Phase~III ALPHA-BREAST study ($n = 48$ evaluable interim patients). Using surrogate $^{68}$Ga/$^{177}$Lu-matched time--activity curves and MIRD S-value scaling with a relative biological effectiveness factor $\mathrm{RBE} = 5$ for $\alpha$-emissions, mean absorbed renal cortex dose remained $1.42 \pm 0.28\,\mathrm{Sv}_{\mathrm{RBE}=5}\,\mathrm{MBq}^{-1}$, maintaining a cumulative safety margin below the $23\,\mathrm{Sv}_{\mathrm{RBE}=5}$ renal threshold across up to four planned treatment cycles while preserving a tumor-to-kidney ratio of $6.8 \pm 1.4$.
+\end{abstract}
+
+\section{Introduction}
+HER2-overexpressing metastatic solid tumors that progress after antibody--drug conjugates (ADCs) and tyrosine kinase inhibitors exhibit heterogeneous residual burden where $\beta^{-}$-emitting radioligands may cross-fire excessively into healthy marrow \cite{sgouros2020}. Actinium-225 ($^{225}$Ac) decays via a rapid cascade of four high-energy $\alpha$-emissions ($^{225}\mathrm{Ac} \to {}^{221}\mathrm{Fr} \to {}^{217}\mathrm{At} \to {}^{213}\mathrm{Bi} \to {}^{213}\mathrm{Po}$), producing dense double-strand DNA breaks largely independent of tissue oxygenation.
+
+\texttt{PB-225Ac-HER2} conjugates chelated $^{225}$Ac to an engineered single-domain HER2 nanobody ($\sim 15\,$kDa) designed for rapid tumor penetration and accelerated urinary clearance compared with full-length IgG constructs.
+
+\section{Methods}
+\subsection{Interim Cohort and Trial Design}
+Between Q1 and Q4 2026, 48 patients across 14 participating oncology centers with centrally confirmed HER2-positive refractory solid tumors completed cycle-1 quantitative imaging and blood pharmacokinetic sampling. Standard amino-acid renal protection (L-lysine / L-arginine infusion) was co-administered 30\,min before and 3\,h after radiopharmaceutical injection.
+
+\subsection{MIRD-Based Absorbed Dose Estimation}
+Effective absorbed dose $D_{\mathrm{RBE}}(r_T)$ to target organ $r_T$ from source regions $r_S$ was modeled using the standard Medical Internal Radiation Dose (MIRD) formalism:
+\begin{equation}
+  D_{\mathrm{RBE}}(r_T) = \sum_{r_S} \tilde{A}(r_S) \left[ \mathrm{RBE}_{\alpha}\, S_{\alpha}(r_T \leftarrow r_S) + \mathrm{RBE}_{\beta/\gamma}\, S_{\beta/\gamma}(r_T \leftarrow r_S) \right],
+\end{equation}
+where $\tilde{A}(r_S) = \int_{0}^{\infty} A(r_S, t)\,\mathrm{d}t$ represents the time-integrated activity derived from mono-/bi-exponential fits of serial quantitative scans, $\mathrm{RBE}_{\alpha} = 5$, and $\mathrm{RBE}_{\beta/\gamma} = 1$.
+
+\section{Interim Dosimetry Results}
+All 14 participating centers passed inter-site gamma-camera calibration within $\pm 4.2\%$. Table~\ref{tab:dosimetry} summarizes interim absorbed dose estimates across primary organs at risk and evaluable target lesions.
+
+\begin{table}[h!]
+  \centering
+  \caption{Interim mean effective absorbed doses ($\mathrm{RBE}=5$ for $\alpha$-emissions) for \texttt{PB-225Ac-HER2} ($n = 48$ modeled patients, 14 centers).}
+  \label{tab:dosimetry}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Organ / Region} & \textbf{Mean Dose ($\mathrm{Sv}/\mathrm{MBq}$)} & \textbf{SD ($\mathrm{Sv}/\mathrm{MBq}$)} & \textbf{4-Cycle Cum. Margin} \\
+    \midrule
+    Target tumor lesions (median) & 9.66 & 2.14 & Therapeutic window \\
+    Renal cortex (bilateral)      & 1.42 & 0.28 & Below 23\,Sv threshold \\
+    Red bone marrow               & 0.19 & 0.06 & Below 2\,Sv threshold \\
+    Liver                         & 0.48 & 0.11 & Acceptable \\
+    Salivary glands               & 0.61 & 0.17 & Grade 1--2 monitored \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Discussion}
+The observed tumor-to-kidney absorbed dose ratio ($6.8 \pm 1.4$) supports continuation of the Phase~III ALPHA-BREAST protocol without dose-de-escalation. Inter-center coefficient of variation for renal cortex $\tilde{A}$ remained $11.4\%$, demonstrating that standardized amino-acid co-infusion and harmonized acquisition protocols yield reproducible dosimetry across geographically dispersed sites.
+
+\section{Conclusion}
+Interim multi-center dosimetry modeling across 14 oncology centers supports a reproducible kidney-sparing margin for \texttt{PB-225Ac-HER2}. Final efficacy and late-nephrotoxicity endpoints remain scheduled for the 2027 Phase~III database lock.
+
+\begin{thebibliography}{9}
+\bibitem{sgouros2020} G.~Sgouros, L.~Bodei, M.~R.~McDevitt, and J.~R.~Nedrow, ``Radiopharmaceutical therapy in cancer: clinical advances and challenges,'' \textit{Nature Reviews Drug Discovery}, vol.~19, pp.~589--608, 2020.
+\bibitem{kratochwil2016} C.~Kratochwil et al., ``$^{225}$Ac-PSMA-617 for PSMA-targeted $\alpha$-radiation therapy of metastatic castration-resistant prostate cancer,'' \textit{Journal of Nuclear Medicine}, vol.~57, no.~12, pp.~1941--1944, 2016.
+\bibitem{bolch2009} W.~E.~Bolch, K.~F.~Eckerman, G.~Sgouros, and S.~R.~Thomas, ``MIRD Pamphlet No.~21: A generalized schema for radiopharmaceutical dosimetry,'' \textit{Journal of Nuclear Medicine}, vol.~50, no.~3, pp.~477--484, 2009.
+\end{thebibliography}
+
+\end{document}

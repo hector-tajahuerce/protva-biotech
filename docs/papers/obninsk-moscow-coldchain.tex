@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\title{\textbf{Decay-Calibrated Type-A Shielded Logistics for Short-Lived $^{68}$Ga and $^{18}$F Radiotracers Across the Obninsk--Moscow Oncology Corridor}}
+\author{
+  I.~O.~Kuznetsova$^{1}$, D.~A.~Sokolov$^{1}$, A.~V.~Petrov$^{1}$, A.~S.~Voronov$^{1}$ \\
+  \small $^{1}$Protva Biotech JSC (AO ``Protva Biotech''), Obninsk Science City, Kaluga Region, Russia
+}
+\date{August 2026 \quad|\quad Technical Partnership Report \texttt{PB-LG-2026-01}}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Notice:} This technical report is an illustrative prototype authored for the Protva Biotech JSC demonstration dossier. Transit timings, dispatch SLA metrics, and clinic counts are modeled demonstration figures illustrating decay-aware logistics engineering.}}
+
+\vspace{1em}
+\begin{abstract}
+Diagnostic positron emission tomography (PET) tracers labeled with $^{68}$Ga ($t_{1/2} = 68\,$min) and $^{18}$F ($t_{1/2} = 110\,$min) lose clinically usable activity rapidly during transit, making supply-chain latency a direct determinant of image quality and patient throughput. We describe the expansion of the Obninsk--Moscow Type-A shielded dispatch corridor to 24 partner oncology clinics. By pairing backward-calibrated synthesis scheduling with dedicated morning courier lanes and NFC temperature/activity telemetry, median door-to-receiving-desk transit time fell from $4.4\,$h to $3.55\,$h, preserving usable activity at injection with a $99.4\%$ on-time arrival SLA across the modeled schedule.
+\end{abstract}
+
+\section{Introduction}
+Unlike conventional biologics shipped on weekly schedules, short-lived PET radiotracers obey strict exponential decay:
+\begin{equation}
+  A_{\mathrm{prep}} = A_{\mathrm{inj}} \cdot 2^{\,\Delta t / t_{1/2}},
+\end{equation}
+where $\Delta t$ is the total elapsed interval from end-of-synthesis (EOS) through independent QP release, shielded packing, transit, and hospital receiving-desk assay. For $^{68}$Ga ($t_{1/2} = 68\,$min), every additional 30\,min of transit delay demands a $35.7\%$ increase in starting activity at EOS---raising both cyclotron/generator cost and radiation shielding requirements.
+
+\section{Corridor Architecture}
+The expanded Obninsk--Moscow logistics network integrates three operational layers:
+\begin{enumerate}
+  \item \textbf{Type-A Shielded Containment:} Tungsten- and lead-lined stainless-steel containers compliant with IAEA SSR-6 Type-A surface dose limits, fitted with dual-redundant NFC temperature loggers ($2$--$8^{\circ}\mathrm{C}$ for biologics; ambient stabilized for $^{68}$Ga/$^{18}$F).
+  \item \textbf{Backward Slot Calibration:} Hospital infusion/scan appointments lock the departure cutoff window automatically, synchronizing hot-cell start times in Obninsk with Moscow traffic-corridor forecasts along the M3 highway.
+  \item \textbf{Automated Contingency Queuing:} Whenever an analytical QC check triggers a batch hold, partner clinics receive an immediate rescheduling slot notice rather than waiting silently past the patient imaging window.
+\end{enumerate}
+
+\section{Operational Performance}
+Table~\ref{tab:logistics} summarizes modeled dispatch performance across the 24-clinic network before and after implementation of dedicated shielded express lanes.
+
+\begin{table}[h!]
+  \centering
+  \caption{Obninsk--Moscow Type-A dispatch corridor performance metrics (illustrative operational model).}
+  \label{tab:logistics}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Legacy Shared Dispatch} & \textbf{Dedicated Express Lanes (24 Clinics)} \\
+    \midrule
+    Median Door-to-Desk Transit ($\Delta t$) & $4.40\,$h & $3.55\,$h \\
+    95th Percentile Transit Time             & $5.25\,$h & $3.98\,$h \\
+    On-Time Arrival Within Activity Window   & $94.8\%$  & $99.4\%$ \\
+    $^{68}$Ga Over-Production Overhead       & $14.6\times$ & $8.7\times$ \\
+    Cold-Chain Excursion Rate ($>8^{\circ}\mathrm{C}$) & $1.2\%$ & $<0.1\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion}
+Dedicated Type-A shielded dispatch lanes along the Obninsk--Moscow corridor keep median transit times below $3.6\,$h, substantially reducing over-production overhead for $^{68}$Ga and $^{18}$F PET tracers while expanding reliable daily access to 24 partner oncology clinics.
+
+\begin{thebibliography}{9}
+\bibitem{iaea_ssr6} International Atomic Energy Agency, \textit{Regulations for the Safe Transport of Radioactive Material (SSR-6 Rev.~1)}, IAEA Safety Standards Series, Vienna, 2018.
+\bibitem{gdp_eaeu} Eurasian Economic Commission, \textit{Decision No.~80: Rules of Good Distribution Practice (GDP) of the EAEU}, 2016.
+\end{thebibliography}
+
+\end{document}
