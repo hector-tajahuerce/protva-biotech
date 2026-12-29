@@ -466,10 +466,7 @@ button, input { font-family: inherit; }
   transition: opacity var(--dur-fast);
 }
 .inst-badge:hover { opacity: 0.78; }
-.inst-logo { display: block; object-fit: contain; flex-shrink: 0; }
-.inst-logo-crest { width: 38px; height: 44px; }
-.inst-logo-wide { height: 34px; width: auto; max-width: 170px; }
-.inst-logo-np { height: 40px; max-width: 185px; }
+.inst-logo { display: block; height: 44px; width: auto; max-width: 190px; object-fit: contain; flex-shrink: 0; }
 .inst-text { display: flex; flex-direction: column; line-height: 1.25; }
 .inst-text strong { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
 .inst-text small { font-size: 0.76rem; color: var(--ink-secondary); margin-top: 2px; }
