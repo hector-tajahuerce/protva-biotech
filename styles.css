@@ -389,7 +389,7 @@ button, input { font-family: inherit; }
 .fac-carousel::-webkit-scrollbar { display: none; }
 .fac-card {
   flex: 0 0 min(86%, 400px); scroll-snap-align: start;
-  min-height: 320px; padding: 36px 32px; border-radius: 16px;
+  min-height: 460px; padding: 42px 34px; border-radius: 16px;
   display: flex; flex-direction: column; justify-content: space-between;
   color: #FFFFFF;
 }
