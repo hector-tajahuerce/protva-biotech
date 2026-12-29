@@ -461,12 +461,15 @@ button, input { font-family: inherit; }
 .footer-inst-label { display: block; margin-bottom: 18px; }
 .inst-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; }
 .inst-badge {
-  display: inline-flex; align-items: center; gap: 12px;
-  color: var(--ink-secondary); padding: 8px 0;
-  transition: color var(--dur-fast);
+  display: inline-flex; align-items: center; gap: 14px;
+  color: var(--ink-secondary); padding: 6px 0;
+  transition: opacity var(--dur-fast);
 }
-.inst-badge:hover { color: var(--ink); }
-.inst-badge svg { flex-shrink: 0; opacity: 0.85; }
+.inst-badge:hover { opacity: 0.78; }
+.inst-logo { display: block; object-fit: contain; flex-shrink: 0; }
+.inst-logo-crest { width: 38px; height: 44px; }
+.inst-logo-wide { height: 34px; width: auto; max-width: 170px; }
+.inst-logo-np { height: 40px; max-width: 185px; }
 .inst-text { display: flex; flex-direction: column; line-height: 1.25; }
 .inst-text strong { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
 .inst-text small { font-size: 0.76rem; color: var(--ink-secondary); margin-top: 2px; }
