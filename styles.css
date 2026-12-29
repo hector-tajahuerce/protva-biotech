@@ -349,7 +349,7 @@ button, input { font-family: inherit; }
 /* ==================== PUBLICATIONS, COLLABS & STORY PAGE ==================== */
 .pub-list { border-top: 1px solid var(--hairline-strong); }
 .pub-row {
-  display: grid; grid-template-columns: 110px minmax(0, 1fr) auto;
+  display: grid; grid-template-columns: 155px minmax(0, 1fr) auto;
   gap: 24px; align-items: baseline;
   padding: 28px 0; border-bottom: 1px solid var(--hairline);
 }
