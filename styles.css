@@ -26,7 +26,7 @@
 
   /* Typography */
   --font-sans: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-sans);
 
   /* Motion */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -58,7 +58,7 @@ button, input { font-family: inherit; }
 
 .tabular { font-variant-numeric: tabular-nums; }
 .mono-code, .mono-micro { font-family: var(--font-mono); }
-.mono-micro { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); font-weight: 500; }
+.mono-micro { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); font-weight: 600; }
 .accent-text { color: var(--accent); }
 .doc-grade { filter: contrast(1.04) saturate(0.84); }
 .container { width: min(100% - 64px, var(--container-max)); margin-inline: auto; }
@@ -189,7 +189,7 @@ button, input { font-family: inherit; }
   background: var(--accent); box-shadow: 0 0 8px rgba(47, 102, 208, 0.45);
   flex-shrink: 0;
 }
-.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-secondary); }
+.eyebrow { font-family: var(--font-sans); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); font-weight: 600; }
 
 /* Xaira-style Two-Tone Statement Heading */
 .statement-heading {
@@ -236,7 +236,7 @@ button, input { font-family: inherit; }
 .campus-stage-meta h3 { margin: 0 0 12px; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
 .campus-stage-meta p { margin: 0 0 28px; color: var(--ink-secondary); max-width: 48ch; }
 .inline-meta-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding-top: 20px; border-top: 1px solid var(--hairline); }
-.inline-meta-list dt { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-secondary); }
+.inline-meta-list dt { font-family: var(--font-sans); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-secondary); font-weight: 600; }
 .inline-meta-list dd { margin: 4px 0 0; font-weight: 600; font-size: 0.92rem; color: var(--ink); }
 
 /* ==================== PIPELINE (BORDERLESS HAIRLINE TABLE) ==================== */
@@ -270,8 +270,8 @@ button, input { font-family: inherit; }
 .table-wrap { overflow-x: auto; }
 .hairline-table { width: 100%; border-collapse: collapse; min-width: 520px; text-align: left; }
 .hairline-table th {
-  padding: 12px 16px 12px 0; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase;
-  letter-spacing: 0.08em; color: var(--ink-secondary); border-bottom: 1px solid var(--hairline-strong); font-weight: 500;
+  padding: 12px 16px 12px 0; font-family: var(--font-sans); font-size: 0.7rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-secondary); border-bottom: 1px solid var(--hairline-strong); font-weight: 600;
 }
 .hairline-table td {
   padding: 18px 16px 18px 0; border-bottom: 1px solid var(--hairline);
@@ -280,7 +280,7 @@ button, input { font-family: inherit; }
 .hairline-table th:last-child, .hairline-table td:last-child { padding-right: 0; width: 40px; }
 .hairline-table tbody tr { cursor: pointer; transition: background var(--dur-fast); }
 .hairline-table tbody tr:hover { background: rgba(11, 34, 65, 0.03); }
-.cell-code { font-family: var(--font-mono); color: var(--ink); font-weight: 500; white-space: nowrap; }
+.cell-code { font-family: var(--font-sans); color: var(--ink); font-weight: 600; white-space: nowrap; }
 .num-col { text-align: right; font-variant-numeric: tabular-nums; }
 
 .stage-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
@@ -335,9 +335,9 @@ button, input { font-family: inherit; }
 .org-row-btn:hover { opacity: 0.72; }
 .org-row-title { font-size: 1.05rem; font-weight: 600; display: block; }
 .org-row-lead { font-size: 0.88rem; color: var(--ink-secondary); }
-.org-row-tag { color: var(--warn); font-size: 0.7rem; margin-left: 8px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
-.org-row-fte { font-family: var(--font-mono); font-size: 0.84rem; color: var(--ink-secondary); text-align: right; }
-.org-row-plus { font-family: var(--font-mono); font-size: 1.2rem; color: var(--accent); text-align: right; }
+.org-row-tag { color: var(--warn); font-size: 0.7rem; margin-left: 8px; font-family: var(--font-sans); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.org-row-fte { font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; color: var(--ink-secondary); text-align: right; }
+.org-row-plus { font-family: var(--font-sans); font-size: 1.2rem; font-weight: 500; color: var(--accent); text-align: right; }
 .org-row-panel { padding: 0 0 24px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .org-row-panel[hidden] { display: none; }
 .org-row-panel p { margin: 0; color: var(--ink-secondary); font-size: 0.94rem; max-width: 56ch; }
@@ -356,9 +356,9 @@ button, input { font-family: inherit; }
 }
 .pub-row h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.32; }
 .pub-row p { margin: 0; font-size: 0.92rem; color: var(--ink-secondary); max-width: 58ch; }
-.pub-paper-link { display: inline-block; margin-top: 10px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); border-bottom: 1px solid rgba(47, 102, 208, 0.35); }
+.pub-paper-link { display: inline-block; margin-top: 10px; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; color: var(--accent); border-bottom: 1px solid rgba(47, 102, 208, 0.35); }
 .pub-paper-link:hover { border-bottom-color: var(--accent); }
-.pub-tag { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); white-space: nowrap; }
+.pub-tag { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); white-space: nowrap; }
 
 .partner-strip { margin-top: 40px; padding: 24px 0; border-bottom: 1px solid var(--hairline); }
 .partner-names { margin: 8px 0 0; font-size: 0.96rem; color: var(--ink); font-weight: 500; line-height: 1.6; max-width: 68ch; }
