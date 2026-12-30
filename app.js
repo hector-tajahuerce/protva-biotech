@@ -259,8 +259,6 @@
       'story.viewerTitle': 'Every countdown ends inside a single lesion.',
       'story.viewerDesc': 'Before a batch leaves Obninsk, it is designed to cross membranes, reach the tumor core, and release its energy across a few cell diameters—sparing the tissue around it.',
       'story.viewerNote': 'Short-lived emitters leave zero room for guesswork: calibrating chemistry, shielding, and transit ensures the activity that reaches the cell membrane matches the plan drawn hours earlier.',
-      'story.viewerInteract': 'Interact in 3D',
-      'story.viewerBackVideo': 'Back to lightweight video',
       'story.tlEyebrow': 'Chronology · 2019–2026',
       'story.tlTitle': 'Seven years building around a half-life.',
       'story.tl1Place': 'Obninsk · Charter',
@@ -528,8 +526,6 @@
       'story.viewerTitle': 'Каждый отсчёт заканчивается внутри одного очага.',
       'story.viewerDesc': 'Прежде чем партия покинет Обнинск, она рассчитана пройти сквозь мембраны, достичь ядра опухоли и отдать энергию на глубине нескольких клеток — щадя здоровые ткани.',
       'story.viewerNote': 'Короткоживущие изотопы не оставляют места для догадок: точная химия, защита и логистика гарантируют, что у мембраны клетки окажется именно рассчитанная активность.',
-      'story.viewerInteract': 'Открыть в 3D',
-      'story.viewerBackVideo': 'Вернуться к лёгкому видео',
       'story.tlEyebrow': 'Хронология · 2019–2026',
       'story.tlTitle': 'Семь лет, выстроенных вокруг периода полураспада.',
       'story.tl1Place': 'Обнинск · Устав',
@@ -1292,54 +1288,17 @@
       $$('.nav-link[data-section]').forEach(a => a.classList.toggle('is-active', a.dataset.section === activeId));
     }, { passive: true });
 
-    // Lightweight looping video by default; lazy-load WebGL2 3D sphere only when requested
-    const sphereFrameWrap = $('#sphere-viewer-frame');
-    const sphereToggle = $('#sphere-3d-toggle');
-    const sphereVideo = $('#sphere-video');
-    let sphereIframe = null;
-    let sphereObs = null;
-
-    if (sphereFrameWrap && sphereToggle && sphereVideo) {
-      sphereToggle.addEventListener('click', () => {
-        const labelSpan = sphereToggle.querySelector('span');
-        if (sphereToggle.dataset.mode === 'video') {
-          sphereVideo.pause();
-          sphereVideo.hidden = true;
-          sphereIframe = document.createElement('iframe');
-          sphereIframe.id = 'sphere-iframe';
-          sphereIframe.src = 'assets/embeds/esfera-3d.html?v=orange2';
-          sphereIframe.title = 'Interactive 3D volumetric sphere';
-          sphereIframe.setAttribute('allowtransparency', 'true');
-          sphereFrameWrap.insertBefore(sphereIframe, sphereToggle);
-
-          if ('IntersectionObserver' in window) {
-            sphereObs = new IntersectionObserver(entries => {
-              entries.forEach(entry => {
-                try {
-                  sphereIframe?.contentWindow?.postMessage({ type: entry.isIntersecting ? 'resume' : 'pause' }, '*');
-                } catch {}
-              });
-            }, { threshold: 0.05 });
-            sphereObs.observe(sphereIframe);
-          }
-
-          sphereToggle.dataset.mode = '3d';
-          if (labelSpan) {
-            labelSpan.dataset.i18n = 'story.viewerBackVideo';
-            labelSpan.textContent = t('story.viewerBackVideo');
-          }
-        } else {
-          if (sphereObs) { sphereObs.disconnect(); sphereObs = null; }
-          if (sphereIframe) { sphereIframe.remove(); sphereIframe = null; }
-          sphereVideo.hidden = false;
-          sphereVideo.play().catch(() => {});
-          sphereToggle.dataset.mode = 'video';
-          if (labelSpan) {
-            labelSpan.dataset.i18n = 'story.viewerInteract';
-            labelSpan.textContent = t('story.viewerInteract');
-          }
-        }
-      });
+    // Pause WebGL2 3D sphere iframe when scrolled off-screen to save GPU & battery
+    const sphereFrame = $('#sphere-iframe');
+    if (sphereFrame && 'IntersectionObserver' in window) {
+      const sObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          try {
+            sphereFrame.contentWindow?.postMessage({ type: entry.isIntersecting ? 'resume' : 'pause' }, '*');
+          } catch {}
+        });
+      }, { threshold: 0.05 });
+      sObs.observe(sphereFrame);
     }
 
     // Scroll reveals
