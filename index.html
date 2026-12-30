@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230final25">
+  <link rel="stylesheet" href="styles.css?v=20261230final26">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
@@ -164,8 +164,16 @@
             <p data-i18n="story.viewerDesc">Before a batch leaves Obninsk, it is designed to cross membranes, reach the tumor core, and release its energy across a few cell diameters—sparing the tissue around it.</p>
             <p class="story-viewer-note" data-i18n="story.viewerNote">Short-lived emitters leave zero room for guesswork: calibrating chemistry, shielding, and transit ensures the activity that reaches the cell membrane matches the plan drawn hours earlier.</p>
           </div>
-          <div class="story-viewer-frame">
-            <iframe id="sphere-iframe" src="assets/embeds/esfera-3d.html?v=orange2" title="Interactive 3D volumetric sphere" allowtransparency="true" loading="lazy"></iframe>
+          <div class="story-viewer-frame" id="sphere-viewer-frame">
+            <video id="sphere-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/esfera-3d-poster.webp" aria-label="3D volumetric sphere loop">
+              <source src="assets/esfera-3d.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="viewer-toggle-btn" id="sphere-3d-toggle" data-mode="video">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/>
+              </svg>
+              <span data-i18n="story.viewerInteract">Interact in 3D</span>
+            </button>
           </div>
         </div>
       </div>
@@ -471,6 +479,6 @@
     <button type="button" id="toast-undo" class="toast-undo" hidden data-i18n="common.undo">Undo</button>
   </div>
 
-  <script src="app.js?v=20261230final24" defer></script>
+  <script src="app.js?v=20261230final26" defer></script>
 </body>
 </html>

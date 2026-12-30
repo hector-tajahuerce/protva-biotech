@@ -863,6 +863,7 @@ button, input { font-family: inherit; }
 .story-viewer-copy h3 { margin: 10px 0 14px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); max-width: 18ch; }
 .story-viewer-copy p { margin: 0; font-size: 0.98rem; line-height: 1.65; color: var(--ink-secondary); max-width: 44ch; }
 .story-viewer-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   max-height: 560px;
@@ -871,13 +872,40 @@ button, input { font-family: inherit; }
   overflow: visible;
   background: transparent;
   box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
-.story-viewer-frame iframe {
+.story-viewer-frame iframe,
+.story-viewer-frame video {
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
+  object-fit: contain;
   background: transparent;
+}
+.story-viewer-frame video[hidden] { display: none; }
+.viewer-toggle-btn {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 6px 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  border-bottom: 1px solid rgba(47, 102, 208, 0.3);
+  cursor: pointer;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+.viewer-toggle-btn:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
 }
 @media (max-width: 860px) {
   .story-viewer-block { grid-template-columns: 1fr; padding: 40px 0; }
