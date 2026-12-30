@@ -307,7 +307,7 @@
       ]
     },
     synthesis: {
-      img: 'assets/images/hotcell-doc.jpg',
+      img: 'assets/images/closed-cassette-synthesis.webp',
       code: { en: 'CLOSED-LOOP · 14 HOT-CELLS', ru: 'ЗАКРЫТЫЙ ЦИКЛ · 14 КАМЕР' },
       stat: { en: '18/9 MeV', ru: '18/9 МэВ' },
       title: { en: 'Automated Closed Cassette Radiochemistry', ru: 'Автоматизированный кассетный синтез' },
