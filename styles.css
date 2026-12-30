@@ -1125,9 +1125,9 @@ body.story-noir .story-plate-stage {
 .story-chronology-dark .story-chrono-body p { color: rgba(242, 245, 250, 0.68); }
 
 /* Dark closing CTA */
-.story-close-cta-dark { border-top-color: rgba(255, 255, 255, 0.12); }
-.story-close-cta-dark h3 { color: #FFFFFF; }
-.story-close-cta-dark p { color: rgba(242, 245, 250, 0.62); }
+body.story-noir .story-close-cta-dark { border-top-color: rgba(255, 255, 255, 0.14); }
+body.story-noir .story-close-cta-dark h3 { color: #FFFFFF; }
+body.story-noir .story-close-cta-dark p { color: rgba(242, 245, 250, 0.78); }
 .ghost-btn-light {
   color: #F2F5FA;
   border-color: rgba(255, 255, 255, 0.28);
