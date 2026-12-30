@@ -1288,17 +1288,29 @@
       $$('.nav-link[data-section]').forEach(a => a.classList.toggle('is-active', a.dataset.section === activeId));
     }, { passive: true });
 
-    // Pause WebGL2 3D sphere iframe when scrolled off-screen to save GPU & battery
-    const sphereFrame = $('#sphere-iframe');
-    if (sphereFrame && 'IntersectionObserver' in window) {
-      const sObs = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          try {
-            sphereFrame.contentWindow?.postMessage({ type: entry.isIntersecting ? 'resume' : 'pause' }, '*');
-          } catch {}
-        });
-      }, { threshold: 0.05 });
-      sObs.observe(sphereFrame);
+    // Native 60fps sphere video played slightly slower (0.65x) for a calmer loop; pause off-screen
+    const sphereVideo = $('#sphere-video');
+    if (sphereVideo) {
+      sphereVideo.muted = true;
+      sphereVideo.defaultMuted = true;
+      sphereVideo.playsInline = true;
+      sphereVideo.loop = true;
+      sphereVideo.playbackRate = 0.65;
+      sphereVideo.play().catch(() => {});
+
+      if ('IntersectionObserver' in window) {
+        const sObs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              sphereVideo.playbackRate = 0.65;
+              sphereVideo.play().catch(() => {});
+            } else {
+              sphereVideo.pause();
+            }
+          });
+        }, { threshold: 0.05 });
+        sObs.observe(sphereVideo);
+      }
     }
 
     // Scroll reveals
