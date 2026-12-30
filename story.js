@@ -130,20 +130,33 @@
 
       updateActs(p);
 
-      // Crossfade between archival scientific plates:
-      // 1913 Neon Parabolas (Acts 1–2) -> Cloud Chamber Tracks (Acts 3–4) -> Protva River (Act 5)
-      if (plateImgs.length >= 2) {
-        const activePlate = (plateImgs.length >= 3 && p >= 0.84) ? 2 : (p >= 0.42 ? 1 : 0);
+      // Crossfade across all 5 distinct scientific/origin plates matching each act:
+      // 0: 1913 Neon Parabolas | 1: Fluorescence Micrograph | 2: Cloud Chamber
+      // 3: Sterile Membrane Filter | 4: Aerial Protva River
+      if (plateImgs.length >= 5) {
+        const activePlate =
+          p >= 0.84 ? 4 :
+          p >= 0.645 ? 3 :
+          p >= 0.425 ? 2 :
+          p >= 0.185 ? 1 : 0;
         plateImgs.forEach((img, idx) => img.classList.toggle('is-active', idx === activePlate));
         if (caption) {
           const isRu = document.documentElement.lang === 'ru';
-          if (activePlate === 0) {
-            caption.textContent = isRu ? 'Дж. Дж. Томсон · 4. Параболы неона · 1913' : 'J. J. Thomson · 4. The Parabolas of Neon · 1913';
-          } else if (activePlate === 1) {
-            caption.textContent = isRu ? 'Камера Вильсона · Треки частиц' : 'Wilson Cloud Chamber · Particle Tracks';
-          } else {
-            caption.textContent = isRu ? 'Река Протва · Калужская область' : 'Protva River · Kaluga Region';
-          }
+          const CAPS_EN = [
+            'J. J. Thomson · 4. The Parabolas of Neon · 1913',
+            'Confocal Fluorescence Microscopy · Nuclear Imaging',
+            'Wilson Cloud Chamber · Particle Tracks',
+            'Sterile Filtration Membrane · GMP Quality Gate',
+            'Protva River · Kaluga Region'
+          ];
+          const CAPS_RU = [
+            'Дж. Дж. Томсон · 4. Параболы неона · 1913',
+            'Конфокальная флуоресцентная микроскопия · Ядро клетки',
+            'Камера Вильсона · Треки частиц',
+            'Стерильная фильтрационная мембрана · Контроль GMP',
+            'Река Протва · Калужская область'
+          ];
+          caption.textContent = (isRu ? CAPS_RU : CAPS_EN)[activePlate];
         }
       }
 

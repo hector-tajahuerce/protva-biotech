@@ -1002,13 +1002,20 @@ body.story-noir .story-plate-stage {
 .story-plate-img.is-active {
   opacity: 1;
 }
+.story-plate-screen-pure {
+  mix-blend-mode: screen;
+}
 .story-plate-screen {
   mix-blend-mode: screen;
   filter: contrast(1.06);
   -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 52%, transparent 98%);
   mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 52%, transparent 98%);
 }
-.story-plate-img[data-plate="2"] {
+.story-plate-feather {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
+}
+.story-plate-img[data-plate="4"] {
   transform: translateX(-10%) scale(1.78);
   transform-origin: center center;
 }
