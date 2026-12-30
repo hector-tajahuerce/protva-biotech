@@ -963,13 +963,13 @@ body.story-noir .story-dark-sticky {
 body.story-noir .story-acts {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin-inline: auto;
   height: 100%;
   z-index: 3;
 }
 body.story-noir .story-act {
-  max-width: 46ch;
+  max-width: 40ch;
 }
 body.story-noir .story-act-left { left: 0; right: auto; }
 body.story-noir .story-act-right { left: auto; right: 0; text-align: left; }
@@ -1007,14 +1007,14 @@ body.story-noir .story-plate-stage {
 /* Alternate fixed side per act: right -> left -> right -> left -> right (fade out/in instead of sliding) */
 .story-plate-img[data-plate="0"],
 .story-plate-img[data-plate="2"] {
-  --plate-x: 42%;
+  --plate-x: 56%;
 }
 .story-plate-img[data-plate="1"] {
-  --plate-x: -42%;
+  --plate-x: -56%;
   --plate-base-scale: 1.38;
 }
 .story-plate-img[data-plate="3"] {
-  --plate-x: -42%;
+  --plate-x: -56%;
 }
 .story-plate-img.is-active {
   opacity: 1;
@@ -1030,7 +1030,7 @@ body.story-noir .story-plate-stage {
   mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
 }
 .story-plate-img[data-plate="4"] {
-  --plate-x: 34%;
+  --plate-x: 52%;
   --plate-base-scale: 1.78;
 }
 
