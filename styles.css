@@ -876,6 +876,10 @@ button, input { font-family: inherit; }
 
 .story-eyebrow { display: block; margin-bottom: 14px; }
 .story-daylight-lead { margin: 20px 0 0; font-size: 1.02rem; line-height: 1.65; color: var(--ink-secondary); max-width: 60ch; }
+.story-viewer-block.cellular-viewer-home {
+  margin: 72px 0 0;
+  padding: 56px 0 0;
+}
 .story-viewer-copy p.story-viewer-note { margin-top: 14px; font-size: 0.92rem; color: var(--ink-secondary); }
 
 .story-section-band {
