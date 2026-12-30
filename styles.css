@@ -550,6 +550,7 @@ button, input { font-family: inherit; }
 .inst-text { display: flex; flex-direction: column; line-height: 1.25; }
 .inst-text strong { font-size: 0.86rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
 .inst-text small { font-size: 0.74rem; color: var(--ink-secondary); margin-top: 2px; white-space: nowrap; }
+.footer-legal-inline { margin: 0 0 0 auto; font-size: 0.8rem; color: var(--ink-secondary); white-space: nowrap; }
 .footer-legal { padding-top: 22px; border-top: 1px solid var(--hairline); font-size: 0.78rem; color: var(--ink-secondary); }
 .footer-legal p { margin: 0; max-width: none; white-space: normal; }
 
@@ -592,6 +593,7 @@ button, input { font-family: inherit; }
   .container, .header-inner { width: calc(100% - 32px); }
   .hero-section { padding: 8px 12px 0; }
   .footer-institutions, .inst-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .footer-legal-inline { margin-left: 0; }
   .minimal-metrics, .minimal-metrics-3, .org-row-btn, .org-row-panel, .pub-row, .story-timeline li, .doc-triptych, .xaira-list li { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
   .org-row-fte, .org-row-plus { text-align: left; }
   .minimal-input { width: 100%; }
