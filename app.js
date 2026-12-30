@@ -342,8 +342,8 @@
       stat: { en: '< 4 hrs', ru: '< 4 ч' },
       title: { en: 'Decay-Aware Shielded Delivery Protocol', ru: 'Экранированная доставка с учётом распада' },
       desc: {
-        en: 'Every Type-A shipment is pre-calibrated backward from the hospital infusion window using exponential decay A(t) = A₀·2^(−t/t½), safeguarding accurate patient dosing.',
-        ru: 'Каждая партия типа A калибруется от точного времени инфузии в клинике по закону распада A(t) = A₀·2^(−t/t½) для точного дозирования.'
+        en: 'Every Type-A shipment is pre-calibrated backward from the hospital infusion window using each isotope\'s half-life curve, safeguarding accurate patient dosing.',
+        ru: 'Каждая партия типа A калибруется от точного времени инфузии в клинике с учётом кривой полураспада изотопа для точного дозирования.'
       },
       specs: [
         { k: 'innov.specTarget', v: { en: 'Short-lived PET/RLT', ru: 'Короткие ПЭТ/РЛТ' } },
