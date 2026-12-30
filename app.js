@@ -135,9 +135,9 @@
       'pipe.centers': 'Centers',
       'pipe.fAll': 'All',
       'pipe.fApproved': 'Approved',
-      'pipe.fPhase3': 'Phase III',
-      'pipe.fPhase2': 'Phase II',
-      'pipe.fPhase1': 'Phase I',
+      'pipe.fPhase3': 'Phase I/IIa',
+      'pipe.fPhase2': 'IIT Pilot',
+      'pipe.fPhase1': 'Preclinical',
       'pipe.searchLabel': 'Filter compounds',
       'pipe.searchPh': 'Filter by code or indication…',
       'pipe.colCode': 'Compound',
@@ -150,17 +150,17 @@
       'pipe.empty': 'No programs match your current filter.',
       'pipe.reset': 'Reset filters',
       'org.eyebrow': 'Organization',
-      'org.stmtStrong': '642 specialists structured around',
+      'org.stmtStrong': '96 specialists structured around',
       'org.stmtMuted': ' independent quality release and radiation safety veto authority.',
       'org.lead': 'Both the Qualified Person (QP) and Radiation Safety Director can halt manufacturing or batch release independently of commercial schedules. Select any division to expand its mandate and teams.',
-      'org.footnote': '* Radiation Safety & HSE (12 FTE) is funded inside Corporate Support (38 FTE) with an independent veto line to the CEO. Total headcount: 642 FTE.',
+      'org.footnote': '* Radiation Safety & HSE (4 FTE) is funded inside Corporate Support (6 FTE) with an independent veto line to the CEO. Total headcount: 96 FTE.',
       'fac.eyebrow': 'Manufacturing',
       'fac.stmtStrong': 'Four gated stages,',
       'fac.stmtMuted': ' from cyclotron irradiation to calibrated clinical infusion.',
       'fac.s1': 'Irradiation & Closed Hot-Cell Synthesis',
-      'fac.c1Desc': '18/9 MeV medical cyclotron coupled to 14 leaded hot-cells for closed cassette synthesis of ¹⁷⁷Lu, ⁶⁸Ga, ¹⁸F, and ²²⁵Ac.',
+      'fac.c1Desc': 'Eight leaded hot-cells for closed-cassette synthesis of ¹⁷⁷Lu, ⁶⁸Ga, ¹⁸F, and ²²⁵Ac using Rosatom / Isotope JSC feedstock.',
       'fac.s3': 'ISO Class 5 Biologics & Sterile Fill-Finish',
-      'fac.c2Desc': 'Four 2,000 L single-use bioreactors, Grade A closed isolator fill-finish lines, and automated lyophilization.',
+      'fac.c2Desc': 'Two 200 L single-use clinical bioreactors, Grade A closed isolator fill-finish lines, and automated lyophilization.',
       'fac.s4': 'Independent QP Analytical Release',
       'fac.s4d': 'HPLC-MS/MS radiochemical purity, endotoxin, and sterility sign-off with unilateral hold authority.',
       'fac.s5': 'Decay-Aware Cold-Chain Dispatch',
@@ -223,13 +223,13 @@
       'story.c2Tag': 'Chapter 02 · Why Obninsk',
       'story.c2Title': 'A city built by physicists, turned toward oncology.',
       'story.c2P1': 'Obninsk sits along a quiet bend of the Protva river, ninety minutes southwest of Moscow’s major oncology centers. For seventy years, its institutes trained generations of nuclear physicists, dosimetrists, and radiochemists who understood radiation not as an abstraction, but as a daily craft.',
-      'story.c2P2': 'Putting Protva Biotech here meant building four connected wings around a single corridor: computational discovery, cyclotron irradiation and hot-cell synthesis, ISO Class 5 sterile fill-finish, and dedicated Type-A cold-chain dispatch bays facing the highway east.',
+      'story.c2P2': 'Putting Protva Biotech here meant building four focused wings around a single corridor and direct feedstock access to Rosatom’s Obninsk isotope ecosystem: analytical R&D, closed hot-cell synthesis, ISO Class 5 clinical fill-finish, and dedicated Type-A cold-chain bays facing the highway east.',
       'story.c2Cap': 'Buildings A–D · 139 Lenina Ave, Obninsk Science City, Kaluga Region.',
       'story.c3Tag': 'Chapter 03 · Behind Lead Glass',
       'story.c3Title': 'Automation bought back both purity and safety.',
       'story.c3P1': 'Early radiochemistry relied on manual glass rigs, practiced hands, and unavoidable operator exposure. One tired wrist or slight pH drift could spoil an entire day’s run and push a clinic’s morning schedule into chaos.',
-      'story.c3P2': 'Inside Building B, fourteen leaded hot-cells were redesigned around closed, single-use sterile cassettes. Between batches, the system switches cleanly between ¹⁷⁷Lu, ⁶⁸Ga, and ¹⁸F without opening the line—holding radiochemical purity above 95% while cutting whole-body operator dose by more than sixty percent across sixty-four consecutive validation runs.',
-      'story.c3Cap': 'Building B · Fourteen leaded hot-cells linked directly to the 18/9 MeV cyclotron.',
+      'story.c3P2': 'Inside Building B, eight leaded hot-cells were redesigned around closed, single-use sterile cassettes. Between batches, the system switches cleanly between ¹⁷⁷Lu, ⁶⁸Ga, and ¹⁸F without opening the line—holding radiochemical purity above 95% while cutting whole-body operator dose by more than sixty percent across sixty-four consecutive validation runs.',
+      'story.c3Cap': 'Building B · Eight leaded hot-cells for closed-cassette ¹⁷⁷Lu, ⁶⁸Ga, and ¹⁸F synthesis.',
       'story.c4Tag': 'Chapter 04 · The Charter',
       'story.c4Title': 'The right to say no is written into the wall.',
       'story.c4P1': 'When urgency rises, laboratories face a quiet temptation: shave a minute off review, relax a threshold, ship first and document later. Protva Biotech’s founders refused to leave that tension to personal courage alone.',
@@ -243,7 +243,7 @@
       'story.c6Tag': 'Chapter 06 · Every Morning',
       'story.c6Title': 'Turning fleeting physics into a calm morning.',
       'story.c6P1': 'Before dawn, the M3 corridor is still dark when the first shielded vans leave Obninsk. Passive NFC loggers record temperature every sixty seconds inside each Type-A drum. By the time a hospital pharmacist breaks the serialized seal, the vial matches the exact activity calculated hours earlier—down to the infusion chair.',
-      'story.c6P2': 'Six hundred forty-two people work here so that a patient sitting quietly in a clinic room never has to think about cyclotrons, decay constants, or road traffic. Like the river Protva beside the campus, the promise is simple: keep moving, stay clear, arrive on time.',
+      'story.c6P2': 'Ninety-six people work here so that a patient sitting quietly in a clinic room never has to think about hot-cells, decay constants, or road traffic. Like the river Protva beside the campus, the promise is simple: keep moving, stay clear, arrive on time.',
       'story.c6Cap': 'The Protva River, Kaluga Region — the quiet current that gave the laboratory its name.',
       'story.ch2Eyebrow': 'Today in Obninsk',
       'story.closeLead': 'What began as a single notebook sentence on Lenina Avenue became an integrated radiopharmaceutical campus where isotope irradiation, closed cassette synthesis, sterile biologics, and decay-aware dispatch share one clock.',
@@ -251,7 +251,7 @@
       'story.m1Lab': 'One continuous instrument',
       'story.m2Val': '< 4 h',
       'story.m2Lab': 'Cyclotron to clinic',
-      'story.m3Val': '642',
+      'story.m3Val': '96',
       'story.m3Lab': 'People holding the line',
       'story.cap1': 'Bldg. A–D · Obninsk, Kaluga Region',
       'story.cap2': 'Radiochemistry & hot-cell laboratory · Bldg. B',
@@ -265,17 +265,17 @@
       'story.tl1Title': 'Protva Biotech founded on Lenina Avenue',
       'story.tl1Body': 'Elena Morozova, Alexey Voronov, and Mikhail Lebedev incorporate Protva Biotech with one non-negotiable rule written into the charter: Quality (QP) and Radiation Safety hold unilateral veto authority over every batch.',
       'story.tl2Place': 'Kaluga Cluster',
-      'story.tl2Title': '18/9 MeV cyclotron and 14 leaded hot-cells commissioned',
-      'story.tl2Body': 'Closed-loop cassette radiochemistry begins qualification runs, uniting target irradiation and sterile purification inside one shielded corridor.',
+      'story.tl2Title': 'Eight leaded hot-cells and Rosatom feedstock line commissioned',
+      'story.tl2Body': 'Closed-loop cassette radiochemistry begins qualification runs with direct n.c.a. ¹⁷⁷Lu and ²²⁵Ac supply agreements in Obninsk.',
       'story.tl3Place': 'GMP Qualification',
       'story.tl3Title': 'First consecutive ¹⁷⁷Lu and ⁶⁸Ga GMP validation series',
       'story.tl3Body': 'Automated solid-phase purification stabilizes pH and radiochemical purity above 95%, cutting whole-body operator dose by more than half across 64 validation cycles.',
       'story.tl4Place': 'M3 Corridor',
       'story.tl4Title': 'Dedicated Type-A cold-chain lanes to Moscow',
-      'story.tl4Body': 'Backward decay calibration replaces shared courier routes, bringing median transit for short-lived PET tracers below 3.6 hours with continuous NFC temperature telemetry.',
+      'story.tl4Body': 'Backward decay calibration replaces shared couriers—bringing ¹⁸F transit below 3.6 hours on M3 while ⁶⁸Ga serves clinics within < 90 min or via generators.',
       'story.tl5Place': '24 Oncology Centers',
-      'story.tl5Title': 'ALPHA-BREAST Phase III and multi-center expansion',
-      'story.tl5Body': 'Six precision oncology programs span companion PET diagnostics, targeted alpha-therapy (PB-225Ac-HER2), and bispecific biologics across 24 partner clinics.',
+      'story.tl5Title': 'ALPHA-BREAST Phase I/IIa and multi-center expansion',
+      'story.tl5Body': 'Six oncology programs spanning approved ¹⁷⁷Lu/⁶⁸Ga supply, Phase I/IIa alpha-therapy (PB-225Ac-HER2), an ¹⁸F-FAPI pilot (IIT), and preclinical biologics.',
       'story.prEyebrow': 'Operating Charter',
       'story.prTitle': 'Three rules that have never changed.',
       'story.pr1Title': 'Physics sets the schedule',
@@ -402,9 +402,9 @@
       'pipe.centers': 'Центры',
       'pipe.fAll': 'Все',
       'pipe.fApproved': 'Одобрены',
-      'pipe.fPhase3': 'Фаза III',
-      'pipe.fPhase2': 'Фаза II',
-      'pipe.fPhase1': 'Фаза I',
+      'pipe.fPhase3': 'Фаза I/IIa',
+      'pipe.fPhase2': 'Пилот IIT',
+      'pipe.fPhase1': 'Доклиника',
       'pipe.searchLabel': 'Фильтр препаратов',
       'pipe.searchPh': 'Поиск по коду или нозологии…',
       'pipe.colCode': 'Код',
@@ -417,17 +417,17 @@
       'pipe.empty': 'По текущему фильтру программы не найдены.',
       'pipe.reset': 'Сбросить фильтры',
       'org.eyebrow': 'Структура',
-      'org.stmtStrong': '642 специалиста вокруг',
+      'org.stmtStrong': '96 специалистов вокруг',
       'org.stmtMuted': ' независимого выпуска QP и права вето радиационной безопасности.',
       'org.lead': 'Уполномоченное лицо по качеству (QP) и служба радиационной безопасности могут остановить выпуск серии независимо от графика. Нажмите на направление, чтобы раскрыть команды.',
-      'org.footnote': '* Служба радиационной безопасности (12 чел.) финансируется в блоке корпоративной поддержки (38 чел.) с независимым правом вето перед генеральным директором. Всего: 642 чел.',
+      'org.footnote': '* Служба радиационной безопасности (4 чел.) финансируется в блоке корпоративной поддержки (6 чел.) с независимым правом вето перед генеральным директором. Всего: 96 чел.',
       'fac.eyebrow': 'Производство',
       'fac.stmtStrong': 'Четыре контура контроля,',
-      'fac.stmtMuted': ' от облучения на циклотроне до калиброванной инфузии в клинике.',
-      'fac.s1': 'Облучение и синтез в горячих камерах',
-      'fac.c1Desc': 'Медицинский циклотрон 18/9 МэВ и 14 свинцовых камер для закрытого синтеза ¹⁷⁷Lu, ⁶⁸Ga, ¹⁸F и ²²⁵Ac.',
+      'fac.stmtMuted': ' от поставки сырья Росатома до калиброванной инфузии в клинике.',
+      'fac.s1': 'Синтез в закрытых горячих камерах',
+      'fac.c1Desc': 'Восемь свинцовых камер для закрытого синтеза ¹⁷⁷Lu, ⁶⁸Ga, ¹⁸F и ²²⁵Ac из сырья структур Росатома / АО «Изотоп».',
       'fac.s3': 'Стерильные биопрепараты ISO класс 5',
-      'fac.c2Desc': 'Четыре одноразовых биореактора по 2 000 л, изоляторы класса A и лиофильная сушка.',
+      'fac.c2Desc': 'Два одноразовых клинических биореактора по 200 л, изоляторы класса A и лиофильная сушка.',
       'fac.s4': 'Независимый аналитический выпуск QP',
       'fac.s4d': 'Контроль чистоты ВЭЖХ-МС, эндотоксинов и стерильности с правом блокировки серии.',
       'fac.s5': 'Логистика с учётом распада',
@@ -510,7 +510,7 @@
       'story.c6Tag': 'Глава 06 · Каждое утро',
       'story.c6Title': 'Превращая физику полураспада в спокойное утро.',
       'story.c6P1': 'До рассвета трасса М3 ещё пуста, когда первые экранированные машины выходят из Обнинска. Пассивные NFC-регистраторы каждые 60 секунд пишут температуру внутри каждого барабана типа A. Когда фармацевт вскрывает номерную пломбу, активность флакона совпадает с расчётом с точностью до кресла инфузии.',
-      'story.c6P2': 'Здесь работают 642 человека, чтобы пациент в палате никогда не думал о циклотронах, константах распада и пробках. Как река Протва рядом с кампусом, обещание простое: двигаться вперёд, быть прозрачными, приходить вовремя.',
+      'story.c6P2': 'Здесь работают 96 человек, чтобы пациент в палате никогда не думал о горячих камерах, константах распада и пробках. Как река Протва рядом с кампусом, обещание простое: двигаться вперёд, быть прозрачными, приходить вовремя.',
       'story.c6Cap': 'Река Протва, Калужская область — спокойное течение, давшее лаборатории её имя.',
       'story.ch2Eyebrow': 'Сегодня в Обнинске',
       'story.closeLead': 'Одна фраза из блокнота на проспекте Ленина выросла в единый радиофармацевтический комплекс, где облучение мишени, кассетный синтез, стерильные биопрепараты и логистика живут по общим часам.',
@@ -518,7 +518,7 @@
       'story.m1Lab': 'Единый инструмент',
       'story.m2Val': '< 4 ч',
       'story.m2Lab': 'От циклотрона до клиники',
-      'story.m3Val': '642',
+      'story.m3Val': '96',
       'story.m3Lab': 'Человека в команде',
       'story.cap1': 'Корпуса А–Д · Обнинск, Калужская обл.',
       'story.cap2': 'Радиохимическая лаборатория и горячие камеры · Корпус Б',
@@ -532,17 +532,17 @@
       'story.tl1Title': 'Основание Протва Биотех на проспекте Ленина',
       'story.tl1Body': 'Елена Морозова, Алексей Воронов и Михаил Лебедев учреждают компанию с непреложным правилом в уставе: отдел качества (QP) и служба радиационной безопасности имеют право вето на любую серию.',
       'story.tl2Place': 'Калужский кластер',
-      'story.tl2Title': 'Запуск циклотрона 18/9 МэВ и 14 горячих камер',
-      'story.tl2Body': 'Начинается квалификация закрытого кассетного синтеза, объединяющая облучение мишени и стерильную очистку в одном экранированном коридоре.',
+      'story.tl2Title': 'Запуск восьми горячих камер и линии сырья Росатома',
+      'story.tl2Body': 'Начинается квалификация закрытого кассетного синтеза с прямыми контрактами на поставку ¹⁷⁷Lu и ²²⁵Ac в Обнинске.',
       'story.tl3Place': 'Квалификация GMP',
       'story.tl3Title': 'Первые серии валидации GMP для ¹⁷⁷Lu и ⁶⁸Ga',
-      'story.tl3Body': 'Автоматизированная очистка стабилизирует pH и радиохимическую чистоту выше 95%, снижая дозу на персонал более чем вдвое за 64 цикла.',
+      'story.tl3Body': 'Автоматизированная очистка стабилизирует pH и радиохимическую чистоту выше 95%, снижая дозу на персонал более чем на 60% за 64 цикла.',
       'story.tl4Place': 'Трасса М3',
       'story.tl4Title': 'Выделенные маршруты типа A в Москву',
-      'story.tl4Body': 'Калибровка от момента инфузии заменяет общие курьерские линии: медианная доставка короткоживущих ПЭТ-трейсеров падает ниже 3,6 часа с контролем NFC.',
+      'story.tl4Body': 'Калибровка от момента инфузии держит доставку ¹⁸F ниже 3,6 ч по М3, а ⁶⁸Ga поставляется в радиусе < 90 мин или через генераторы.',
       'story.tl5Place': '24 онкоцентра',
-      'story.tl5Title': 'Фаза III ALPHA-BREAST и расширение сети',
-      'story.tl5Body': 'Шесть программ прецизионной онкологии охватывают ПЭТ-диагностику, таргетную альфа-терапию (PB-225Ac-HER2) и биспецифические антитела в 24 клиниках.',
+      'story.tl5Title': 'Фаза I/IIa ALPHA-BREAST и расширение сети',
+      'story.tl5Body': 'Шесть программ онкологии: одобренные поставки ¹⁷⁷Lu/⁶⁸Ga, альфа-терапия Фазы I/IIa (PB-225Ac-HER2), пилот ¹⁸F-FAPI (IIT) и доклиника.',
       'story.prEyebrow': 'Принципы устава',
       'story.prTitle': 'Три правила, которые не менялись.',
       'story.pr1Title': 'График задаёт физика',
@@ -563,7 +563,7 @@
   const STUDIES = {
     alpha: {
       img: 'assets/images/alpha-therapy-petct.jpg',
-      code: { en: 'PB-225Ac-HER2 · PHASE III', ru: 'PB-225Ac-HER2 · ФАЗА III' },
+      code: { en: 'PB-225Ac-HER2 · PHASE I/IIa', ru: 'PB-225Ac-HER2 · ФАЗА I/IIa' },
       stat: { en: 't½ 9.92 d', ru: 't½ 9,92 дн.' },
       title: { en: 'Targeted Alpha-Therapy for Solid Tumors', ru: 'Таргетная альфа-терапия солидных опухолей' },
       desc: {
@@ -572,7 +572,7 @@
       },
       specs: [
         { k: 'innov.specTarget', v: { en: 'HER2+ refractory', ru: 'HER2+ рефрактерные' } },
-        { k: 'innov.specStage', v: { en: 'Phase III (14 sites)', ru: 'Фаза III (14 центров)' } },
+        { k: 'innov.specStage', v: { en: 'Phase I/IIa (6 sites)', ru: 'Фаза I/IIa (6 центров)' } },
         { k: 'innov.specMetric', v: { en: '≥ 94.0% purity', ru: 'Чистота ≥ 94,0%' } }
       ]
     },
@@ -593,7 +593,7 @@
     },
     bispecific: {
       img: 'assets/images/bispecific-antibody.jpg',
-      code: { en: 'PB-401 mAb · PHASE II', ru: 'PB-401 mAb · ФАЗА II' },
+      code: { en: 'PB-401 mAb · PRECLINICAL', ru: 'PB-401 mAb · ДОКЛИНИКА' },
       stat: { en: '≥ 99.1%', ru: '≥ 99,1%' },
       title: { en: 'Dual Checkpoint Bispecific Antibodies', ru: 'Биспецифические антитела двойной блокады' },
       desc: {
@@ -602,7 +602,7 @@
       },
       specs: [
         { k: 'innov.specTarget', v: { en: 'NSCLC (PD-1/LAG-3)', ru: 'НМРЛ (PD-1/LAG-3)' } },
-        { k: 'innov.specStage', v: { en: 'Phase II (9 sites)', ru: 'Фаза II (9 центров)' } },
+        { k: 'innov.specStage', v: { en: 'Advanced Preclinical', ru: 'Расширенная доклиника' } },
         { k: 'innov.specMetric', v: { en: 't½ 18 d PK', ru: 't½ 18 дн. ФК' } }
       ]
     },
@@ -647,33 +647,33 @@
       }
     },
     {
-      code: 'PB-225Ac-HER2', brand: 'ALPHA-BREAST', stage: 'phase3', centers: 14,
+      code: 'PB-225Ac-HER2', brand: 'ALPHA-BREAST', stage: 'phase3', centers: 6,
       halfLife: { en: '9.92 d', ru: '9,92 дн.' }, purity: '≥ 94.0%', isotope: '²²⁵Ac',
       indication: { en: 'HER2+ Refractory Solid Tumors', ru: 'HER2+ рефрактерные опухоли' },
       modality: { en: 'Targeted Alpha-Therapy (²²⁵Ac)', ru: 'Альфа-терапия (²²⁵Ac)' },
-      stageLabel: { en: 'Phase III', ru: 'Фаза III' },
+      stageLabel: { en: 'Phase I/IIa', ru: 'Фаза I/IIa' },
       summary: {
         en: 'Ultra-short-range high-LET alpha emitter conjugated to an engineered HER2 nanobody, sparing healthy surrounding marrow and organ tissue.',
         ru: 'Альфа-эмиттер с коротким пробегом излучения, конъюгированный с нанотелом HER2 для защиты здоровых тканей.'
       }
     },
     {
-      code: 'PB-401 mAb', brand: 'KASKAD-PD1', stage: 'phase2', centers: 9,
+      code: 'PB-401 mAb', brand: 'KASKAD-PD1', stage: 'phase1', centers: 0,
       halfLife: { en: '18 d', ru: '18 дн.' }, purity: '≥ 99.1%', isotope: 'mAb',
       indication: { en: 'Non-Small Cell Lung Cancer', ru: 'НМРЛ (рак лёгкого)' },
       modality: { en: 'Bispecific PD-1/LAG-3 mAb', ru: 'Биспецифическое антитело' },
-      stageLabel: { en: 'Phase II', ru: 'Фаза II' },
+      stageLabel: { en: 'Advanced Preclinical', ru: 'Доклиника (IND)' },
       summary: {
-        en: 'Humanized bispecific checkpoint inhibitor manufactured in 2,000 L single-use bioreactors under ISO Class 5 sterility.',
-        ru: 'Гуманизированный биспецифический ингибитор контрольных точек, производимый в одноразовых биореакторах 2 000 л (ISO 5).'
+        en: 'Humanized bispecific checkpoint inhibitor manufactured in 200 L single-use clinical bioreactors under ISO Class 5 sterility.',
+        ru: 'Гуманизированный биспецифический ингибитор контрольных точек, производимый в одноразовых биореакторах 200 л (ISO 5).'
       }
     },
     {
-      code: 'PB-18F-FAPI', brand: 'FIBROMAP', stage: 'phase2', centers: 8,
+      code: 'PB-18F-FAPI', brand: 'FIBROMAP', stage: 'phase2', centers: 4,
       halfLife: { en: '110 min', ru: '110 мин' }, purity: '≥ 97.2%', isotope: '¹⁸F',
       indication: { en: 'Pancreatic & Gastric Imaging', ru: 'Опухоли ПЖ и желудка' },
       modality: { en: 'CAF-Targeted PET Tracer (¹⁸F)', ru: 'ПЭТ-трейсер CAF (¹⁸F)' },
-      stageLabel: { en: 'Phase II', ru: 'Фаза II' },
+      stageLabel: { en: 'IIT Pilot', ru: 'Пилот IIT' },
       summary: {
         en: 'Next-generation fibroblast activation protein inhibitor tracer offering high tumor-to-background contrast without fasting requirements.',
         ru: 'Ингибитор белка активации фибробластов нового поколения с высоким контрастом опухоль/фон без строгой диеты перед ПЭТ.'
@@ -684,7 +684,7 @@
       halfLife: { en: '2–8 °C', ru: '2–8 °C' }, purity: '≥ 92.0%', isotope: 'mRNA',
       indication: { en: 'Glioblastoma Multiforme', ru: 'Мультиформная глиобластома' },
       modality: { en: 'LNP-mRNA Cytokine Therapy', ru: 'мРНК-цитокины в LNP' },
-      stageLabel: { en: 'Phase I / Pre-IND', ru: 'Фаза I / Pre-IND' },
+      stageLabel: { en: 'Preclinical', ru: 'Доклиника' },
       summary: {
         en: 'Locally delivered lipid-nanoparticle mRNA construct designed to remodel the immunosuppressive glioblastoma microenvironment.',
         ru: 'Липидные наночастицы с мРНК для локального ремоделирования иммуносупрессивного микроокружения глиобластомы.'
@@ -694,7 +694,7 @@
 
   const ORG_ROWS = [
     {
-      key: 'exec', fte: '18', veto: false,
+      key: 'exec', fte: '6', veto: false,
       title: { en: 'Executive Office & Governance', ru: 'Аппарат генерального директора' },
       lead: { en: 'Chief Executive Officer · Board Oversight', ru: 'Генеральный директор · Совет директоров' },
       desc: {
@@ -702,55 +702,54 @@
         ru: 'Определяет научную стратегию, распределение инвестиций и независимость контуров качества и радиационной безопасности.'
       },
       subs: [
-        { name: { en: 'Strategy & Alliances', ru: 'Стратегия и альянсы' }, count: 8 },
-        { name: { en: 'Internal Audit', ru: 'Внутренний аудит' }, count: 6 },
-        { name: { en: 'Board Secretariat', ru: 'Секретариат совета' }, count: 4 }
+        { name: { en: 'Strategy & Rosatom Alliances', ru: 'Стратегия и партнёрства' }, count: 3 },
+        { name: { en: 'Governance & Audit', ru: 'Аудит и совет' }, count: 3 }
       ]
     },
     {
-      key: 'rd', fte: '164', veto: false,
+      key: 'rd', fte: '22', veto: false,
       title: { en: 'R&D & Translational Science', ru: 'R&D и трансляционная наука' },
       lead: { en: 'Chief Scientific Officer', ru: 'Директор по науке (CSO)' },
       desc: {
-        en: 'Discovers novel chelators, bispecific antibodies, and LNP-mRNA oncology candidates with in-house bioinformatics and preclinical pharmacology.',
-        ru: 'Разработка новых хелаторов, биспецифических антител и мРНК-платформ с собственной доклинической базой и биоинформатикой.'
+        en: 'Develops chelators, preclinical biologics, and radiotracer synthesis protocols aligned with Obninsk isotope supply.',
+        ru: 'Разработка хелаторов, доклинических биопрепаратов и протоколов синтеза под обнинскую сырьевую базу.'
       },
       subs: [
-        { name: { en: 'Radiochemistry', ru: 'Радиохимия' }, count: 48 },
-        { name: { en: 'Molecular Biologics', ru: 'Молекулярная биология' }, count: 56 },
-        { name: { en: 'Preclinical & Bioinfo', ru: 'Доклиника и биоинфо' }, count: 60 }
+        { name: { en: 'Radiochemistry', ru: 'Радиохимия' }, count: 9 },
+        { name: { en: 'Biologics & Formulations', ru: 'Биопрепараты' }, count: 7 },
+        { name: { en: 'Preclinical & Dosimetry', ru: 'Доклиника и дозиметрия' }, count: 6 }
       ]
     },
     {
-      key: 'ops', fte: '196', veto: false,
+      key: 'ops', fte: '28', veto: false,
       title: { en: 'Manufacturing & GMP Operations', ru: 'Производство и GMP-комплекс' },
       lead: { en: 'Chief Operating Officer', ru: 'Операционный директор (COO)' },
       desc: {
-        en: 'Runs continuous medical cyclotron irradiation, closed leaded hot-cells, 4×2,000 L bioreactors, and ISO Class 5 sterile fill-finish.',
-        ru: 'Круглосуточная работа циклотрона, закрытых горячих камер, биореакторов 4×2 000 л и линии стерильного розлива ISO 5.'
+        en: 'Runs eight closed leaded hot-cells, two 200 L single-use clinical bioreactors, and ISO Class 5 sterile fill-finish.',
+        ru: 'Работа восьми закрытых горячих камер, двух клинических биореакторов по 200 л и линии стерильного розлива ISO 5.'
       },
       subs: [
-        { name: { en: 'Cyclotron & Hot-Cells', ru: 'Циклотрон и камеры' }, count: 62 },
-        { name: { en: 'Sterile Fill-Finish', ru: 'Стерильный розлив' }, count: 84 },
-        { name: { en: 'Engineering & HVAC', ru: 'Инженерия и чистые зоны' }, count: 50 }
+        { name: { en: 'Hot-Cells & Synthesis', ru: 'Горячие камеры' }, count: 10 },
+        { name: { en: 'Sterile Fill-Finish', ru: 'Стерильный розлив' }, count: 11 },
+        { name: { en: 'Engineering & HVAC', ru: 'Инженерия и чистые зоны' }, count: 7 }
       ]
     },
     {
-      key: 'clin', fte: '82', veto: false,
+      key: 'clin', fte: '12', veto: false,
       title: { en: 'Clinical Development & Pharmacovigilance', ru: 'Клинические исследования и ФН' },
       lead: { en: 'Chief Medical Officer', ru: 'Медицинский директор (CMO)' },
       desc: {
-        en: 'Leads Phase I–III multi-center oncology trials across 24 partner clinics with continuous safety signal monitoring.',
-        ru: 'Многоцентровые онкоисследования I–III фаз в 24 клиниках с круглосуточным фармаконадзором.'
+        en: 'Coordinates Phase I/IIa dosimetry trials across 6 partner clinics and investigator-initiated ¹⁸F-FAPI pilot studies.',
+        ru: 'Координация дозиметрии Фазы I/IIa в 6 центрах и пилотных инициативных исследований ¹⁸F-FAPI.'
       },
       subs: [
-        { name: { en: 'Clinical Operations', ru: 'Клинические операции' }, count: 44 },
-        { name: { en: 'Medical Affairs', ru: 'Медицинский отдел' }, count: 22 },
-        { name: { en: 'Pharmacovigilance', ru: 'Фармаконадзор' }, count: 16 }
+        { name: { en: 'Clinical Operations', ru: 'Клинические операции' }, count: 6 },
+        { name: { en: 'Medical & Dosimetry', ru: 'Медицина и дозиметрия' }, count: 4 },
+        { name: { en: 'Pharmacovigilance', ru: 'Фармаконадзор' }, count: 2 }
       ]
     },
     {
-      key: 'qa', fte: '88', veto: true,
+      key: 'qa', fte: '14', veto: true,
       title: { en: 'Quality Assurance, QC & Regulatory', ru: 'Качество, QC и регистрация' },
       lead: { en: 'Qualified Person (QP)', ru: 'Уполномоченное лицо (QP)' },
       desc: {
@@ -758,37 +757,36 @@
         ru: 'Независимый выпуск серий по правилам GMP ЕАЭС № 77 и ФЗ № 61-ФЗ с правом односторонней блокировки.'
       },
       subs: [
-        { name: { en: 'QA / QMS Systems', ru: 'Система качества (QA)' }, count: 36 },
-        { name: { en: 'Analytical QC Lab', ru: 'Аналитика (QC)' }, count: 34 },
-        { name: { en: 'EAEU / GRLS Reg', ru: 'Регистрация ЕАЭС / ГРЛС' }, count: 18 }
+        { name: { en: 'QA / QMS Systems', ru: 'Система качества (QA)' }, count: 5 },
+        { name: { en: 'Analytical QC Lab', ru: 'Аналитика (QC)' }, count: 6 },
+        { name: { en: 'EAEU / GRLS Reg', ru: 'Регистрация ЕАЭС / ГРЛС' }, count: 3 }
       ]
     },
     {
-      key: 'comm', fte: '56', veto: false,
+      key: 'comm', fte: '8', veto: false,
       title: { en: 'Hospital Access, Cold-Chain & Digital', ru: 'Доступ, холодовая цепь и IT' },
       lead: { en: 'VP Commercial & Logistics', ru: 'Директор по логистике и развитию' },
       desc: {
-        en: 'Coordinates oncology center supply schedules, decay-aware shielded couriers, and hospital dossier integration.',
-        ru: 'Координация графиков поставок в онкоцентры, экранированная курьерская сеть и цифровые протоколы.'
+        en: 'Coordinates ¹⁸F (< 3.6 h M3), ⁶⁸Ga (< 90 min / generators), and ¹⁷⁷Lu/²²⁵Ac air-freight schedules for 24 partner clinics.',
+        ru: 'Координация ¹⁸F (< 3,6 ч по М3), ⁶⁸Ga (< 90 мин / генераторы) и авиадоставки ¹⁷⁷Lu/²²⁵Ac в 24 клиники.'
       },
       subs: [
-        { name: { en: 'Hospital Access', ru: 'Работа с онкоцентрами' }, count: 24 },
-        { name: { en: 'Cold-Chain Dispatch', ru: 'Холодовая доставка' }, count: 20 },
-        { name: { en: 'Digital Systems', ru: 'Цифровые системы' }, count: 12 }
+        { name: { en: 'Hospital Access', ru: 'Работа с онкоцентрами' }, count: 3 },
+        { name: { en: 'Cold-Chain Dispatch', ru: 'Холодовая доставка' }, count: 3 },
+        { name: { en: 'Digital Systems', ru: 'Цифровые системы' }, count: 2 }
       ]
     },
     {
-      key: 'corp', fte: '38', veto: true,
-      title: { en: 'Corporate Support & Radiation Safety (HSE)*', ru: 'Финансы, право, HR и РБ*' },
+      key: 'corp', fte: '6', veto: true,
+      title: { en: 'Corporate Support & Radiation Safety (HSE)*', ru: 'Финансы, право и РБ*' },
       lead: { en: 'CFO & Independent HSE Director', ru: 'CFO и главный инженер по РБ' },
       desc: {
-        en: 'Manages finance, legal, talent academy, and ring-fenced funding for the independent Radiation Safety & HSE line (12 FTE) reporting directly to the CEO.',
-        ru: 'Финансы, право, академия кадров и защищённый бюджет независимой службы радиационной безопасности (12 чел.) с прямым вето перед CEO.'
+        en: 'Manages finance, legal, and ring-fenced funding for the independent Radiation Safety & HSE line (4 FTE) reporting directly to the CEO.',
+        ru: 'Финансы, право и защищённый бюджет независимой службы радиационной безопасности (4 чел.) с прямым вето перед CEO.'
       },
       subs: [
-        { name: { en: 'Finance & Legal', ru: 'Финансы и право' }, count: 16 },
-        { name: { en: 'HR & Academy', ru: 'HR и академия' }, count: 10 },
-        { name: { en: 'Radiation Safety & HSE*', ru: 'РБ и охрана труда*' }, count: 12 }
+        { name: { en: 'Finance & Legal', ru: 'Финансы и право' }, count: 2 },
+        { name: { en: 'Radiation Safety & HSE*', ru: 'РБ и охрана труда*' }, count: 4 }
       ]
     }
   ];
@@ -796,35 +794,29 @@
   const PUBLICATIONS = [
     {
       date: 'DEC 2026',
-      href: 'docs/papers/alpha-breast-dosimetry.pdf',
-      pages: { en: '20 pp. PDF', ru: '20 стр. PDF' },
       tag: { en: 'Clinical Readout', ru: 'Клинические данные' },
-      title: { en: 'ALPHA-BREAST Phase III crosses interim dosimetry review milestone', ru: 'Фаза III ALPHA-BREAST прошла промежуточный аудит дозиметрии' },
+      title: { en: 'ALPHA-BREAST Phase I/IIa completes interim renal dosimetry review', ru: 'Фаза I/IIa ALPHA-BREAST завершила промежуточную почечную дозиметрию' },
       body: {
-        en: 'Multi-center dosimetry modeling across 14 partner oncology centers confirms reproducible kidney-sparing margins for PB-225Ac-HER2.',
-        ru: 'Многоцентровая дозиметрия в 14 онкоцентрах подтвердила воспроизводимый профиль безопасности для PB-225Ac-HER2.'
+        en: 'Dosimetry across 6 partner oncology centers confirms reproducible kidney-sparing margins below 23 Gy for PB-225Ac-HER2.',
+        ru: 'Дозиметрия в 6 онкоцентрах подтвердила воспроизводимый запас по почкам ниже порога 23 Гр (Gy) для PB-225Ac-HER2.'
       }
     },
     {
       date: 'OCT 2026',
-      href: 'docs/papers/lu177-closed-cassette.pdf',
-      pages: { en: '30 pp. PDF', ru: '30 стр. PDF' },
-      tag: { en: 'Preprint · Radiochemistry', ru: 'Препринт · Радиохимия' },
-      title: { en: 'Closed-cassette ¹⁷⁷Lu purification exceeding 97% radiochemical purity', ru: 'Закрытый кассетный синтез ¹⁷⁷Lu с чистотой выше 97%' },
+      tag: { en: 'Radiochemistry', ru: 'Радиохимия' },
+      title: { en: 'Closed-cassette ¹⁷⁷Lu purification exceeding 95% radiochemical purity', ru: 'Закрытый кассетный синтез ¹⁷⁷Lu с чистотой выше 95%' },
       body: {
-        en: 'Comparative run log across 64 consecutive synthesis cycles showing automated stabilization of pH and reduced operator dose.',
-        ru: 'Анализ 64 последовательных циклов синтеза: автоматическая стабилизация pH и снижение дозовой нагрузки персонала.'
+        en: 'Comparative run log across 64 consecutive synthesis cycles showing automated stabilization of pH and >60% lower operator dose.',
+        ru: 'Анализ 64 последовательных циклов синтеза: автоматическая стабилизация pH и снижение дозы персонала более чем на 60%.'
       }
     },
     {
       date: 'AUG 2026',
-      href: 'docs/papers/obninsk-moscow-coldchain.pdf',
-      pages: { en: '50 pp. PDF', ru: '50 стр. PDF' },
-      tag: { en: 'Partnership', ru: 'Партнёрство' },
-      title: { en: 'Obninsk–Moscow express cold-chain expands to 24 partner clinics', ru: 'Экспресс-доставка Обнинск–Москва расширена до 24 клиник' },
+      tag: { en: 'Logistics', ru: 'Логистика' },
+      title: { en: 'Obninsk–Moscow express lanes expand across 24 partner clinics', ru: 'Экспресс-маршруты Обнинск–Москва расширены до 24 клиник' },
       body: {
-        en: 'Dedicated Type-A shielded dispatch lanes cut median transit time for short-lived ⁶⁸Ga and ¹⁸F tracers under 3.6 hours.',
-        ru: 'Выделенные маршруты доставки типа A сократили медианное время пути для ⁶⁸Ga и ¹⁸F ниже 3,6 часа.'
+        en: 'Dedicated Type-A lanes keep ¹⁸F transit below 3.6 hours on M3, while ⁶⁸Ga serves clinics within 90 minutes or via generators.',
+        ru: 'Выделенные маршруты типа A держат доставку ¹⁸F ниже 3,6 ч по М3, а ⁶⁸Ga поставляется в радиусе 90 мин или через генераторы.'
       }
     }
   ];
@@ -983,7 +975,6 @@
         <div>
           <h3>${pub.title[currentLang]}</h3>
           <p>${pub.body[currentLang]}</p>
-          <a href="${pub.href}" target="_blank" rel="noopener noreferrer" class="pub-paper-link">${currentLang === 'ru' ? `Открыть PDF (${pub.pages.ru}) ↗` : `Read full paper (${pub.pages.en}) ↗`}</a>
         </div>
         <span class="pub-tag">${pub.tag[currentLang]}</span>
       </article>
