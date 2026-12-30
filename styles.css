@@ -1182,6 +1182,23 @@ body.story-noir .story-plate-stage {
   .story-pair-media { transform: none !important; }
 }
 
+.story-dark-to-light {
+  height: clamp(140px, 22vh, 240px);
+  background: linear-gradient(
+    to bottom,
+    #050911 0%,
+    #0F1A2E 24%,
+    #344666 52%,
+    #99A7BE 78%,
+    #E6EBF3 92%,
+    #FFFFFF 100%
+  );
+  pointer-events: none;
+}
+body.story-noir .site-footer {
+  border-top-color: transparent;
+}
+
 .story-close-cta {
   display: flex;
   flex-wrap: wrap;
