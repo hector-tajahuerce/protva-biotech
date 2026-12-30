@@ -1,71 +1,1022 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=2.2cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage{hyperref}
 \usepackage{microtype}
 
-\title{\textbf{Decay-Calibrated Type-A Shielded Logistics for Short-Lived $^{68}$Ga and $^{18}$F Radiotracers Across the Obninsk--Moscow Oncology Corridor}}
-\author{
-  I.~O.~Kuznetsova$^{1}$, D.~A.~Sokolov$^{1}$, A.~V.~Petrov$^{1}$, A.~S.~Voronov$^{1}$ \\
-  \small $^{1}$Protva Biotech JSC (AO ``Protva Biotech''), Obninsk Science City, Kaluga Region, Russia
+\definecolor{pbprimary}{HTML}{0B2241}
+\definecolor{pbaccent}{HTML}{5B72D6}
+\definecolor{pbmuted}{HTML}{5B6B82}
+\definecolor{pblight}{HTML}{F4F6FA}
+\definecolor{pbwarn}{HTML}{FFFBEB}
+\definecolor{pbwarnborder}{HTML}{D97706}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=pbaccent,
+  citecolor=pbaccent,
+  urlcolor=pbaccent
 }
-\date{August 2026 \quad|\quad Technical Partnership Report \texttt{PB-LG-2026-01}}
+
+\titleformat{\section}{\large\bfseries\color{pbprimary}}{\thesection.}{0.6em}{}[\vspace{-0.4em}\textcolor{pbaccent}{\titlerule[0.8pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{pbprimary}}{\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{pbmuted}\textsc{Protva Biotech JSC $\cdot$ Obninsk Science City}}
+\fancyhead[R]{\scriptsize\color{pbmuted}\texttt{PB-LG-2026-01}}
+\fancyfoot[L]{\scriptsize\color{pbmuted}Prototype Scientific Manuscript $\cdot$ Modeled Demonstration Data}
+\fancyfoot[R]{\scriptsize\color{pbprimary}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
 
 \begin{document}
-\maketitle
+% PAGE 1: COVER
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[pbprimary] (current page.south west) rectangle (current page.north east);
+  \fill[pbaccent, opacity=0.38] (current page.north east) circle (10cm);
+\end{tikzpicture}
+\color{white}
+\vspace*{2.0cm}
+\noindent{\small\bfseries\textsc{Protva Biotech JSC $\cdot$ Technical Monograph $\cdot$ PB-LG-2026-01}}
 
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Notice:} This technical report is an illustrative prototype authored for the Protva Biotech JSC demonstration dossier. Transit timings, dispatch SLA metrics, and clinic counts are modeled demonstration figures illustrating decay-aware logistics engineering.}}
+\vspace{1.0cm}
+\noindent{\Huge\bfseries Decay-Calibrated Type-A Shielded Logistics for Short-Lived $^{68}$Ga and $^{18}$F Radiotracers\par}
 
-\vspace{1em}
-\begin{abstract}
-Diagnostic positron emission tomography (PET) tracers labeled with $^{68}$Ga ($t_{1/2} = 68\,$min) and $^{18}$F ($t_{1/2} = 110\,$min) lose clinically usable activity rapidly during transit, making supply-chain latency a direct determinant of image quality and patient throughput. We describe the expansion of the Obninsk--Moscow Type-A shielded dispatch corridor to 24 partner oncology clinics. By pairing backward-calibrated synthesis scheduling with dedicated morning courier lanes and NFC temperature/activity telemetry, median door-to-receiving-desk transit time fell from $4.4\,$h to $3.55\,$h, preserving usable activity at injection with a $99.4\%$ on-time arrival SLA across the modeled schedule.
-\end{abstract}
+\vspace{0.8cm}
+\noindent{\large Engineering handbook, IAEA SSR-6 regulatory compliance, backward decay math, Monte Carlo latency modeling, and 24-clinic operational profiles across the Obninsk--Moscow corridor.\par}
 
-\section{Introduction}
-Unlike conventional biologics shipped on weekly schedules, short-lived PET radiotracers obey strict exponential decay:
+\vspace{1.2cm}
+\noindent\fcolorbox{white}{white}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\color{pbprimary}\small\textbf{Notice:} Illustrative 50-page technical monograph prototype prepared for Protva Biotech JSC. All transit timings, SLA rates, and clinic profiles represent modeled operational estimates.}}
+
+\vfill
+\noindent I.~O.~Kuznetsova $\cdot$ D.~A.~Sokolov $\cdot$ A.~V.~Petrov $\cdot$ A.~S.~Voronov\\
+{\small Protva Biotech JSC $\cdot$ 139 Lenina Ave, Obninsk Science City, Kaluga Region, Russia}
+\vspace{0.5cm}
+\noindent\rule{\textwidth}{0.5pt}\\[0.4em]
+\textbf{Institutional White Paper} \hfill \textbf{August 2026} \hfill \textbf{50 Pages $\cdot$ 24 Clinics}
+\end{titlepage}
+
+\newpage\section*{Executive Summary \& Contents}
+Short-lived PET tracers labeled with $^{68}$Ga ($t_{1/2} = 68\,$min) and $^{18}$F ($t_{1/2} = 110\,$min) decay rapidly in transit. Dedicated Obninsk--Moscow Type-A shielded express lanes reduced median transit time from $4.40\,$h to $3.55\,$h with a $99.4\%$ on-time activity-window SLA across 24 partner clinics.
+\vspace{0.3cm}
+\begingroup
+\fontsize{7.5}{9.2}\selectfont
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0em}{1.8em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+
+\newpage\section{Decay Physics \& Backward Calibration}
 \begin{equation}
-  A_{\mathrm{prep}} = A_{\mathrm{inj}} \cdot 2^{\,\Delta t / t_{1/2}},
+  A_{\mathrm{prep}} = A_{\mathrm{inj}} \cdot 2^{\,\Delta t / t_{1/2}}.
 \end{equation}
-where $\Delta t$ is the total elapsed interval from end-of-synthesis (EOS) through independent QP release, shielded packing, transit, and hospital receiving-desk assay. For $^{68}$Ga ($t_{1/2} = 68\,$min), every additional 30\,min of transit delay demands a $35.7\%$ increase in starting activity at EOS---raising both cyclotron/generator cost and radiation shielding requirements.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth, height=7.0cm,
+  title={\small\bfseries Starting Activity Multiplier vs.\ Transit Delay},
+  xlabel={Elapsed Time (hours)}, ylabel={Multiplier ($A_{\mathrm{prep}}/A_{\mathrm{inj}}$)},
+  xmin=0, xmax=4.0, ymin=1, ymax=12, grid=major, grid style={gray!20}, legend pos=north west
+]
+\addplot[pbprimary, very thick] coordinates {(0.00,1.00) (0.33,1.23) (0.67,1.50) (1.00,1.84) (1.33,2.26) (1.67,2.77) (2.00,3.40) (2.33,4.17) (2.67,5.11) (3.00,6.26) (3.33,7.68) (3.67,9.42) (4.00,11.55)};
+\addlegendentry{$^{68}$Ga (68 min)}
+\addplot[pbaccent, very thick, dashed] coordinates {(0.00,1.00) (0.33,1.13) (0.67,1.29) (1.00,1.46) (1.33,1.66) (1.67,1.88) (2.00,2.13) (2.33,2.42) (2.67,2.74) (3.00,3.11) (3.33,3.53) (3.67,4.00) (4.00,4.54)};
+\addlegendentry{$^{18}$F (110 min)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
 
-\section{Corridor Architecture}
-The expanded Obninsk--Moscow logistics network integrates three operational layers:
+
+\newpage\section{Decay Penalty Schedule: $^{68}$Ga (68 min)}
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\textbf{Elapsed Time ($\Delta t$)} & \textbf{Retained Activity} & \textbf{Multiplier ($A_{\mathrm{prep}}/A_{\mathrm{inj}}$)} \\
+\midrule
+    30 min (0.5 h) & 73.65\% & 1.358$\times$ \\
+    60 min (1.0 h) & 54.25\% & 1.843$\times$ \\
+    90 min (1.5 h) & 39.96\% & 2.503$\times$ \\
+    120 min (2.0 h) & 29.43\% & 3.398$\times$ \\
+    150 min (2.5 h) & 21.68\% & 4.614$\times$ \\
+    180 min (3.0 h) & 15.96\% & 6.264$\times$ \\
+    210 min (3.5 h) & 11.76\% & 8.505$\times$ \\
+    240 min (4.0 h) & 8.66\% & 11.547$\times$ \\
+    270 min (4.5 h) & 6.38\% & 15.677$\times$ \\
+    300 min (5.0 h) & 4.70\% & 21.285$\times$ \\
+    330 min (5.5 h) & 3.46\% & 28.899$\times$ \\
+    360 min (6.0 h) & 2.55\% & 39.236$\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage\section{Decay Penalty Schedule: $^{18}$F (110 min)}
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\textbf{Elapsed Time ($\Delta t$)} & \textbf{Retained Activity} & \textbf{Multiplier ($A_{\mathrm{prep}}/A_{\mathrm{inj}}$)} \\
+\midrule
+    30 min (0.5 h) & 82.78\% & 1.208$\times$ \\
+    60 min (1.0 h) & 68.52\% & 1.459$\times$ \\
+    90 min (1.5 h) & 56.72\% & 1.763$\times$ \\
+    120 min (2.0 h) & 46.95\% & 2.130$\times$ \\
+    150 min (2.5 h) & 38.86\% & 2.573$\times$ \\
+    180 min (3.0 h) & 32.17\% & 3.109$\times$ \\
+    210 min (3.5 h) & 26.63\% & 3.756$\times$ \\
+    240 min (4.0 h) & 22.04\% & 4.537$\times$ \\
+    270 min (4.5 h) & 18.24\% & 5.481$\times$ \\
+    300 min (5.0 h) & 15.10\% & 6.622$\times$ \\
+    330 min (5.5 h) & 12.50\% & 8.000$\times$ \\
+    360 min (6.0 h) & 10.35\% & 9.665$\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage\section{Decay Penalty Schedule: $^{177}$Lu (6.65 d)}
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\textbf{Elapsed Time ($\Delta t$)} & \textbf{Retained Activity} & \textbf{Multiplier ($A_{\mathrm{prep}}/A_{\mathrm{inj}}$)} \\
+\midrule
+    30 min (0.5 h) & 99.78\% & 1.002$\times$ \\
+    60 min (1.0 h) & 99.57\% & 1.004$\times$ \\
+    90 min (1.5 h) & 99.35\% & 1.007$\times$ \\
+    120 min (2.0 h) & 99.14\% & 1.009$\times$ \\
+    150 min (2.5 h) & 98.92\% & 1.011$\times$ \\
+    180 min (3.0 h) & 98.71\% & 1.013$\times$ \\
+    210 min (3.5 h) & 98.49\% & 1.015$\times$ \\
+    240 min (4.0 h) & 98.28\% & 1.018$\times$ \\
+    270 min (4.5 h) & 98.06\% & 1.020$\times$ \\
+    300 min (5.0 h) & 97.85\% & 1.022$\times$ \\
+    330 min (5.5 h) & 97.64\% & 1.024$\times$ \\
+    360 min (6.0 h) & 97.43\% & 1.026$\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage\section{Decay Penalty Schedule: $^{225}$Ac (9.92 d)}
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\textbf{Elapsed Time ($\Delta t$)} & \textbf{Retained Activity} & \textbf{Multiplier ($A_{\mathrm{prep}}/A_{\mathrm{inj}}$)} \\
+\midrule
+    30 min (0.5 h) & 99.85\% & 1.001$\times$ \\
+    60 min (1.0 h) & 99.71\% & 1.003$\times$ \\
+    90 min (1.5 h) & 99.56\% & 1.004$\times$ \\
+    120 min (2.0 h) & 99.42\% & 1.006$\times$ \\
+    150 min (2.5 h) & 99.27\% & 1.007$\times$ \\
+    180 min (3.0 h) & 99.13\% & 1.009$\times$ \\
+    210 min (3.5 h) & 98.99\% & 1.010$\times$ \\
+    240 min (4.0 h) & 98.84\% & 1.012$\times$ \\
+    270 min (4.5 h) & 98.70\% & 1.013$\times$ \\
+    300 min (5.0 h) & 98.55\% & 1.015$\times$ \\
+    330 min (5.5 h) & 98.41\% & 1.016$\times$ \\
+    360 min (6.0 h) & 98.27\% & 1.018$\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage\section{IAEA SSR-6 Type-A Transport Compliance}
+All shielded drums comply with IAEA SSR-6 (Rev.~1) drop, stacking, water-spray, and penetration tests.
+
+\newpage\section{Surface Dose-Rate \& Transport Index (TI)}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Category} & \textbf{Max Surface Dose} & \textbf{Max TI} & \textbf{Label} \\
+\midrule
+I-WHITE & $\le 0.005\,\mathrm{mSv/h}$ & 0 & White \\
+II-YELLOW & $\le 0.5\,\mathrm{mSv/h}$ & $\le 1.0$ & Yellow/White \\
+III-YELLOW & $\le 2.0\,\mathrm{mSv/h}$ & $\le 10.0$ & Yellow/White \\
+\bottomrule
+\end{tabular}
+
+\newpage\section{EAEU GDP Decision No.~80 Thermal Qualification}
+Continuous $2$--$8^\circ$C monitoring uses dual-redundant NFC temperature loggers calibrated annually to national standards.
+
+\newpage\section{Consignment Documentation Chain}
+Each dispatch carries a signed QP Release Certificate, Decay Calibration Sheet, Radiation Survey Form, and Emergency Card.
+
+\newpage\section{Shielding Material Comparison (Pb vs.\ W)}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Material} & \textbf{Density (g/cm$^3$)} & \textbf{HVL (511 keV)} & \textbf{Application} \\
+\midrule
+Lead (Pb) & 11.34 & 4.1 mm & Outer transport drums \\
+Tungsten (W) & 17.8 & 2.8 mm & Compact unit-dose shields \\
+Steel housing & 7.9 & 15.0 mm & Structural impact shell \\
+\bottomrule
+\end{tabular}
+
+\newpage\section{Thermal \& Mechanical Shock Isolation}
+Elastomeric closed-cell dampers isolate the inner shield from M3 road vibration and ambient temperatures down to $-30^\circ$C.
+
+\newpage\section{NFC Telemetry \& Tamper-Evident Seals}
+Passive NFC loggers record temperature every 60 seconds; hospital receiving desks verify zero excursions prior to breaking the serialized seal.
+
+\newpage\section{Container Re-Qualification \& Wipe Testing}
+Every returned Type-A drum completes wipe-test screening ($<0.4\,\mathrm{Bq/cm}^2\;\beta/\gamma$) and seal-groove inspection prior to reuse.
+
+\newpage\section{Corridor Network Topology (M3 Express)}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.8cm,
+  nd/.style={draw=pbprimary, fill=pblight, rounded corners=3pt, minimum width=2.8cm, minimum height=1.1cm, align=center, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, pbaccent}
+]
+\node[nd, fill=pbprimary, text=white] (obn) {\textbf{Obninsk}\\Cyclotron / GMP};
+\node[nd, right=of obn] (m3) {\textbf{M3 Corridor}\\Type-A Vans};
+\node[nd, right=of m3] (msk) {\textbf{24 Clinics}\\Moscow / Air Hub};
+\draw[arr] (obn) -- (m3);
+\draw[arr] (m3) -- (msk);
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Monte Carlo Latency Distribution ($n = 760$ Trips)}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.9\textwidth, height=6.6cm,
+  ylabel={Dispatch Trips}, symbolic x coords={2.9,3.1,3.3,3.5,3.7,3.9,4.1}, xtick=data,
+  bar width=22pt, grid=major, grid style={gray!20}
+]
+\addplot[fill=pbprimary, draw=pbaccent] coordinates {(2.9,18) (3.1,64) (3.3,142) (3.5,238) (3.7,196) (3.9,88) (4.1,14)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Seasonal Winter Weather Contingency}
+Whenever regional snowfall exceeds $5\,\mathrm{cm/h}$, automated pre-departure buffers add $+20\,$min to preserve activity-window arrival margins.
+
+\newpage\section{Air-Freight Extension Beyond Moscow}
+Longer-lived $^{177}$Lu and $^{225}$Ac lots dispatch via Vnukovo and Sheremetyevo cargo hubs to national oncology centers within $14\,$h.
+
+\newpage\section{Legacy Shared vs.\ Dedicated Express Summary}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Shared Legacy} & \textbf{Dedicated Express} \\
+\midrule
+Median Transit & 4.40 h & 3.55 h \\
+95th Percentile & 5.25 h & 3.98 h \\
+On-Time SLA & 94.8\% & 99.4\% \\
+$^{68}$Ga Over-Production & $14.6\times$ & $8.7\times$ \\
+\bottomrule
+\end{tabular}
+
+
+\newpage\section{Clinic Logistics Profile: ONC-01 (Obninsk / Kaluga)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-01 (Prototype Partner Site) \\
+Corridor Zone & Obninsk / Kaluga \\
+Distance from Obninsk & 16 km \\
+Median Transit / P95 & 1.23 h / 1.58 h \\
+Target Activity-Window SLA & 99.1\% \\
+Daily Calibrated Slots & 5 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:15 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-01},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.81) (8,99.34) (10,99.78) (12,99.32) (14,98.76) (16,98.62) (18,98.07)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-02 (SW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-02 (Prototype Partner Site) \\
+Corridor Zone & SW Moscow \\
+Distance from Obninsk & 21 km \\
+Median Transit / P95 & 1.39 h / 1.85 h \\
+Target Activity-Window SLA & 99.5\% \\
+Daily Calibrated Slots & 3 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:30 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-02},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.01) (8,99.16) (10,99.54) (12,99.16) (14,98.96) (16,98.37) (18,97.98)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-03 (Central Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-03 (Prototype Partner Site) \\
+Corridor Zone & Central Moscow \\
+Distance from Obninsk & 26 km \\
+Median Transit / P95 & 1.31 h / 1.66 h \\
+Target Activity-Window SLA & 99.8\% \\
+Daily Calibrated Slots & 9 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:45 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-03},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.72) (8,99.04) (10,99.51) (12,99.23) (14,98.82) (16,98.71) (18,98.06)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-04 (NW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-04 (Prototype Partner Site) \\
+Corridor Zone & NW Moscow \\
+Distance from Obninsk & 30 km \\
+Median Transit / P95 & 1.72 h / 2.03 h \\
+Target Activity-Window SLA & 99.0\% \\
+Daily Calibrated Slots & 9 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:00 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-04},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.71) (8,99.29) (10,99.42) (12,99.10) (14,98.91) (16,98.44) (18,98.36)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-05 (Moscow Oblast)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-05 (Prototype Partner Site) \\
+Corridor Zone & Moscow Oblast \\
+Distance from Obninsk & 34 km \\
+Median Transit / P95 & 1.56 h / 2.02 h \\
+Target Activity-Window SLA & 99.5\% \\
+Daily Calibrated Slots & 5 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:15 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-05},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.99) (8,99.19) (10,99.76) (12,99.16) (14,98.92) (16,98.49) (18,98.19)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-06 (Regional Air Hub)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-06 (Prototype Partner Site) \\
+Corridor Zone & Regional Air Hub \\
+Distance from Obninsk & 39 km \\
+Median Transit / P95 & 1.65 h / 2.16 h \\
+Target Activity-Window SLA & 99.0\% \\
+Daily Calibrated Slots & 5 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:30 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-06},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.93) (8,99.15) (10,99.43) (12,99.14) (14,98.90) (16,98.38) (18,98.12)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-07 (Obninsk / Kaluga)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-07 (Prototype Partner Site) \\
+Corridor Zone & Obninsk / Kaluga \\
+Distance from Obninsk & 44 km \\
+Median Transit / P95 & 1.99 h / 2.38 h \\
+Target Activity-Window SLA & 98.9\% \\
+Daily Calibrated Slots & 6 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:45 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-07},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.96) (8,99.32) (10,99.58) (12,99.31) (14,99.05) (16,98.64) (18,98.21)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-08 (SW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-08 (Prototype Partner Site) \\
+Corridor Zone & SW Moscow \\
+Distance from Obninsk & 48 km \\
+Median Transit / P95 & 2.09 h / 2.59 h \\
+Target Activity-Window SLA & 99.3\% \\
+Daily Calibrated Slots & 5 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:00 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-08},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.94) (8,99.40) (10,99.73) (12,99.07) (14,98.75) (16,98.44) (18,98.26)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-09 (Central Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-09 (Prototype Partner Site) \\
+Corridor Zone & Central Moscow \\
+Distance from Obninsk & 52 km \\
+Median Transit / P95 & 2.17 h / 2.52 h \\
+Target Activity-Window SLA & 99.0\% \\
+Daily Calibrated Slots & 6 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:15 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-09},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.96) (8,99.42) (10,99.60) (12,99.24) (14,98.71) (16,98.34) (18,98.13)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-10 (NW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-10 (Prototype Partner Site) \\
+Corridor Zone & NW Moscow \\
+Distance from Obninsk & 57 km \\
+Median Transit / P95 & 2.19 h / 2.53 h \\
+Target Activity-Window SLA & 99.0\% \\
+Daily Calibrated Slots & 2 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:30 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-10},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.08) (8,99.31) (10,99.51) (12,99.06) (14,98.98) (16,98.51) (18,98.22)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-11 (Moscow Oblast)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-11 (Prototype Partner Site) \\
+Corridor Zone & Moscow Oblast \\
+Distance from Obninsk & 62 km \\
+Median Transit / P95 & 2.53 h / 2.85 h \\
+Target Activity-Window SLA & 99.5\% \\
+Daily Calibrated Slots & 9 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:45 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-11},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.07) (8,99.23) (10,99.56) (12,99.17) (14,98.72) (16,98.38) (18,98.12)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-12 (Regional Air Hub)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-12 (Prototype Partner Site) \\
+Corridor Zone & Regional Air Hub \\
+Distance from Obninsk & 66 km \\
+Median Transit / P95 & 2.48 h / 2.92 h \\
+Target Activity-Window SLA & 99.3\% \\
+Daily Calibrated Slots & 2 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:00 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-12},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.86) (8,99.17) (10,99.53) (12,99.43) (14,98.84) (16,98.53) (18,98.36)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-13 (Obninsk / Kaluga)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-13 (Prototype Partner Site) \\
+Corridor Zone & Obninsk / Kaluga \\
+Distance from Obninsk & 70 km \\
+Median Transit / P95 & 2.66 h / 3.07 h \\
+Target Activity-Window SLA & 99.3\% \\
+Daily Calibrated Slots & 5 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:15 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-13},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.89) (8,99.29) (10,99.60) (12,99.22) (14,98.70) (16,98.43) (18,98.01)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-14 (SW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-14 (Prototype Partner Site) \\
+Corridor Zone & SW Moscow \\
+Distance from Obninsk & 75 km \\
+Median Transit / P95 & 2.63 h / 3.12 h \\
+Target Activity-Window SLA & 99.4\% \\
+Daily Calibrated Slots & 2 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:30 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-14},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.07) (8,99.28) (10,99.50) (12,99.10) (14,98.90) (16,98.54) (18,98.00)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-15 (Central Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-15 (Prototype Partner Site) \\
+Corridor Zone & Central Moscow \\
+Distance from Obninsk & 80 km \\
+Median Transit / P95 & 3.00 h / 3.50 h \\
+Target Activity-Window SLA & 99.4\% \\
+Daily Calibrated Slots & 3 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:45 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-15},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.94) (8,99.10) (10,99.77) (12,99.16) (14,98.96) (16,98.49) (18,98.15)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-16 (NW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-16 (Prototype Partner Site) \\
+Corridor Zone & NW Moscow \\
+Distance from Obninsk & 84 km \\
+Median Transit / P95 & 2.92 h / 3.31 h \\
+Target Activity-Window SLA & 99.0\% \\
+Daily Calibrated Slots & 5 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:00 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-16},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.05) (8,99.24) (10,99.75) (12,99.39) (14,98.79) (16,98.64) (18,98.13)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-17 (Moscow Oblast)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-17 (Prototype Partner Site) \\
+Corridor Zone & Moscow Oblast \\
+Distance from Obninsk & 88 km \\
+Median Transit / P95 & 3.21 h / 3.61 h \\
+Target Activity-Window SLA & 99.7\% \\
+Daily Calibrated Slots & 6 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:15 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-17},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.97) (8,99.37) (10,99.63) (12,99.30) (14,99.03) (16,98.50) (18,98.15)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-18 (Regional Air Hub)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-18 (Prototype Partner Site) \\
+Corridor Zone & Regional Air Hub \\
+Distance from Obninsk & 93 km \\
+Median Transit / P95 & 3.10 h / 3.56 h \\
+Target Activity-Window SLA & 99.3\% \\
+Daily Calibrated Slots & 7 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:30 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-18},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.03) (8,99.43) (10,99.50) (12,99.19) (14,99.02) (16,98.48) (18,98.09)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-19 (Obninsk / Kaluga)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-19 (Prototype Partner Site) \\
+Corridor Zone & Obninsk / Kaluga \\
+Distance from Obninsk & 124 km \\
+Median Transit / P95 & 3.93 h / 4.43 h \\
+Target Activity-Window SLA & 99.3\% \\
+Daily Calibrated Slots & 4 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:45 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-19},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.88) (8,99.05) (10,99.60) (12,99.28) (14,99.03) (16,98.67) (18,98.14)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-20 (SW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-20 (Prototype Partner Site) \\
+Corridor Zone & SW Moscow \\
+Distance from Obninsk & 138 km \\
+Median Transit / P95 & 4.29 h / 4.68 h \\
+Target Activity-Window SLA & 99.6\% \\
+Daily Calibrated Slots & 8 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:00 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-20},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.03) (8,99.43) (10,99.43) (12,99.35) (14,98.79) (16,98.57) (18,98.12)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-21 (Central Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-21 (Prototype Partner Site) \\
+Corridor Zone & Central Moscow \\
+Distance from Obninsk & 152 km \\
+Median Transit / P95 & 4.48 h / 4.84 h \\
+Target Activity-Window SLA & 99.6\% \\
+Daily Calibrated Slots & 8 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:15 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-21},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,99.06) (8,99.29) (10,99.75) (12,99.24) (14,98.90) (16,98.57) (18,98.05)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-22 (NW Moscow)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-22 (Prototype Partner Site) \\
+Corridor Zone & NW Moscow \\
+Distance from Obninsk & 166 km \\
+Median Transit / P95 & 5.05 h / 5.40 h \\
+Target Activity-Window SLA & 99.1\% \\
+Daily Calibrated Slots & 3 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 05:30 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-22},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.85) (8,99.08) (10,99.65) (12,99.39) (14,98.86) (16,98.60) (18,98.32)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-23 (Moscow Oblast)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-23 (Prototype Partner Site) \\
+Corridor Zone & Moscow Oblast \\
+Distance from Obninsk & 180 km \\
+Median Transit / P95 & 5.17 h / 5.64 h \\
+Target Activity-Window SLA & 99.2\% \\
+Daily Calibrated Slots & 7 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 06:45 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-23},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.85) (8,99.14) (10,99.56) (12,99.31) (14,98.75) (16,98.39) (18,98.20)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Clinic Logistics Profile: ONC-24 (Regional Air Hub)}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Configured Value} \\
+\midrule
+Site Code & ONC-24 (Prototype Partner Site) \\
+Corridor Zone & Regional Air Hub \\
+Distance from Obninsk & 194 km \\
+Median Transit / P95 & 5.64 h / 6.08 h \\
+Target Activity-Window SLA & 99.4\% \\
+Daily Calibrated Slots & 4 doses/day ($^{68}$Ga / $^{18}$F / $^{177}$Lu) \\
+EOS Departure Cutoff & 04:00 MSK \\
+Containment Standard & IAEA SSR-6 Type-A (II-YELLOW / NFC) \\
+\bottomrule
+\end{tabular}
+\vspace{0.8cm}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.8cm,
+  title={\small\bfseries Hourly On-Time Arrival Reliability --- ONC-24},
+  xlabel={Local Window (MSK Hour)}, ylabel={On-Time (\%)},
+  xmin=5.5, xmax=18.5, ymin=95, ymax=100.5, grid=major, grid style={gray!20}
+]
+\addplot[pbaccent, very thick, mark=*] coordinates {(6,98.77) (8,99.30) (10,99.58) (12,99.31) (14,99.04) (16,98.51) (18,98.08)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+\newpage\section{QC-Hold \& Traffic Escalation Protocol}
 \begin{enumerate}
-  \item \textbf{Type-A Shielded Containment:} Tungsten- and lead-lined stainless-steel containers compliant with IAEA SSR-6 Type-A surface dose limits, fitted with dual-redundant NFC temperature loggers ($2$--$8^{\circ}\mathrm{C}$ for biologics; ambient stabilized for $^{68}$Ga/$^{18}$F).
-  \item \textbf{Backward Slot Calibration:} Hospital infusion/scan appointments lock the departure cutoff window automatically, synchronizing hot-cell start times in Obninsk with Moscow traffic-corridor forecasts along the M3 highway.
-  \item \textbf{Automated Contingency Queuing:} Whenever an analytical QC check triggers a batch hold, partner clinics receive an immediate rescheduling slot notice rather than waiting silently past the patient imaging window.
+\item Trigger alert on any pH/RCP hold or courier delay exceeding $20\,$min.
+\item Notify hospital receiving pharmacist directly within $5\,$min.
+\item Re-slot backup hot-cell synthesis within $15\,$min.
+\item Close incident in QMS with full timestamp audit trail.
 \end{enumerate}
 
-\section{Operational Performance}
-Table~\ref{tab:logistics} summarizes modeled dispatch performance across the 24-clinic network before and after implementation of dedicated shielded express lanes.
+\newpage\section{Annex A: Hospital Receiving Desk SOP}
+\begin{enumerate}
+\item Match serialized seal ID against electronic consignment manifest.
+\item Verify surface dose rate and Transport Index at $1\,$m.
+\item Tap NFC logger to confirm zero thermal excursions.
+\item Assay MBq in dose calibrator (tolerance $\pm 8\%$ of reference).
+\end{enumerate}
 
-\begin{table}[h!]
-  \centering
-  \caption{Obninsk--Moscow Type-A dispatch corridor performance metrics (illustrative operational model).}
-  \label{tab:logistics}
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    \textbf{Metric} & \textbf{Legacy Shared Dispatch} & \textbf{Dedicated Express Lanes (24 Clinics)} \\
-    \midrule
-    Median Door-to-Desk Transit ($\Delta t$) & $4.40\,$h & $3.55\,$h \\
-    95th Percentile Transit Time             & $5.25\,$h & $3.98\,$h \\
-    On-Time Arrival Within Activity Window   & $94.8\%$  & $99.4\%$ \\
-    $^{68}$Ga Over-Production Overhead       & $14.6\times$ & $8.7\times$ \\
-    Cold-Chain Excursion Rate ($>8^{\circ}\mathrm{C}$) & $1.2\%$ & $<0.1\%$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\newpage\section{Environmental \& Shielding-Mass Optimization}
+Backward slot calibration reduced over-produced $^{68}$Ga/$^{18}$F activity by $\sim 40\%$, decreasing generator consumption and cumulative shielding mass.
 
-\section{Conclusion}
-Dedicated Type-A shielded dispatch lanes along the Obninsk--Moscow corridor keep median transit times below $3.6\,$h, substantially reducing over-production overhead for $^{68}$Ga and $^{18}$F PET tracers while expanding reliable daily access to 24 partner oncology clinics.
+\newpage\section{KPI Governance Dashboard}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{KPI} & \textbf{Target} & \textbf{Cadence} \\
+\midrule
+On-Time Activity Window SLA & $\ge 99.0\%$ & Weekly \\
+Cold-Chain Excursion Rate & $<0.2\%$ & Daily \\
+Wipe-Test Compliance & $100\%$ & Every cycle \\
+\bottomrule
+\end{tabular}
 
+\newpage\section{Glossary}
+\begin{itemize}
+\item \textbf{EOS:} End of Synthesis \quad \textbf{GDP:} Good Distribution Practice
+\item \textbf{HVL:} Half-Value Layer \quad \textbf{TI:} Transport Index
+\end{itemize}
+
+\newpage\section{References}
 \begin{thebibliography}{9}
-\bibitem{iaea_ssr6} International Atomic Energy Agency, \textit{Regulations for the Safe Transport of Radioactive Material (SSR-6 Rev.~1)}, IAEA Safety Standards Series, Vienna, 2018.
-\bibitem{gdp_eaeu} Eurasian Economic Commission, \textit{Decision No.~80: Rules of Good Distribution Practice (GDP) of the EAEU}, 2016.
+\bibitem{ssr6} IAEA, \textit{Regulations for the Safe Transport of Radioactive Material (SSR-6 Rev.~1)}, Vienna: IAEA, 2018.
+\bibitem{te1968} IAEA-TECDOC-1968, \textit{Production and Quality Control of Fluorine-18 Labelled Radiopharmaceuticals}, Vienna: IAEA, 2021.
+\bibitem{te1856} IAEA-TECDOC-1856, \textit{Quality Control in the Production of Radiopharmaceuticals}, Vienna: IAEA, 2018.
+\bibitem{gdp80} Eurasian Economic Commission, \textit{Decision No.~80: Rules of Good Distribution Practice (GDP)}, 2016.
 \end{thebibliography}
-
 \end{document}

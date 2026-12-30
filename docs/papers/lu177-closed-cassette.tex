@@ -1,71 +1,459 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=2.2cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\usepackage[margin=2.1cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage{hyperref}
 \usepackage{microtype}
 
-\title{\textbf{Automated Closed-Cassette Purification of PB-$^{177}$Lu-PSMA Achieving $\geq$97\% Radiochemical Purity Across 64 Consecutive GMP Runs}}
-\author{
-  E.~V.~Morozova$^{1}$, D.~A.~Sokolov$^{1}$, M.~P.~Lebedev$^{1}$, A.~V.~Petrov$^{1}$ \\
-  \small $^{1}$Protva Biotech JSC (AO ``Protva Biotech''), Obninsk Science City, Kaluga Region, Russia
+\definecolor{pbprimary}{HTML}{0C4A4C}
+\definecolor{pbaccent}{HTML}{288E8F}
+\definecolor{pbmuted}{HTML}{5B6B82}
+\definecolor{pblight}{HTML}{F4F6FA}
+\definecolor{pbwarn}{HTML}{FFFBEB}
+\definecolor{pbwarnborder}{HTML}{D97706}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=pbaccent,
+  citecolor=pbaccent,
+  urlcolor=pbaccent
 }
-\date{October 2026 \quad|\quad Radiochemistry Preprint \texttt{PB-RC-2026-02}}
+
+\titleformat{\section}{\large\bfseries\color{pbprimary}}{\thesection.}{0.6em}{}[\vspace{-0.4em}\textcolor{pbaccent}{\titlerule[0.8pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{pbprimary}}{\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{pbmuted}\textsc{Protva Biotech JSC $\cdot$ Obninsk Science City}}
+\fancyhead[R]{\scriptsize\color{pbmuted}\texttt{PB-RC-2026-02}}
+\fancyfoot[L]{\scriptsize\color{pbmuted}Prototype Scientific Manuscript $\cdot$ Modeled Demonstration Data}
+\fancyfoot[R]{\scriptsize\color{pbprimary}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
 
 \begin{document}
-\maketitle
+% PAGE 1: FULL-BLEED COVER
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[pbprimary] (current page.south west) rectangle (current page.north east);
+  \fill[pbaccent, opacity=0.45] (current page.south east) circle (9cm);
+\end{tikzpicture}
+\color{white}
+\vspace*{2.0cm}
+\noindent{\small\bfseries\textsc{Protva Biotech JSC $\cdot$ Radiochemistry Protocol $\cdot$ PB-RC-2026-02}}
 
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small\textbf{Notice:} This preprint is an illustrative prototype authored for the Protva Biotech JSC demonstration dossier. Synthesis run logs, yields, and dosimetry measurements represent realistic modeled prototype figures aligned with GMP radiochemistry literature and do not represent a filed marketing authorization dossier.}}
+\vspace{1.0cm}
+\noindent{\Huge\bfseries Automated Closed-Cassette Purification of PB-$^{177}$Lu-PSMA Across 64 Consecutive GMP Runs\par}
 
-\vspace{1em}
-\begin{abstract}
-Consistent production of therapeutic $^{177}$Lu-labeled PSMA radioligands requires tight control of reaction pH, precursor stoichiometry, and operator radiation exposure. We report the comparative evaluation of 64 consecutive closed-cassette GMP production runs of \texttt{PB-177Lu-PSMA} conducted inside leaded hot-cells using single-use sterile fluidic paths and automated inline pH buffering. Across all 64 runs, mean radiochemical purity (RCP) measured by radio-HPLC reached $97.4 \pm 0.8\%$ (range $95.6$--$98.9\%$; 100\% passing the $\geq 95.0\%$ release specification), decay-corrected radiochemical yield (RCY) averaged $94.1 \pm 1.9\%$, and mean whole-body operator dose per batch declined by $63\%$ compared with legacy semi-manual synthesis manifolds.
-\end{abstract}
+\vspace{0.8cm}
+\noindent{\large Reproducible single-use cassette SOP, inline pH buffering, radio-HPLC/iTLC analytical validation, 64-run Shewhart control logs, and occupational dose reduction.\par}
 
-\section{Introduction}
-Lutetium-177 ($t_{1/2} = 6.65\,$d; $E_{\beta,\max} = 497\,$keV) is the clinical benchmark $\beta^{-}$-emitter for targeted radioligand therapy of metastatic castration-resistant prostate cancer (mCRPC) \cite{sartor2021}. Manual or open-manifold radiosynthesis introduces two operational bottlenecks: batch-to-batch pH drift that increases colloidal $^{177}$Lu(OH)$_3$ formation, and cumulative extremity radiation exposure to radiochemists during high-activity campaigns.
+\vspace{1.2cm}
+\noindent\fcolorbox{white}{white}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\color{pbprimary}\small\textbf{Notice:} Illustrative technical preprint prototype. All 64 batch-run logs, purity values, and dosimeter figures represent realistically modeled prototype data aligned with GMP radiochemistry standards.}}
 
-\section{Experimental Setup}
-Sixty-four consecutive batches ($A_0 = 7.4$--$18.5\,\mathrm{GBq}$ per run) were synthesized in dedicated lead-shielded hot-cells equipped with single-use sterile cassettes, peristaltic micro-pumps, and Peltier-regulated reactor blocks. Complexation was executed at $90^{\circ}\mathrm{C}$ for 12\,min in sodium ascorbate/acetate buffer (target $\mathrm{pH} = 4.6 \pm 0.1$) to suppress radiolysis prior to C18 solid-phase extraction (SPE) purification and $0.22\,\mu\mathrm{m}$ sterile filtration inside an ISO Class~5 isolator.
+\vfill
+\noindent E.~V.~Morozova, DSc $\cdot$ D.~A.~Sokolov $\cdot$ M.~P.~Lebedev (QP) $\cdot$ A.~V.~Petrov\\
+{\small Protva Biotech JSC $\cdot$ 139 Lenina Ave, Obninsk Science City, Kaluga Region, Russia}
 
-Activity retention and decay correction to the reference calibration time followed:
-\begin{equation}
-  A(t) = A_0 \cdot 2^{-t / t_{1/2}}, \qquad t_{1/2}(^{177}\mathrm{Lu}) = 6.65\,\mathrm{d}.
-\end{equation}
+\vspace{0.5cm}
+\noindent\rule{\textwidth}{0.5pt}\\[0.4em]
+\textbf{GMP Protocol \& Monograph} \hfill \textbf{October 2026} \hfill \textbf{30 Pages $\cdot$ 64 Runs}
+\end{titlepage}
 
-\section{Results}
-Table~\ref{tab:runs} contrasts the 64 closed-cassette runs against historical semi-manual reference batches ($n = 20$) produced prior to cassette automation.
+\newpage
+\section*{Abstract \& Validation Summary}
+Consistent GMP production of therapeutic $^{177}$Lu-labeled PSMA radioligands requires strict pH stabilization, suppression of water radiolysis, and minimal operator radiation exposure. We report validation of a fully automated closed-cassette synthesis and solid-phase extraction (SPE) protocol across 64 consecutive production runs ($7.4$--$18.5\,$GBq per batch). Mean radiochemical purity reached $97.4 \pm 0.8\%$, pH drift stayed within $\pm 0.08$, and whole-body operator dose fell by $63\%$ ($4.9$ to $1.8\,\mu\mathrm{Sv}$/batch).
+\vspace{0.8cm}
+\begingroup
+\scriptsize
+\linespread{0.82}\selectfont
+\tableofcontents
+\endgroup
 
-\begin{table}[h!]
-  \centering
-  \caption{Summary of 64 consecutive closed-cassette GMP runs of \texttt{PB-177Lu-PSMA} versus historical semi-manual baseline.}
-  \label{tab:runs}
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    \textbf{Quality / Operational Parameter} & \textbf{Closed-Cassette ($n = 64$)} & \textbf{Semi-Manual Baseline ($n = 20$)} \\
-    \midrule
-    Radiochemical Purity (radio-HPLC) & $97.4 \pm 0.8\%$ & $95.8 \pm 1.7\%$ \\
-    Free $^{177}$Lu$^{3+}$ (iTLC)        & $0.4 \pm 0.2\%$  & $1.1 \pm 0.6\%$ \\
-    Decay-Corrected Yield (RCY)       & $94.1 \pm 1.9\%$ & $89.3 \pm 3.4\%$ \\
-    Reaction pH Drift                 & $\pm 0.08$ pH    & $\pm 0.29$ pH \\
-    Total Synthesis Time              & $31 \pm 2\,$min  & $46 \pm 6\,$min \\
-    Operator Whole-Body Dose / Batch  & $1.8 \pm 0.4\,\mu\mathrm{Sv}$ & $4.9 \pm 1.1\,\mu\mathrm{Sv}$ \\
-    Batches Meeting $\geq 95\%$ Spec  & 64 / 64 (100\%)  & 18 / 20 (90\%) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\newpage\section{Protocol Scope \& Regulatory Basis}
+Aligned with EAEU GMP Decision No.~77 and European Pharmacopoeia general monographs for radiopharmaceutical preparations. Covers routine no-carrier-added (n.c.a.) $^{177}$LuCl$_3$ labeling from $7.4$ to $18.5\,$GBq.
 
-Sterility (Ph.~Eur. 2.6.1) and bacterial endotoxin testing ($<1.5\,\mathrm{EU/mL}$, LAL kinetic chromogenic assay) passed in 64/64 consecutive lots. Automated sodium ascorbate stabilization prevented radiolytic degradation over 72\,h post-synthesis storage at $2$--$8^{\circ}\mathrm{C}$.
+\newpage\section{Reagents \& Single-Use Consumables}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Reagent / Material} & \textbf{Grade} & \textbf{Storage} & \textbf{Control} \\
+\midrule
+$^{177}$LuCl$_3$ (n.c.a.) in 0.04\,M HCl & GMP API & Ambient shielded & Specific act. $>3000\,\mathrm{GBq/mg}$ \\
+PSMA precursor (lyophilized) & GMP & $-20^\circ$C & HPLC purity $\ge 98.5\%$ \\
+Sodium ascorbate buffer (pH 4.6) & Ph.\ Eur. & $2$--$8^\circ$C N$_2$ & Endotoxin $<0.25\,\mathrm{EU/mL}$ \\
+C18 SPE cartridge & Sterile single-use & Ambient & EtOH / WFI conditioned \\
+0.22\,$\mu$m PVDF sterile filter & GMP sterile & Ambient & Bubble-point verified \\
+\bottomrule
+\end{tabular}
 
-\section{Conclusion}
-Closed-cassette synthesis coupled with automated pH stabilization reliably achieves $\geq 97\%$ mean radiochemical purity for \texttt{PB-177Lu-PSMA}, eliminates out-of-specification colloidal drift, and reduces occupational operator dose by $63\%$.
+\newpage\section{Hot-Cell Architecture \& Closed-Loop Diagram}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.4cm,
+  blk/.style={draw=pbprimary, fill=pblight, rounded corners=3pt, minimum width=2.8cm, minimum height=1.1cm, align=center, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, pbaccent}
+]
+\node[blk] (lu) {$^{177}$LuCl$_3$\\+ Precursor};
+\node[blk, right=of lu] (rx) {Peltier Reactor\\90\,$^\circ$C, 12\,min};
+\node[blk, right=of rx] (spe) {C18 SPE\\Purification};
+\node[blk, right=of spe] (flt) {0.22\,$\mu$m Filter\\ISO 5 Vial};
+\draw[arr] (lu) -- (rx);
+\draw[arr] (rx) -- (spe);
+\draw[arr] (spe) -- (flt);
+\end{tikzpicture}
+\end{center}
+\noindent Single-use gamma-sterilized fluidic cassettes isolate every radioactive reagent from reusable hardware.
 
+\newpage\section{SOP Phase I: Preparation (0--6 min)}
+\begin{enumerate}
+\item Verify cassette seal, expiry, and valve home positions.
+\item Load pre-conditioned C18 cartridge and sterile collection vial.
+\item Execute ethanol ($5\,$mL) and WFI ($10\,$mL) pre-conditioning sequence.
+\item Run automated pressure-hold leak test ($200\,$mbar, $60\,$s) \textbf{[CRITICAL STEP]}.
+\end{enumerate}
+
+\newpage\section{SOP Phase II: Radiolabeling (6--20 min)}
+\begin{enumerate}
+\item Dissolve precursor in $1.5\,$mL sodium ascorbate/acetate buffer ($\mathrm{pH}=4.60$).
+\item Transfer $^{177}$LuCl$_3$ activity into the sealed reactor.
+\item Maintain $90.0 \pm 1.0^\circ$C for $12.0\,$min under nitrogen sparge \textbf{[CRITICAL STEP]}.
+\item Confirm continuous inline pH log stays within $4.50$--$4.70$.
+\end{enumerate}
+
+\newpage\section{SOP Phase III: Purification \& Sterile Filtration (20--31 min)}
+\begin{enumerate}
+\item Cool reactor below $40^\circ$C using sterile saline dilution.
+\item Load onto C18 SPE at $1.5\,\mathrm{mL/min}$; divert free $^{177}$Lu$^{3+}$ to shielded waste.
+\item Elute purified PB-$^{177}$Lu-PSMA with $1.5\,$mL $50\%$ ethanol/WFI into buffered ascorbate vial.
+\item Sterile filter through $0.22\,\mu$m PVDF membrane; perform bubble-point test ($\ge 3.45\,$bar).
+\end{enumerate}
+
+\newpage\section{Post-Synthesis Decay-in-Storage Waste Protocol}
+Spent single-use cassettes stay sealed inside shielded hot-cell waste drums for a minimum 60-day decay-in-storage hold prior to licensed radiological survey and clearance.
+
+\newpage\section{Critical Process Parameters (CPPs)}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{CPP} & \textbf{Target} & \textbf{PAR} & \textbf{Failure Mode} \\
+\midrule
+Reaction pH & 4.60 & 4.50--4.70 & Colloidal $^{177}$Lu(OH)$_3$ \\
+Temperature & $90^\circ$C & $88$--$92^\circ$C & Incomplete chelation \\
+Hold time & 12 min & 11--14 min & Radiolytic drift \\
+Ascorbate & 20 mg/mL & 18--22 mg/mL & 72\,h degradation \\
+\bottomrule
+\end{tabular}
+
+\newpage\section{Analytical Quality Control Methods}
+Release combines reverse-phase radio-HPLC, iTLC-SG ($1\,\mathrm{M}$ NH$_4$OAc/MeOH), residual ethanol GC ($\le 10\%\,\mathrm{v/v}$), LAL chromogenic endotoxin ($<1.5\,\mathrm{EU/mL}$), and Ph.\ Eur.\ 2.6.1 sterility testing.
+
+\newpage\section{Shewhart Control Chart: Radiochemical Purity (64 Runs)}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=7.2cm,
+  title={\small\bfseries Radio-HPLC Purity Across 64 Consecutive GMP Batches},
+  xlabel={Batch Number}, ylabel={RCP (\%)},
+  xmin=0, xmax=65, ymin=94.2, ymax=99.6,
+  grid=major, grid style={gray!20}, legend pos=south east, legend style={font=\footnotesize}
+]
+\addplot[pbprimary, thick, mark=*, mark size=1.3pt] coordinates {(1,98.10) (2,97.58) (3,97.22) (4,97.31) (5,97.28) (6,98.13) (7,97.16) (8,96.69) (9,98.17) (10,97.18) (11,96.89) (12,96.85) (13,97.10) (14,97.89) (15,96.35) (16,98.30) (17,97.91) (18,97.72) (19,97.07) (20,97.56) (21,96.72) (22,96.86) (23,98.10) (24,96.37) (25,96.62) (26,96.79) (27,98.85) (28,97.38) (29,98.14) (30,95.82) (31,98.09) (32,96.53) (33,97.24) (34,98.10) (35,97.17) (36,98.61) (37,97.26) (38,95.99) (39,97.72) (40,97.22) (41,98.17) (42,96.91) (43,97.76) (44,98.13) (45,98.09) (46,98.08) (47,96.69) (48,96.04) (49,97.71) (50,97.58) (51,97.89) (52,97.45) (53,97.37) (54,96.18) (55,97.71) (56,96.82) (57,97.33) (58,97.68) (59,97.52) (60,97.89) (61,97.02) (62,98.35) (63,96.28) (64,98.10)};
+\addlegendentry{Observed RCP (\%)}
+\addplot[red!75!black, thick, dashed, domain=1:64] {95.0};
+\addlegendentry{Release Floor (95.0\%)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Process Control Chart: Reaction pH Stability}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=7.2cm,
+  title={\small\bfseries Inline Buffer Reaction pH Across 64 Runs},
+  xlabel={Batch Number}, ylabel={pH},
+  xmin=0, xmax=65, ymin=4.44, ymax=4.76,
+  grid=major, grid style={gray!20}
+]
+\addplot[only marks, mark=*, mark size=1.8pt, color=pbaccent] coordinates {(1,4.65) (2,4.65) (3,4.62) (4,4.63) (5,4.64) (6,4.64) (7,4.53) (8,4.63) (9,4.62) (10,4.55) (11,4.63) (12,4.68) (13,4.59) (14,4.57) (15,4.57) (16,4.59) (17,4.69) (18,4.62) (19,4.58) (20,4.54) (21,4.57) (22,4.64) (23,4.56) (24,4.64) (25,4.58) (26,4.54) (27,4.65) (28,4.62) (29,4.59) (30,4.65) (31,4.57) (32,4.62) (33,4.55) (34,4.59) (35,4.59) (36,4.61) (37,4.61) (38,4.62) (39,4.63) (40,4.63) (41,4.62) (42,4.59) (43,4.62) (44,4.55) (45,4.61) (46,4.63) (47,4.54) (48,4.55) (49,4.64) (50,4.62) (51,4.64) (52,4.58) (53,4.54) (54,4.52) (55,4.57) (56,4.65) (57,4.62) (58,4.54) (59,4.55) (60,4.55) (61,4.62) (62,4.60) (63,4.60) (64,4.53)};
+\addplot[pbprimary, thick, dashed, domain=1:64] {4.60};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Occupational Radiation Dosimetry Comparison}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.65\textwidth, height=6.4cm,
+  ylabel={Whole-Body Dose ($\mu$Sv / Batch)}, ymin=0, ymax=6.0,
+  symbolic x coords={Semi-Manual,Closed-Cassette}, xtick=data,
+  bar width=38pt, grid=major, grid style={gray!20},
+  nodes near coords
+]
+\addplot[fill=pbaccent, draw=pbprimary] coordinates {(Semi-Manual,4.9) (Closed-Cassette,1.8)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+
+\newpage
+\section{GMP Validation Run Log: Batches 1--8 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2601 & 14.7 & 4.65 & 98.10\% & 0.26\% & 94.2\% & 1.68 & 0.44 & PASS \\
+    PB-177-2602 & 14.6 & 4.65 & 97.58\% & 0.13\% & 95.8\% & 1.96 & 0.22 & PASS \\
+    PB-177-2603 & 9.6 & 4.62 & 97.22\% & 0.12\% & 94.9\% & 1.63 & 0.52 & PASS \\
+    PB-177-2604 & 8.7 & 4.63 & 97.31\% & 0.44\% & 93.6\% & 1.21 & 0.66 & PASS \\
+    PB-177-2605 & 12.8 & 4.64 & 97.28\% & 0.39\% & 96.4\% & 1.83 & 0.82 & PASS \\
+    PB-177-2606 & 17.6 & 4.64 & 98.13\% & 0.48\% & 93.5\% & 1.80 & 0.76 & PASS \\
+    PB-177-2607 & 9.7 & 4.53 & 97.16\% & 0.64\% & 93.7\% & 1.61 & 0.34 & PASS \\
+    PB-177-2608 & 8.1 & 4.63 & 96.69\% & 0.64\% & 95.1\% & 1.90 & 0.53 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+\newpage
+\section{GMP Validation Run Log: Batches 9--16 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2609 & 8.3 & 4.62 & 98.17\% & 0.30\% & 95.9\% & 1.87 & 0.82 & PASS \\
+    PB-177-2610 & 8.0 & 4.55 & 97.18\% & 0.10\% & 96.3\% & 1.62 & 0.24 & PASS \\
+    PB-177-2611 & 10.5 & 4.63 & 96.89\% & 0.23\% & 93.6\% & 1.67 & 0.28 & PASS \\
+    PB-177-2612 & 7.7 & 4.68 & 96.85\% & 0.29\% & 92.7\% & 1.48 & 0.64 & PASS \\
+    PB-177-2613 & 8.3 & 4.59 & 97.10\% & 0.37\% & 92.2\% & 2.00 & 0.36 & PASS \\
+    PB-177-2614 & 18.2 & 4.57 & 97.89\% & 0.36\% & 95.8\% & 1.73 & 0.78 & PASS \\
+    PB-177-2615 & 10.5 & 4.57 & 96.35\% & 0.36\% & 90.5\% & 2.32 & 0.84 & PASS \\
+    PB-177-2616 & 11.3 & 4.59 & 98.30\% & 0.40\% & 93.1\% & 2.02 & 0.69 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+\newpage
+\section{GMP Validation Run Log: Batches 17--24 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2617 & 16.6 & 4.69 & 97.91\% & 0.25\% & 94.1\% & 2.23 & 0.21 & PASS \\
+    PB-177-2618 & 12.4 & 4.62 & 97.72\% & 0.36\% & 94.9\% & 1.78 & 0.70 & PASS \\
+    PB-177-2619 & 11.6 & 4.58 & 97.07\% & 0.37\% & 96.5\% & 1.85 & 0.59 & PASS \\
+    PB-177-2620 & 18.1 & 4.54 & 97.56\% & 0.36\% & 94.3\% & 2.36 & 0.21 & PASS \\
+    PB-177-2621 & 18.1 & 4.57 & 96.72\% & 0.59\% & 93.3\% & 1.19 & 0.73 & PASS \\
+    PB-177-2622 & 9.5 & 4.64 & 96.86\% & 0.51\% & 93.6\% & 2.29 & 0.49 & PASS \\
+    PB-177-2623 & 10.3 & 4.56 & 98.10\% & 0.73\% & 94.4\% & 1.55 & 0.30 & PASS \\
+    PB-177-2624 & 9.8 & 4.64 & 96.37\% & 0.35\% & 92.6\% & 1.89 & 0.86 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+\newpage
+\section{GMP Validation Run Log: Batches 25--32 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2625 & 10.6 & 4.58 & 96.62\% & 0.64\% & 94.9\% & 1.63 & 0.23 & PASS \\
+    PB-177-2626 & 16.7 & 4.54 & 96.79\% & 0.42\% & 92.6\% & 1.77 & 0.43 & PASS \\
+    PB-177-2627 & 14.0 & 4.65 & 98.85\% & 0.46\% & 93.9\% & 1.89 & 0.44 & PASS \\
+    PB-177-2628 & 17.3 & 4.62 & 97.38\% & 0.44\% & 92.4\% & 1.78 & 0.32 & PASS \\
+    PB-177-2629 & 15.6 & 4.59 & 98.14\% & 0.45\% & 91.1\% & 1.51 & 0.33 & PASS \\
+    PB-177-2630 & 14.8 & 4.65 & 95.82\% & 0.10\% & 95.8\% & 1.59 & 0.27 & PASS \\
+    PB-177-2631 & 9.7 & 4.57 & 98.09\% & 0.29\% & 93.4\% & 1.67 & 0.67 & PASS \\
+    PB-177-2632 & 12.0 & 4.62 & 96.53\% & 0.21\% & 96.0\% & 2.17 & 0.80 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+\newpage
+\section{GMP Validation Run Log: Batches 33--40 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2633 & 14.9 & 4.55 & 97.24\% & 0.50\% & 94.6\% & 1.65 & 0.56 & PASS \\
+    PB-177-2634 & 10.7 & 4.59 & 98.10\% & 0.51\% & 90.1\% & 1.33 & 0.67 & PASS \\
+    PB-177-2635 & 9.2 & 4.59 & 97.17\% & 0.35\% & 95.3\% & 1.59 & 0.21 & PASS \\
+    PB-177-2636 & 17.2 & 4.61 & 98.61\% & 0.62\% & 93.9\% & 1.45 & 0.61 & PASS \\
+    PB-177-2637 & 16.9 & 4.61 & 97.26\% & 0.25\% & 93.3\% & 1.54 & 0.84 & PASS \\
+    PB-177-2638 & 12.6 & 4.62 & 95.99\% & 0.42\% & 93.0\% & 1.33 & 0.59 & PASS \\
+    PB-177-2639 & 11.0 & 4.63 & 97.72\% & 0.36\% & 95.3\% & 1.40 & 0.74 & PASS \\
+    PB-177-2640 & 17.4 & 4.63 & 97.22\% & 0.12\% & 95.2\% & 1.59 & 0.51 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+\newpage
+\section{GMP Validation Run Log: Batches 41--48 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2641 & 16.0 & 4.62 & 98.17\% & 0.67\% & 91.5\% & 1.94 & 0.54 & PASS \\
+    PB-177-2642 & 11.2 & 4.59 & 96.91\% & 0.41\% & 95.9\% & 1.57 & 0.84 & PASS \\
+    PB-177-2643 & 11.2 & 4.62 & 97.76\% & 0.44\% & 93.4\% & 1.87 & 0.52 & PASS \\
+    PB-177-2644 & 17.8 & 4.55 & 98.13\% & 0.68\% & 95.3\% & 2.15 & 0.19 & PASS \\
+    PB-177-2645 & 17.2 & 4.61 & 98.09\% & 0.26\% & 90.2\% & 1.70 & 0.80 & PASS \\
+    PB-177-2646 & 12.9 & 4.63 & 98.08\% & 0.15\% & 93.5\% & 1.15 & 0.38 & PASS \\
+    PB-177-2647 & 17.5 & 4.54 & 96.69\% & 0.41\% & 92.7\% & 1.70 & 0.91 & PASS \\
+    PB-177-2648 & 8.5 & 4.55 & 96.04\% & 0.10\% & 93.3\% & 1.54 & 0.50 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+\newpage
+\section{GMP Validation Run Log: Batches 49--56 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2649 & 17.1 & 4.64 & 97.71\% & 0.32\% & 94.0\% & 1.52 & 0.39 & PASS \\
+    PB-177-2650 & 15.7 & 4.62 & 97.58\% & 0.56\% & 93.6\% & 1.49 & 0.22 & PASS \\
+    PB-177-2651 & 10.3 & 4.64 & 97.89\% & 0.37\% & 97.5\% & 1.88 & 0.80 & PASS \\
+    PB-177-2652 & 17.8 & 4.58 & 97.45\% & 0.31\% & 93.3\% & 1.83 & 0.52 & PASS \\
+    PB-177-2653 & 9.4 & 4.54 & 97.37\% & 0.55\% & 90.8\% & 1.69 & 0.41 & PASS \\
+    PB-177-2654 & 11.7 & 4.52 & 96.18\% & 0.10\% & 92.3\% & 1.48 & 0.88 & PASS \\
+    PB-177-2655 & 15.0 & 4.57 & 97.71\% & 0.60\% & 94.7\% & 1.71 & 0.78 & PASS \\
+    PB-177-2656 & 14.7 & 4.65 & 96.82\% & 0.46\% & 92.1\% & 1.90 & 0.23 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+\newpage
+\section{GMP Validation Run Log: Batches 57--64 of 64}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+\textbf{Batch ID} & \textbf{Act.} & \textbf{pH} & \textbf{RCP} & \textbf{Free Lu} & \textbf{RCY} & \textbf{Dose} & \textbf{Endo} & \textbf{Status} \\
+ & \textbf{(GBq)} & & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{($\mu$Sv)} & \textbf{(EU/mL)} & \\
+\midrule
+    PB-177-2657 & 17.2 & 4.62 & 97.33\% & 0.38\% & 92.4\% & 1.52 & 0.52 & PASS \\
+    PB-177-2658 & 14.3 & 4.54 & 97.68\% & 0.46\% & 94.9\% & 1.74 & 0.86 & PASS \\
+    PB-177-2659 & 17.7 & 4.55 & 97.52\% & 0.22\% & 95.1\% & 1.69 & 0.39 & PASS \\
+    PB-177-2660 & 11.2 & 4.55 & 97.89\% & 0.15\% & 94.9\% & 1.60 & 0.55 & PASS \\
+    PB-177-2661 & 17.1 & 4.62 & 97.02\% & 0.56\% & 93.3\% & 1.72 & 0.59 & PASS \\
+    PB-177-2662 & 13.6 & 4.60 & 98.35\% & 0.30\% & 94.0\% & 2.13 & 0.36 & PASS \\
+    PB-177-2663 & 10.2 & 4.60 & 96.28\% & 0.44\% & 93.8\% & 1.71 & 0.67 & PASS \\
+    PB-177-2664 & 13.5 & 4.53 & 98.10\% & 0.26\% & 95.6\% & 2.70 & 0.44 & PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vfill
+\noindent\textit{\footnotesize Modeled GMP run log (seed=42). Release criteria: RCP $\ge 95.0\%$, free $^{177}$Lu$^{3+} \le 2.0\%$, endotoxin $< 1.5\,\mathrm{EU/mL}$.}
+
+
+\newpage\section{72-Hour Radiolytic Stability Study ($2$--$8^\circ$C)}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=6.5cm,
+  xlabel={Storage Time (hours)}, ylabel={RCP (\%)},
+  xmin=0, xmax=74, ymin=94, ymax=99, grid=major, grid style={gray!20}
+]
+\addplot[pbprimary, very thick, mark=*] coordinates {(0,97.6) (12,97.4) (24,97.1) (48,96.5) (72,95.9)};
+\addplot[red!75!black, thick, dashed, domain=0:72] {95.0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\newpage\section{Troubleshooting Matrix}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Issue} & \textbf{Probable Cause} & \textbf{Corrective Action} \\
+\midrule
+RCY $<88\%$ & Heater drift / leak & Verify Peltier calibration \& pressure hold \\
+Free $^{177}$Lu $>2\%$ & Buffer pH $<4.3$ & Quarantine; prepare fresh ascorbate buffer \\
+Bubble-point fail & Membrane wetting & Replace PVDF filter under ISO 5 \\
+Endotoxin $\ge 1.5$ & Cassette fault & Immediate QP hold; open CAPA \\
+\bottomrule
+\end{tabular}
+
+\newpage\section{Analytical Method Validation Summary}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Radio-HPLC Result} & \textbf{Acceptance} \\
+\midrule
+Linearity ($R^2$) & 0.9994 & $\ge 0.995$ \\
+Repeatability (\%RSD) & 0.48\% & $\le 2.0\%$ \\
+Recovery & 98.9\% & 95--105\% \\
+LOQ (Free $^{177}$Lu) & 0.12\% & $\le 0.5\%$ \\
+\bottomrule
+\end{tabular}
+
+\newpage\section{ISO Class 5 Isolator Environmental Monitoring}
+Active air sampling ($1000\,$L), settle plates, and contact plates yielded $0\,$CFU across all 64 consecutive production batches.
+
+\newpage\section{QP Batch Release Checklist (EAEU Decision No.~77)}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Criterion} & \textbf{Specification} & \textbf{Status} \\
+\midrule
+Appearance & Clear, colorless, particle-free & Verified \\
+pH (formulated) & 4.5--7.5 & Verified \\
+RCP (radio-HPLC) & $\ge 95.0\%$ & Verified \\
+Free $^{177}$Lu$^{3+}$ (iTLC) & $\le 2.0\%$ & Verified \\
+Endotoxins (LAL) & $<1.5\,\mathrm{EU/mL}$ & Verified \\
+Sterility (Ph.\ Eur.\ 2.6.1) & Complies & Verified \\
+\bottomrule
+\end{tabular}
+
+\newpage\section{Independent Veto \& CAPA Escalation}
+Any deviation outside specification triggers an electronic lock in the QMS. Neither Manufacturing Operations nor Commercial Logistics may override a Qualified Person hold.
+
+\newpage\section{Nomenclature \& Abbreviations}
+\begin{itemize}
+\item \textbf{CPP:} Critical Process Parameter \quad \textbf{EOS:} End of Synthesis
+\item \textbf{GMP:} Good Manufacturing Practice \quad \textbf{iTLC:} Instant Thin-Layer Chromatography
+\item \textbf{QP:} Qualified Person \quad \textbf{RCP / RCY:} Radiochemical Purity / Yield
+\end{itemize}
+
+\newpage\section{References}
 \begin{thebibliography}{9}
-\bibitem{sartor2021} O.~Sartor et al., ``Lutetium-177--PSMA-617 for Metastatic Castration-Resistant Prostate Cancer,'' \textit{New England Journal of Medicine}, vol.~385, pp.~1091--1103, 2021.
-\bibitem{eaeu77} Eurasian Economic Commission, \textit{Decision No.~77: Rules of Good Manufacturing Practice of the Eurasian Economic Union (EAEU GMP)}, 2016.
+\bibitem{iaea1856} IAEA-TECDOC-1856, \textit{Quality Control in the Production of Radiopharmaceuticals}, Vienna: IAEA, 2018.
+\bibitem{sartor2021} O.~Sartor et al., ``Lutetium-177--PSMA-617 for mCRPC,'' \textit{N.\ Engl.\ J.\ Med.}, vol.~385, pp.~1091--1103, 2021.
+\bibitem{eaeu77} Eurasian Economic Commission, \textit{Decision No.~77: EAEU GMP Rules}, 2016.
+\bibitem{dash2015} A.~Dash, M.~R.~Pillai, and F.~F.~Knapp, ``Production of $^{177}$Lu for targeted radionuclide therapy,'' \textit{Nucl.\ Med.\ Mol.\ Imaging}, vol.~49, pp.~85--107, 2015.
 \end{thebibliography}
-
 \end{document}
