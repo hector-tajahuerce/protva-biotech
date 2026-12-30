@@ -1373,6 +1373,54 @@ body.story-noir .site-footer {
   .inv-toc { position: static; margin-bottom: 12px; }
 }
 
+.story-pair-media-screen img {
+  mix-blend-mode: screen;
+  filter: none;
+}
+
+/* Discreet floating Investor Letter pill (bottom-right) */
+.floating-investor-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 380;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  border: 1px solid rgba(11, 34, 65, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(11, 34, 65, 0.08);
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast), background var(--dur-fast);
+}
+.floating-investor-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(11, 34, 65, 0.12);
+  background: #FFFFFF;
+}
+.floating-investor-dark {
+  background: rgba(12, 20, 36, 0.78);
+  color: rgba(242, 245, 250, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.floating-investor-dark:hover {
+  background: rgba(18, 30, 52, 0.92);
+  color: #FFFFFF;
+}
+.floating-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .story-close-cta {
   display: flex;
   flex-wrap: wrap;

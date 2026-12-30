@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230final20">
+  <link rel="stylesheet" href="styles.css?v=20261230final21">
 </head>
 <body data-page="story" class="story-noir">
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
@@ -31,7 +31,6 @@
         <a href="index.html#facilities" class="nav-link" data-i18n="nav.facilities">Manufacturing</a>
         <a href="index.html#publications" class="nav-link" data-i18n="nav.publications">Research</a>
         <a href="story.html" class="nav-link is-active" aria-current="page" data-i18n="nav.story">Our Story</a>
-        <a href="investors.html" class="nav-link" data-i18n="nav.investors">Investors</a>
       </nav>
 
       <div class="header-tools">
@@ -54,7 +53,6 @@
       <a href="index.html#facilities" class="mobile-nav-link" data-i18n="nav.facilities">Manufacturing</a>
       <a href="index.html#publications" class="mobile-nav-link" data-i18n="nav.publications">Research</a>
       <a href="story.html" class="mobile-nav-link" data-i18n="nav.story">Our Story</a>
-      <a href="investors.html" class="mobile-nav-link" data-i18n="nav.investors">Investors</a>
     </div>
   </header>
 
@@ -168,8 +166,8 @@
               In 2018, watching that morning cancelation in Moscow made one truth impossible to ignore: synthesizing a clean molecule inside a hospital or lab is only half the work. The real engineering problem is building a system where decay is treated as a first-class design constraint—counted backward from the exact minute of infusion.
             </p>
           </div>
-          <figure class="story-pair-media story-pair-media-floating" data-parallax="-22">
-            <img src="assets/images/story-petct-floating.png" alt="Axial PET/CT oncology imaging scan" loading="lazy">
+          <figure class="story-pair-media story-pair-media-floating story-pair-media-screen" data-parallax="-22">
+            <img src="assets/images/story-petct-v2.png" alt="Axial PET/CT oncology imaging scan" loading="lazy">
             <figcaption data-i18n="story.c1Cap">Axial PET/CT imaging — where timing determines diagnostic contrast and dose accuracy.</figcaption>
           </figure>
         </article>
@@ -373,7 +371,12 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261230final20" defer></script>
+  <a href="investors.html" class="floating-investor-btn floating-investor-dark" aria-label="Investor Letter">
+    <span class="floating-dot" aria-hidden="true"></span>
+    <span data-i18n="inv.floatLabel">Investor letter</span>
+  </a>
+
+  <script src="app.js?v=20261230final21" defer></script>
   <script src="story.js?v=20261230final18" defer></script>
 </body>
 </html>
