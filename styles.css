@@ -1015,6 +1015,10 @@ body.story-noir .story-plate-stage {
   -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
   mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
 }
+.story-plate-img[data-plate="1"] {
+  transform: scale(1.38);
+  transform-origin: center center;
+}
 .story-plate-img[data-plate="4"] {
   transform: translateX(-10%) scale(1.78);
   transform-origin: center center;
