@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230final24">
+  <link rel="stylesheet" href="styles.css?v=20261230final25">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
@@ -38,11 +38,12 @@
       </nav>
 
       <div class="header-tools">
-        <button type="button" class="text-tool-btn" id="search-open-btn" aria-label="Search Protva Biotech" aria-haspopup="dialog" aria-controls="search-modal">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        <a href="investors.html" class="text-tool-btn nav-letter-btn" aria-label="Investor Letter" title="Investor Letter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/>
           </svg>
-        </button>
+          <span class="nav-letter-dot" aria-hidden="true"></span>
+        </a>
 
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
@@ -469,11 +470,6 @@
     <span id="toast-msg"></span>
     <button type="button" id="toast-undo" class="toast-undo" hidden data-i18n="common.undo">Undo</button>
   </div>
-
-  <a href="investors.html" class="floating-investor-btn" aria-label="Investor Letter">
-    <span class="floating-dot" aria-hidden="true"></span>
-    <span data-i18n="inv.floatLabel">Investor letter</span>
-  </a>
 
   <script src="app.js?v=20261230final24" defer></script>
 </body>

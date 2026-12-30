@@ -100,6 +100,18 @@ button, input { font-family: inherit; }
   cursor: pointer; transition: color var(--dur-fast);
 }
 .text-tool-btn:hover { color: var(--ink); }
+.nav-letter-btn { position: relative; }
+.nav-letter-btn.is-active { color: var(--ink); }
+.nav-letter-dot {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
 
 .lang-switch { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; }
 .lang-sep { color: var(--hairline-strong); }
@@ -949,8 +961,14 @@ body.story-noir {
 .site-header-dark .mobile-menu-btn { color: #FFFFFF; }
 .site-header-dark .nav-link,
 .site-header-dark .lang-btn,
-.site-header-dark .lang-sep { color: rgba(242, 245, 250, 0.6); }
-.site-header-dark .nav-link:hover { color: #FFFFFF; }
+.site-header-dark .lang-sep,
+.site-header-dark .text-tool-btn { color: rgba(242, 245, 250, 0.6); }
+.site-header-dark .nav-link:hover,
+.site-header-dark .text-tool-btn:hover { color: #FFFFFF; }
+.site-header-dark .nav-letter-dot {
+  background: #5E9EFF;
+  box-shadow: 0 0 0 2px #050911;
+}
 .site-header-dark .mobile-drawer { background: #080E1A; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .site-header-dark .mobile-nav-link { color: rgba(242, 245, 250, 0.85); border-bottom-color: rgba(255, 255, 255, 0.08); }
 
