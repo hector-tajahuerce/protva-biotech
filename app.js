@@ -479,33 +479,36 @@
 
   const PUBLICATIONS = [
     {
-      date: 'IAEA-TECDOC-2057',
-      href: 'https://www-pub.iaea.org/MTCD/Publications/PDF/TE-2057web.pdf',
-      tag: { en: 'Official PDF · ²²⁵Ac', ru: 'Официальный PDF · ²²⁵Ac' },
-      title: { en: 'Production and Quality Control of Actinium-225 Radiopharmaceuticals', ru: 'Производство и контроль качества радиофармпрепаратов на основе ²²⁵Ac' },
+      date: 'DEC 2026',
+      href: 'docs/papers/alpha-breast-dosimetry.pdf',
+      pages: { en: '20 pp. PDF', ru: '20 стр. PDF' },
+      tag: { en: 'Clinical Readout', ru: 'Клинические данные' },
+      title: { en: 'ALPHA-BREAST Phase III crosses interim dosimetry review milestone', ru: 'Фаза III ALPHA-BREAST прошла промежуточный аудит дозиметрии' },
       body: {
-        en: 'Official IAEA technical report covering ²²⁵Ac production routes, dosimetry considerations, alpha-therapy chemistry, and GMP quality control.',
-        ru: 'Официальный технический отчёт МАГАТЭ по производству, дозиметрии и контролю качества препаратов альфа-терапии ²²⁵Ac.'
+        en: 'Multi-center dosimetry modeling across 14 partner oncology centers confirms reproducible kidney-sparing margins for PB-225Ac-HER2.',
+        ru: 'Многоцентровая дозиметрия в 14 онкоцентрах подтвердила воспроизводимый профиль безопасности для PB-225Ac-HER2.'
       }
     },
     {
-      date: 'IAEA-TECDOC-1856',
-      href: 'https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1856web.pdf',
-      tag: { en: 'Official PDF · QC / GMP', ru: 'Официальный PDF · QC / GMP' },
-      title: { en: 'Quality Control in the Production of Radiopharmaceuticals', ru: 'Контроль качества при производстве радиофармпрепаратов' },
+      date: 'OCT 2026',
+      href: 'docs/papers/lu177-closed-cassette.pdf',
+      pages: { en: '30 pp. PDF', ru: '30 стр. PDF' },
+      tag: { en: 'Preprint · Radiochemistry', ru: 'Препринт · Радиохимия' },
+      title: { en: 'Closed-cassette ¹⁷⁷Lu purification exceeding 97% radiochemical purity', ru: 'Закрытый кассетный синтез ¹⁷⁷Lu с чистотой выше 97%' },
       body: {
-        en: 'Comprehensive IAEA manual detailing radiochemical purity (radio-HPLC / iTLC), sterility, endotoxin testing, and automated synthesis release specs.',
-        ru: 'Руководство МАГАТЭ по определению радиохимической чистоты (ВЭЖХ / iTLC), стерильности и эндотоксинов при выпуске серий.'
+        en: 'Comparative run log across 64 consecutive synthesis cycles showing automated stabilization of pH and reduced operator dose.',
+        ru: 'Анализ 64 последовательных циклов синтеза: автоматическая стабилизация pH и снижение дозовой нагрузки персонала.'
       }
     },
     {
-      date: 'IAEA-TECDOC-1968',
-      href: 'https://www-pub.iaea.org/MTCD/Publications/PDF/TE-1968web.pdf',
-      tag: { en: 'Official PDF · ¹⁸F PET', ru: 'Официальный PDF · ¹⁸F ПЭТ' },
-      title: { en: 'Production and Quality Control of Fluorine-18 Labelled Radiopharmaceuticals', ru: 'Производство и контроль качества ПЭТ-препаратов на основе ¹⁸F' },
+      date: 'AUG 2026',
+      href: 'docs/papers/obninsk-moscow-coldchain.pdf',
+      pages: { en: '50 pp. PDF', ru: '50 стр. PDF' },
+      tag: { en: 'Partnership', ru: 'Партнёрство' },
+      title: { en: 'Obninsk–Moscow express cold-chain expands to 24 partner clinics', ru: 'Экспресс-доставка Обнинск–Москва расширена до 24 клиник' },
       body: {
-        en: 'Extensive IAEA handbook on short-lived ¹⁸F radiotracers, cyclotron synthesis, cold-chain handling, and regulatory distribution.',
-        ru: 'Полное руководство МАГАТЭ по короткоживущим трейсерам ¹⁸F, циклотронному синтезу, логистике и контролю качества.'
+        en: 'Dedicated Type-A shielded dispatch lanes cut median transit time for short-lived ⁶⁸Ga and ¹⁸F tracers under 3.6 hours.',
+        ru: 'Выделенные маршруты доставки типа A сократили медианное время пути для ⁶⁸Ga и ¹⁸F ниже 3,6 часа.'
       }
     }
   ];
@@ -664,7 +667,7 @@
         <div>
           <h3>${pub.title[currentLang]}</h3>
           <p>${pub.body[currentLang]}</p>
-          <a href="${pub.href}" target="_blank" rel="noopener noreferrer" class="pub-paper-link">${currentLang === 'ru' ? 'Открыть PDF (МАГАТЭ) ↗' : 'Read full PDF (IAEA) ↗'}</a>
+          <a href="${pub.href}" target="_blank" rel="noopener noreferrer" class="pub-paper-link">${currentLang === 'ru' ? `Открыть PDF (${pub.pages.ru}) ↗` : `Read full paper (${pub.pages.en}) ↗`}</a>
         </div>
         <span class="pub-tag">${pub.tag[currentLang]}</span>
       </article>
