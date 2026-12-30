@@ -1003,13 +1003,33 @@
   document.addEventListener('DOMContentLoaded', () => {
     const heroVideo = $('#hero-video');
     if (heroVideo) {
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.playsInline = true;
+      heroVideo.loop = true;
+
       const revealVideo = () => heroVideo.classList.add('is-ready');
-      if (heroVideo.readyState >= 2) {
-        revealVideo();
-      } else {
-        heroVideo.addEventListener('loadeddata', revealVideo, { once: true });
-        heroVideo.addEventListener('canplay', revealVideo, { once: true });
-      }
+      const tryPlay = () => {
+        const p = heroVideo.play();
+        if (p && typeof p.then === 'function') {
+          p.then(revealVideo).catch(() => {
+            const resume = () => {
+              heroVideo.muted = true;
+              heroVideo.play().then(revealVideo).catch(() => {});
+            };
+            ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(ev => {
+              window.addEventListener(ev, resume, { once: true, passive: true });
+            });
+          });
+        }
+      };
+
+      if (heroVideo.readyState >= 1) revealVideo();
+      ['loadedmetadata', 'loadeddata', 'canplay', 'playing'].forEach(ev => {
+        heroVideo.addEventListener(ev, revealVideo, { once: true });
+      });
+      heroVideo.addEventListener('canplay', tryPlay, { once: true });
+      tryPlay();
     }
     renderAll();
     bindEvents();
