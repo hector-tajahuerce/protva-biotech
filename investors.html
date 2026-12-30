@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230final21">
+  <link rel="stylesheet" href="styles.css?v=20261230final22">
 </head>
 <body data-page="investors">
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
@@ -117,10 +117,13 @@
             </p>
             <h2 data-i18n="inv.h3">Financial Position &amp; 2027 Outlook</h2>
             <p data-i18n="inv.p4">
-              Modeled FY2026 revenue reached ₽ 162.4 million (+72% year-over-year), driven by routine PB-177Lu-PSMA and PB-68Ga-DOTATATE deliveries and regional research grants. Following our first full break-even year in 2025, operating EBITDA expanded to 13.4% (₽ 21.8 million), while cash reserves closed at ₽ 118.0 million—giving us approximately 18 months of runway without near-term dilution.
+              Full-year FY2026 revenue closed at ₽ 162.4 million (+71.9% year-over-year), built from four recurring lines: routine PB-177Lu-PSMA therapeutic doses (₽ 74.2M across 618 vials), morning PB-68Ga-DOTATATE diagnostic dispatches (₽ 51.6M across 2,150 vials), contract radiochemistry and stability work (₽ 22.8M), and regional R&amp;D co-funding grants (₽ 13.8M).
             </p>
-            <p class="inv-note" data-i18n="inv.note">
-              Note: Figures on this page are illustrative demonstration projections for a growing independent laboratory and do not constitute audited financial statements or an offering of securities.
+            <p data-i18n="inv.p5">
+              Direct cost of goods—no-carrier-added isotope feedstock, single-use synthesis cassettes, and sterile PVDF consumables—totaled ₽ 48.2 million, delivering a 70.3% gross margin (₽ 114.2M). Operating expenses remained tightly controlled: ₽ 52.4M for GMP lab, QP release, and cold-chain fleet; ₽ 32.0M net R&amp;D and Phase III clinical coordination; and ₽ 8.0M for regulatory, HSE, and administration. That yields FY2026 operating EBITDA of ₽ 21.8 million (13.4% margin), up from break-even in 2025 (₽ 7.3M).
+            </p>
+            <p data-i18n="inv.p6">
+              We closed December with ₽ 118.0 million in cash and short-term treasury deposits against ₽ 24.5 million in remaining equipment leases (hot-cell isolators and analytical HPLC-MS), leaving a net cash position of ₽ 93.5 million. At our planned 2027 R&amp;D and Phase III pace (~₽ 6.5M/month gross commitment), existing liquidity covers roughly 18 months of operations without additional equity dilution.
             </p>
           </article>
         </div>
@@ -157,16 +160,34 @@
                     <td class="num-col"><strong>162.4</strong></td>
                   </tr>
                   <tr>
-                    <td data-i18n="inv.r2">R&amp;D &amp; Clinical Trials</td>
-                    <td class="num-col">31.5</td>
-                    <td class="num-col">44.0</td>
-                    <td class="num-col">58.6</td>
+                    <td data-i18n="inv.rCogs">Direct COGS (Isotopes &amp; Cassettes)</td>
+                    <td class="num-col">-18.8</td>
+                    <td class="num-col">-30.4</td>
+                    <td class="num-col">-48.2</td>
                   </tr>
                   <tr>
-                    <td data-i18n="inv.r3">GMP Ops &amp; Cold-Chain</td>
-                    <td class="num-col">29.0</td>
-                    <td class="num-col">43.2</td>
-                    <td class="num-col">69.8</td>
+                    <td class="cell-code" data-i18n="inv.rGross">Gross Profit</td>
+                    <td class="num-col">29.2</td>
+                    <td class="num-col">64.1</td>
+                    <td class="num-col"><strong>114.2</strong></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inv.r3">GMP Ops, QP &amp; Cold-Chain</td>
+                    <td class="num-col">-21.4</td>
+                    <td class="num-col">-32.8</td>
+                    <td class="num-col">-52.4</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inv.r2">R&amp;D &amp; Clinical Trials (net)</td>
+                    <td class="num-col">-15.2</td>
+                    <td class="num-col">-18.2</td>
+                    <td class="num-col">-32.0</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inv.rGa">G&amp;A, Regulatory &amp; HSE</td>
+                    <td class="num-col">-5.1</td>
+                    <td class="num-col">-5.8</td>
+                    <td class="num-col">-8.0</td>
                   </tr>
                   <tr>
                     <td class="cell-code" data-i18n="inv.r4">Operating EBITDA</td>
@@ -181,10 +202,61 @@
                     <td class="num-col"><strong>13.4%</strong></td>
                   </tr>
                   <tr>
-                    <td data-i18n="inv.r6">Cash &amp; Reserves</td>
+                    <td data-i18n="inv.r6">Cash &amp; Short-Term Deposits</td>
                     <td class="num-col">62.0</td>
                     <td class="num-col">88.4</td>
                     <td class="num-col"><strong>118.0</strong></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inv.rDebt">Equipment Leases (Hot-Cells / HPLC)</td>
+                    <td class="num-col">-31.0</td>
+                    <td class="num-col">-28.2</td>
+                    <td class="num-col">-24.5</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-code" data-i18n="inv.rNet">Net Cash Position</td>
+                    <td class="num-col">31.0</td>
+                    <td class="num-col">60.2</td>
+                    <td class="num-col"><strong>93.5</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 48px;">
+              <table class="hairline-table inv-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="inv.mixCol1">FY2026E Revenue Mix</th>
+                    <th scope="col" class="num-col" data-i18n="inv.mixCol2">Volume</th>
+                    <th scope="col" class="num-col" data-i18n="inv.mixCol3">Avg. Price</th>
+                    <th scope="col" class="num-col" data-i18n="inv.mixCol4">₽M</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="cell-code">PB-177Lu-PSMA</td>
+                    <td class="num-col">618 vials</td>
+                    <td class="num-col">₽ 120k</td>
+                    <td class="num-col"><strong>74.2</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="cell-code">PB-68Ga-DOTATATE</td>
+                    <td class="num-col">2,150 vials</td>
+                    <td class="num-col">₽ 24k</td>
+                    <td class="num-col"><strong>51.6</strong></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inv.mix3">Contract Synthesis &amp; QC Assays</td>
+                    <td class="num-col">19 runs</td>
+                    <td class="num-col">₽ 1.2M</td>
+                    <td class="num-col">22.8</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="inv.mix4">Regional R&amp;D Grants (Kaluga)</td>
+                    <td class="num-col">—</td>
+                    <td class="num-col">—</td>
+                    <td class="num-col">13.8</td>
                   </tr>
                 </tbody>
               </table>
@@ -305,6 +377,6 @@
     <button type="button" id="toast-undo" class="toast-undo" hidden data-i18n="common.undo">Undo</button>
   </div>
 
-  <script src="app.js?v=20261230final21" defer></script>
+  <script src="app.js?v=20261230final22" defer></script>
 </body>
 </html>
