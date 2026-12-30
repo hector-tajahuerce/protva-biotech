@@ -60,11 +60,11 @@
       'pipe.flagHalf': '6.65 d',
       'pipe.purity': 'Purity',
       'pipe.centers': 'Centers',
-      'pipe.fAll': 'All (6)',
-      'pipe.fApproved': 'Approved (2)',
-      'pipe.fPhase3': 'Phase III (1)',
-      'pipe.fPhase2': 'Phase II (2)',
-      'pipe.fPhase1': 'Phase I (1)',
+      'pipe.fAll': 'All',
+      'pipe.fApproved': 'Approved',
+      'pipe.fPhase3': 'Phase III',
+      'pipe.fPhase2': 'Phase II',
+      'pipe.fPhase1': 'Phase I',
       'pipe.searchLabel': 'Filter compounds',
       'pipe.searchPh': 'Filter by code or indication…',
       'pipe.colCode': 'Compound',
@@ -169,11 +169,11 @@
       'pipe.flagHalf': '6,65 дн.',
       'pipe.purity': 'Чистота',
       'pipe.centers': 'Центры',
-      'pipe.fAll': 'Все (6)',
-      'pipe.fApproved': 'Одобрены (2)',
-      'pipe.fPhase3': 'Фаза III (1)',
-      'pipe.fPhase2': 'Фаза II (2)',
-      'pipe.fPhase1': 'Фаза I (1)',
+      'pipe.fAll': 'Все',
+      'pipe.fApproved': 'Одобрены',
+      'pipe.fPhase3': 'Фаза III',
+      'pipe.fPhase2': 'Фаза II',
+      'pipe.fPhase1': 'Фаза I',
       'pipe.searchLabel': 'Фильтр препаратов',
       'pipe.searchPh': 'Поиск по коду или нозологии…',
       'pipe.colCode': 'Код',
@@ -574,8 +574,10 @@
         img.style.opacity = '1';
       }, 120);
     }
-    $('#study-active-code').textContent = s.code[currentLang];
-    $('#study-active-stat').textContent = s.stat[currentLang];
+    const codeEl = $('#study-active-code');
+    const statEl = $('#study-active-stat');
+    if (codeEl) codeEl.textContent = s.code[currentLang];
+    if (statEl) statEl.textContent = s.stat[currentLang];
     $('#study-detail-title').textContent = s.title[currentLang];
     $('#study-detail-desc').textContent = s.desc[currentLang];
     $('#study-specs').innerHTML = s.specs.map(sp =>
@@ -616,10 +618,8 @@
         <tr data-code="${item.code}" tabindex="0">
           <td class="cell-code">${item.code}</td>
           <td>${item.indication[currentLang]}</td>
-          <td>${item.modality[currentLang]}</td>
           <td><span class="stage-dot ${stageDotClass(item.stage)}">${item.stageLabel[currentLang]}</span></td>
-          <td class="num-col">${item.centers}</td>
-          <td><button type="button" class="row-open-btn" data-open-compound="${item.code}">${t('pipe.inspect')} →</button></td>
+          <td class="num-col"><button type="button" class="row-open-btn" data-open-compound="${item.code}" aria-label="${t('pipe.inspect')} ${item.code}">→</button></td>
         </tr>
       `).join('');
     }

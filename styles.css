@@ -268,15 +268,16 @@ button, input { font-family: inherit; }
 .quiet-search input::placeholder { color: var(--ink-soft); }
 
 .table-wrap { overflow-x: auto; }
-.hairline-table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+.hairline-table { width: 100%; border-collapse: collapse; min-width: 520px; text-align: left; }
 .hairline-table th {
-  padding: 12px 12px 12px 0; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase;
+  padding: 12px 16px 12px 0; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase;
   letter-spacing: 0.08em; color: var(--ink-secondary); border-bottom: 1px solid var(--hairline-strong); font-weight: 500;
 }
 .hairline-table td {
-  padding: 18px 12px 18px 0; border-bottom: 1px solid var(--hairline);
+  padding: 18px 16px 18px 0; border-bottom: 1px solid var(--hairline);
   font-size: 0.94rem; color: var(--ink-secondary); vertical-align: middle;
 }
+.hairline-table th:last-child, .hairline-table td:last-child { padding-right: 0; width: 40px; }
 .hairline-table tbody tr { cursor: pointer; transition: background var(--dur-fast); }
 .hairline-table tbody tr:hover { background: rgba(11, 34, 65, 0.03); }
 .cell-code { font-family: var(--font-mono); color: var(--ink); font-weight: 500; white-space: nowrap; }
@@ -548,8 +549,8 @@ button, input { font-family: inherit; }
 .inst-text { display: flex; flex-direction: column; line-height: 1.25; }
 .inst-text strong { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
 .inst-text small { font-size: 0.76rem; color: var(--ink-secondary); margin-top: 2px; }
-.footer-legal { padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 0.8rem; color: var(--ink-secondary); }
-.footer-legal p { margin: 0; max-width: 82ch; }
+.footer-legal { padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 0.78rem; color: var(--ink-secondary); }
+.footer-legal p { margin: 0; max-width: none; white-space: normal; }
 
 /* ==================== CLEAN LIGHT MODALS & TOAST ==================== */
 .modal { width: min(calc(100% - 32px), 560px); border: 1px solid var(--hairline); border-radius: 14px; padding: 0; background: #FFFFFF; color: var(--ink); box-shadow: 0 24px 60px rgba(11, 34, 65, 0.16); }

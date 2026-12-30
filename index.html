@@ -125,19 +125,15 @@
         <div class="campus-minimal reveal-scroll">
           <div class="underline-tabs" role="tablist" aria-label="Core Scientific Innovations">
             <button type="button" role="tab" aria-selected="true" class="u-tab is-active" data-study="alpha">
-              <span class="mono-micro">01</span>
               <span data-i18n="innov.t1">Targeted Alpha-Therapy</span>
             </button>
             <button type="button" role="tab" aria-selected="false" class="u-tab" data-study="synthesis">
-              <span class="mono-micro">02</span>
               <span data-i18n="innov.t2">Closed Cassette Synthesis</span>
             </button>
             <button type="button" role="tab" aria-selected="false" class="u-tab" data-study="bispecific">
-              <span class="mono-micro">03</span>
               <span data-i18n="innov.t3">Bispecific Engineering</span>
             </button>
             <button type="button" role="tab" aria-selected="false" class="u-tab" data-study="kinetics">
-              <span class="mono-micro">04</span>
               <span data-i18n="innov.t4">Decay-Aware Delivery</span>
             </button>
           </div>
@@ -145,10 +141,6 @@
           <div class="campus-stage" id="study-detail" role="tabpanel" aria-live="polite">
             <figure class="clean-figure">
               <img id="study-active-img" src="assets/images/alpha-therapy-petct.jpg" alt="Axial PET/CT scan illustrating targeted alpha-therapy oncology imaging" class="clean-photo">
-              <figcaption class="clean-caption">
-                <span class="mono-micro" id="study-active-code">PB-225Ac-HER2 · PHASE III</span>
-                <span class="mono-micro tabular" id="study-active-stat">t½ 9.92 d</span>
-              </figcaption>
             </figure>
 
             <div class="campus-stage-meta">
@@ -192,11 +184,11 @@
 
             <div class="quiet-controls" role="region" aria-label="Pipeline Filters">
               <div class="quiet-filters" role="group" aria-label="Filter by stage">
-                <button type="button" class="q-filter is-active" data-stage="all" aria-pressed="true" data-i18n="pipe.fAll">All (6)</button>
-                <button type="button" class="q-filter" data-stage="approved" aria-pressed="false" data-i18n="pipe.fApproved">Approved (2)</button>
-                <button type="button" class="q-filter" data-stage="phase3" aria-pressed="false" data-i18n="pipe.fPhase3">Phase III (1)</button>
-                <button type="button" class="q-filter" data-stage="phase2" aria-pressed="false" data-i18n="pipe.fPhase2">Phase II (2)</button>
-                <button type="button" class="q-filter" data-stage="phase1" aria-pressed="false" data-i18n="pipe.fPhase1">Phase I (1)</button>
+                <button type="button" class="q-filter is-active" data-stage="all" aria-pressed="true" data-i18n="pipe.fAll">All</button>
+                <button type="button" class="q-filter" data-stage="approved" aria-pressed="false" data-i18n="pipe.fApproved">Approved</button>
+                <button type="button" class="q-filter" data-stage="phase3" aria-pressed="false" data-i18n="pipe.fPhase3">Phase III</button>
+                <button type="button" class="q-filter" data-stage="phase2" aria-pressed="false" data-i18n="pipe.fPhase2">Phase II</button>
+                <button type="button" class="q-filter" data-stage="phase1" aria-pressed="false" data-i18n="pipe.fPhase1">Phase I</button>
               </div>
               <label class="quiet-search">
                 <span class="sr-only" data-i18n="pipe.searchLabel">Filter compounds</span>
@@ -210,10 +202,8 @@
                   <tr>
                     <th scope="col" data-i18n="pipe.colCode">Compound</th>
                     <th scope="col" data-i18n="pipe.colIndication">Indication</th>
-                    <th scope="col" data-i18n="pipe.colModality">Modality</th>
                     <th scope="col" data-i18n="pipe.colStage">Stage</th>
-                    <th scope="col" class="num-col" data-i18n="pipe.colCenters">Centers</th>
-                    <th scope="col"><span class="sr-only" data-i18n="pipe.colAction">Details</span></th>
+                    <th scope="col" class="num-col"><span class="sr-only" data-i18n="pipe.colAction">Details</span></th>
                   </tr>
                 </thead>
                 <tbody id="pipeline-tbody"></tbody>
