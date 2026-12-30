@@ -1006,6 +1006,10 @@ body.story-noir .story-plate-stage {
   mix-blend-mode: screen;
   filter: contrast(1.06);
 }
+.story-plate-img[data-plate="2"] {
+  transform: translateX(-8%) scale(1.42);
+  transform-origin: center center;
+}
 
 /* Full-dark alternating essay chapters */
 .story-chapters {
