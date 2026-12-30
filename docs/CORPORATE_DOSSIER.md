@@ -11,7 +11,7 @@
 | **Legal Form & Name** | Protva Biotech Joint-Stock Company (`Protva Biotech JSC`) | Акционерное общество «Протва Биотех» (`АО «Протва Биотех»`) |
 | **Founded** | 2019 (Phase II Campus commissioned 2024) | 2019 г. (вторая очередь комплекса — 2024 г.) |
 | **Headquarters** | 139 Lenina Ave, Bldg. A–D, Obninsk, Kaluga Region, 249035, Russia | Россия, 249035, Калужская область, г. Обнинск, пр-кт Ленина, стр. 139 |
-| **Coordinates** | `55.1078° N, 36.6054° E` (First Science City) | `55.1078° с.ш., 36.6054° в.д.` (Первый наукоград России) |
+| **Coordinates** | `55.1354° N, 36.6086° E` (First Science City) | `55.1354° с.ш., 36.6086° в.д.` (Первый наукоград России) |
 | **Therapeutic Focus** | Radiopharmaceutical oncology, targeted biologics, companion PET diagnostics | Радиофармпрепараты в онкологии, таргетные биопрепараты, ПЭТ-диагностика |
 | **Total Workforce** | **642 FTE** across 7 core directorates | **642 сотрудника** в 7 ключевых дирекциях |
 | **Campus Footprint** | **38,400 m²** across 4 interconnected GMP & R&D wings | **38 400 м²** в 4 взаимосвязанных корпусах R&D и GMP |
