@@ -148,7 +148,7 @@
       'story.m3Val': '642',
       'story.m3Lab': 'People holding the line',
       'story.cap1': 'Bldg. A–D · Obninsk, Kaluga Region',
-      'story.cap2': 'Aerial view · 55.1354° N, 36.6086° E',
+      'story.cap2': 'Radiochemistry & hot-cell laboratory · Bldg. B',
       'story.nextTitle': 'See what that promise became',
       'story.nextSub': 'Explore the oncology pipeline and the facility built around the clock.',
       'story.nextBtnSecondary': 'Manufacturing'
@@ -280,7 +280,7 @@
       'story.m3Val': '642',
       'story.m3Lab': 'Человека в команде',
       'story.cap1': 'Корпуса А–Д · Обнинск, Калужская обл.',
-      'story.cap2': 'Вид с воздуха · 55.1354° с.ш., 36.6086° в.д.',
+      'story.cap2': 'Радиохимическая лаборатория и горячие камеры · Корпус Б',
       'story.nextTitle': 'Во что превратилось это обещание',
       'story.nextSub': 'Изучите онкологический портфель и комплекс, построенный вокруг времени.',
       'story.nextBtnSecondary': 'Производство'
