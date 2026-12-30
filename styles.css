@@ -1007,7 +1007,7 @@ body.story-noir .story-plate-stage {
   filter: contrast(1.06);
 }
 .story-plate-img[data-plate="2"] {
-  transform: translateX(-8%) scale(1.42);
+  transform: translateX(-10%) scale(1.78);
   transform-origin: center center;
 }
 
