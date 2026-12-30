@@ -769,9 +769,7 @@ button, input { font-family: inherit; }
   height: 100%;
   object-fit: contain;
   display: block;
-  border-radius: 6px;
-  /* Softly tint white plate paper to warm archival silver so it lives naturally in the darkroom */
-  filter: brightness(0.92) contrast(1.08);
+  filter: contrast(1.06);
 }
 
 /* Whisper-thin vertical progress rail on the right edge */
