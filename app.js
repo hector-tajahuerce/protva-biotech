@@ -57,9 +57,9 @@
       'inv.eyebrow': 'Q4 2026 Private Investor Update · December 2026',
       'inv.title': 'Turning fleeting physics into repeatable clinical capacity.',
       'inv.subtitle': 'An update for our private investors on clinical milestones, GMP lab throughput, capital discipline, and our modeled FY2026 financial position.',
-      'inv.m1': 'FY2026E Revenue (+72% YoY)',
+      'inv.m1': 'FY2026E Revenue (+69% YoY)',
       'inv.m2': 'Operating EBITDA Margin',
-      'inv.m3': 'Cash & Reserves (18 mo runway)',
+      'inv.m3': 'Cash & Reserves (~18 mo runway)',
       'inv.m4': 'On-Time Cold-Chain SLA',
       'inv.from': 'From the Desk of',
       'inv.ceoRole': 'Chief Executive Officer',
@@ -68,13 +68,13 @@
       'inv.salutation': 'Dear Private Investors and Partners,',
       'inv.p1': '2026 was the year our small Obninsk team shifted from proving our synthesis lines to delivering predictable clinical batches every week. Disciplined execution lowered per-batch cost, expanded our reach to 24 partner clinics, and kept every operational schedule subordinate to one charter rule: Quality and Radiation Safety hold an independent veto.',
       'inv.h1': 'Scientific & Clinical Execution',
-      'inv.p2': 'Our lead targeted alpha-therapy candidate, PB-225Ac-HER2, crossed its pre-specified Phase III interim dosimetry milestone across 14 partner centers—confirming reproducible kidney-sparing margins below the cumulative 23 Sv threshold. Meanwhile, our automated closed-cassette ¹⁷⁷Lu process logged 64 consecutive GMP validation runs above 95% radiochemical purity while reducing whole-body operator dose by more than 60%.',
-      'inv.h2': 'Commercial Reliability & Unit Economics',
-      'inv.p3': 'Dedicated Type-A cold-chain lanes along the M3 corridor reduced median transit time for short-lived ⁶⁸Ga and ¹⁸F tracers below 3.6 hours. By eliminating shared courier delays, we cut isotope over-production dramatically—directly lifting gross margin and sustaining a 99.4% on-time activity-window SLA.',
+      'inv.p2': 'Our lead targeted alpha-therapy candidate, PB-225Ac-HER2, completed its Phase I/IIa interim dosimetry and safety milestone across 6 partner oncology centers—confirming reproducible renal cortex absorbed-dose margins below the cumulative 23 Gy threshold. Meanwhile, our automated closed-cassette ¹⁷⁷Lu process logged 64 consecutive GMP validation runs above 95% radiochemical purity while cutting whole-body operator dose by more than 60%. Secondary programs remain appropriately staged in advanced preclinical (PB-401 mAb) and investigator-initiated pilot studies (PB-18F-FAPI IIT).',
+      'inv.h2': 'Obninsk Supply Chain & Dispatch Physics',
+      'inv.p3': 'Locating inside Obninsk gives us direct feedstock supply agreements for no-carrier-added ¹⁷⁷Lu and ²²⁵Ac through Rosatom structures (including the Isotope JSC / IPPE and Karpov NIFKhI ecosystem), keeping our capital focused on closed synthesis, QP release, and clinical logistics. Dedicated M3 road lanes serve ¹⁸F tracers (t½ 110 min) in under 3.6 hours to Moscow, while shorter-lived ⁶⁸Ga (t½ 68 min) is supplied via local generators or road dispatch strictly inside a < 90-minute radius (Kaluga and southern Moscow). Long-lived ¹⁷⁷Lu (6.7 d) and ²²⁵Ac (9.9 d) extend nationally via air freight.',
       'inv.h3': 'Financial Position & 2027 Outlook',
-      'inv.p4': 'Full-year FY2026 revenue closed at ₽ 162.4 million (+71.9% year-over-year), built from four recurring lines: routine PB-177Lu-PSMA therapeutic doses (₽ 74.2M across 618 vials), morning PB-68Ga-DOTATATE diagnostic dispatches (₽ 51.6M across 2,150 vials), contract radiochemistry and stability work (₽ 22.8M), and regional R&D co-funding grants (₽ 13.8M).',
-      'inv.p5': 'Direct cost of goods—no-carrier-added isotope feedstock, single-use synthesis cassettes, and sterile PVDF consumables—totaled ₽ 48.2 million, delivering a 70.3% gross margin (₽ 114.2M). Operating expenses remained tightly controlled: ₽ 52.4M for GMP lab, QP release, and cold-chain fleet; ₽ 32.0M net R&D and Phase III clinical coordination; and ₽ 8.0M for regulatory, HSE, and administration. That yields FY2026 operating EBITDA of ₽ 21.8 million (13.4% margin), up from break-even in 2025 (₽ 7.3M).',
-      'inv.p6': 'We closed December with ₽ 118.0 million in cash and short-term treasury deposits against ₽ 24.5 million in remaining equipment leases (hot-cell isolators and analytical HPLC-MS), leaving a net cash position of ₽ 93.5 million. At our planned 2027 R&D and Phase III pace (~₽ 6.5M/month gross commitment), existing liquidity covers roughly 18 months of operations without additional equity dilution.',
+      'inv.p4': 'Full-year FY2026 revenue closed at ₽ 1,040.0 million (+69.1% year-over-year), driven by four recurring lines: routine PB-177Lu-PSMA therapeutic doses (₽ 600.0M across 1,250 vials at ₽ 480k avg.), PB-68Ga-DOTATATE diagnostic doses and generator kits (₽ 204.0M across 3,400 doses at ₽ 60k avg.), contract radiochemistry and stability assays (₽ 154.0M), and regional R&D co-funding grants (₽ 82.0M).',
+      'inv.p5': 'Direct cost of goods—Rosatom-sourced isotope feedstock, ⁶⁸Ge/⁶⁸Ga generators, single-use synthesis cassettes, and sterile PVDF consumables—totaled ₽ 328.0 million, delivering a 68.5% gross margin (₽ 712.0M). Operating expenses covered GMP lab, hot-cell maintenance, Rosatom/Rostechnadzor licensing, QP release, and cold-chain fleet (₽ 224.0M); net R&D, CRO, insurance, and Phase I/IIa clinical coordination (₽ 318.0M); and regulatory/HSE administration (₽ 54.0M). Operating EBITDA reached ₽ 116.0 million (11.2% margin), up from break-even in 2025 (₽ 10.0M).',
+      'inv.p6': 'We closed December with ₽ 715.0 million in cash and short-term treasury deposits against ₽ 118.0 million in remaining equipment leases (hot-cell isolators and analytical HPLC-MS), leaving a net cash position of ₽ 597.0 million. At our planned 2027 clinical burn commitment (~₽ 40M/month gross), existing liquidity supports roughly 18 months of execution without near-term dilution.',
       'inv.rCogs': 'Direct COGS (Isotopes & Cassettes)',
       'inv.rGross': 'Gross Profit',
       'inv.rGa': 'G&A, Regulatory & HSE',
@@ -88,7 +88,7 @@
       'inv.mix4': 'Regional R&D Grants (Kaluga)',
       'inv.finEyebrow': 'Financial Summary',
       'inv.finStrong': 'Disciplined growth,',
-      'inv.finMuted': ' funding Phase III science from operating cash flow.',
+      'inv.finMuted': ' funding Phase I/IIa science from operating cash flow.',
       'inv.colMetric': 'Metric (₽ millions)',
       'inv.r1': 'Total Revenue',
       'inv.r2': 'R&D & Clinical Trials',
@@ -96,12 +96,12 @@
       'inv.r4': 'Operating EBITDA',
       'inv.r5': 'EBITDA Margin',
       'inv.r6': 'Cash & Equivalents',
-      'inv.pr1Title': 'Complete ALPHA-BREAST enrollment',
-      'inv.pr1Body': 'Scale Phase III recruitment across 14 accredited oncology centers while maintaining harmonized NEMA phantom dosimetry.',
+      'inv.pr1Title': 'Complete Phase I/IIa dosimetry',
+      'inv.pr1Body': 'Finalize ALPHA-BREAST renal Gy safety cohort across 6 accredited centers with harmonized NEMA phantom calibration.',
       'inv.pr2Title': 'Expand regional air-freight lanes',
-      'inv.pr2Body': 'Extend longer-lived ¹⁷⁷Lu and ²²⁵Ac dispatches beyond Moscow via Vnukovo and Sheremetyevo cargo hubs.',
-      'inv.pr3Title': 'Advance PB-401 mAb & FAPI',
-      'inv.pr3Body': 'Read out Phase II data for both our bispecific PD-1/LAG-3 program and ¹⁸F-FAPI companion tracer in 2027.',
+      'inv.pr2Body': 'Scale longer-lived ¹⁷⁷Lu and ²²⁵Ac dispatches beyond Moscow via Vnukovo and Sheremetyevo cargo hubs.',
+      'inv.pr3Title': 'Advance IIT & IND-enabling work',
+      'inv.pr3Body': 'Read out initial investigator-initiated ¹⁸F-FAPI pilot scans and finalize preclinical toxicology for PB-401 mAb.',
       'inv.ctaTitle': 'Investor Relations & Data Room',
       'inv.ctaSub': 'Request the modeled financial appendix, QP audit summary, or institutional briefing.',
       'inv.ctaBtn': 'Contact Investor Relations →',
@@ -324,9 +324,9 @@
       'inv.eyebrow': 'Письмо частным инвесторам · IV кв. 2026',
       'inv.title': 'Превращая физику полураспада в воспроизводимую клиническую мощность.',
       'inv.subtitle': 'Обзор для наших частных инвесторов: клинические вехи, производительность GMP-лаборатории, дисциплина капитала и модельные показатели 2026 года.',
-      'inv.m1': 'Выручка 2026E (+72% г/г)',
+      'inv.m1': 'Выручка 2026E (+69% г/г)',
       'inv.m2': 'Рентабельность EBITDA',
-      'inv.m3': 'Резервы (запас 18 мес.)',
+      'inv.m3': 'Резервы (~18 мес. работы)',
       'inv.m4': 'SLA холодовой цепи вовремя',
       'inv.from': 'От руководства',
       'inv.ceoRole': 'Генеральный директор',
@@ -335,13 +335,13 @@
       'inv.salutation': 'Уважаемые частные инвесторы и партнёры,',
       'inv.p1': '2026 год стал для нашей небольшой команды в Обнинске переходом от проверки линий синтеза к еженедельному выпуску предсказуемых клинических серий. Дисциплина снизила себестоимость партии, расширила сеть до 24 клиник и сохранила главное правило устава: качество и радиационная безопасность имеют независимое право вето.',
       'inv.h1': 'Научные и клинические результаты',
-      'inv.p2': 'Флагманский кандидат таргетной альфа-терапии PB-225Ac-HER2 прошёл промежуточный дозиметрический рубеж Фазы III в 14 центрах — подтвердив воспроизводимый запас безопасности по почкам ниже порога 23 Зв. Параллельно автоматизированный кассетный процесс ¹⁷⁷Lu прошёл 64 последовательные серии валидации GMP с чистотой выше 95% при снижении дозы на персонал более чем на 60%.',
-      'inv.h2': 'Коммерческая надёжность и юнит-экономика',
-      'inv.p3': 'Выделенные маршруты типа A по трассе М3 сократили медианное время доставки короткоживущих трейсеров ⁶⁸Ga и ¹⁸F ниже 3,6 часа. Исключив задержки общих курьеров, мы существенно снизили перепроизводство изотопов — напрямую подняв маржу и выйдя на 99,4% попадания в окно инфузии.',
+      'inv.p2': 'Флагманский кандидат таргетной альфа-терапии PB-225Ac-HER2 завершил промежуточный этап дозиметрии и безопасности Фазы I/IIa в 6 центрах-партнёрах — подтвердив воспроизводимый запас по поглощённой дозе в корковом слое почек ниже порога 23 Гр (Gy). Параллельно кассетный процесс ¹⁷⁷Lu прошёл 64 последовательные серии валидации GMP с чистотой выше 95% при снижении дозы на персонал более чем на 60%. Вторичные программы находятся на реалистичных стадиях: расширенная доклиника (PB-401 mAb) и пилотное инициативное исследование (PB-18F-FAPI IIT).',
+      'inv.h2': 'Снабжение в Обнинске и физика логистики',
+      'inv.p3': 'Размещение в Обнинске обеспечивает прямые контракты на поставку сырья (¹⁷⁷Lu без носителя и ²²⁵Ac) через структуры «Росатома» (экосистема АО «Изотоп», ФЭИ им. Лейпунского и НИФХИ им. Карпова), позволяя нам концентрировать капитал на закрытом синтезе, выпуске QP и логистике. Выделенные маршруты М3 обслуживают трейсеры ¹⁸F (t½ 110 мин) менее чем за 3,6 часа до Москвы, тогда как ⁶⁸Ga (t½ 68 мин) поставляется через генераторы или в радиусе < 90 минут (Калуга и юг Москвы). Долгоживущие ¹⁷⁷Lu (6,7 дн.) и ²²⁵Ac (9,9 дн.) отправляются по стране авиагрузом.',
       'inv.h3': 'Финансовое положение и прогноз на 2027 год',
-      'inv.p4': 'Совокупная выручка за 2026 год составила 162,4 млн ₽ (+71,9% г/г) и сложилась из четырёх устойчивых направлений: терапевтические дозы PB-177Lu-PSMA (74,2 млн ₽ за 618 флаконов), утренние поставки ПЭТ-трейсера PB-68Ga-DOTATATE (51,6 млн ₽ за 2 150 флаконов), контрактный синтез и исследования стабильности (22,8 млн ₽), а также региональные гранты на R&D (13,8 млн ₽).',
-      'inv.p5': 'Прямые затраты на сырьё (изотопы без носителя, одноразовые кассеты синтеза и стерильные фильтры PVDF) составили 48,2 млн ₽, обеспечив валовую маржу 70,3% (114,2 млн ₽). Операционные расходы остались под жёстким контролем: 52,4 млн ₽ на GMP-лабораторию, выпуск QP и холодовую цепь; 32,0 млн ₽ чистых затрат на R&D и координацию Фазы III; 8,0 млн ₽ на регуляторику, ОТ/РБ и управление. Итоговая операционная EBITDA 2026 года — 21,8 млн ₽ (13,4%), против выхода в плюс в 2025 году (7,3 млн ₽).',
-      'inv.p6': 'На конец декабря на счетах и краткосрочных депозитах находилось 118,0 млн ₽ при остатке лизинга оборудования (горячие камеры и ВЭЖХ-МС) в 24,5 млн ₽ — чистая денежная позиция 93,5 млн ₽. При плановом темпе R&D и Фазы III на 2027 год (~6,5 млн ₽/мес.) текущая ликвидность обеспечивает около 18 месяцев работы без дополнительного размытия долей.',
+      'inv.p4': 'Совокупная выручка за 2026 год составила 1 040,0 млн ₽ (+69,1% г/г): терапевтические дозы PB-177Lu-PSMA (600,0 млн ₽ за 1 250 флаконов по 480 тыс. ₽), диагностические дозы и киты PB-68Ga-DOTATATE (204,0 млн ₽ за 3 400 доз по 60 тыс. ₽), контрактный синтез и аналитика QC (154,0 млн ₽) и региональные гранты R&D (82,0 млн ₽).',
+      'inv.p5': 'Прямая себестоимость (сырьё изотопов от структур «Росатома», генераторы ⁶⁸Ge/⁶⁸Ga, одноразовые кассеты и фильтры PVDF) составила 328,0 млн ₽, дав валовую маржу 68,5% (712,0 млн ₽). Операционные расходы включали GMP-лабораторию, лицензии Росатома/Ростехнадзора, выпуск QP и логистику (224,0 млн ₽), чистые затраты на R&D, CRO, страхование и Фазу I/IIa (318,0 млн ₽), а также регуляторику и РБ (54,0 млн ₽). Операционная EBITDA — 116,0 млн ₽ (11,2%) против 10,0 млн ₽ в 2025 году.',
+      'inv.p6': 'На конец декабря на счетах и краткосрочных депозитах находилось 715,0 млн ₽ при остатке лизинга оборудования (горячие камеры и ВЭЖХ-МС) в 118,0 млн ₽ — чистая денежная позиция 597,0 млн ₽. При плановом темпе клинических затрат 2027 года (~40 млн ₽/мес.) ликвидности хватает примерно на 18 месяцев без размытия долей.',
       'inv.rCogs': 'Прямая себестоимость (изотопы и кассеты)',
       'inv.rGross': 'Валовая прибыль',
       'inv.rGa': 'Адм. расходы, регуляторика и РБ',
@@ -355,7 +355,7 @@
       'inv.mix4': 'Региональные гранты R&D (Калуга)',
       'inv.finEyebrow': 'Финансовая сводка',
       'inv.finStrong': 'Дисциплинированный рост,',
-      'inv.finMuted': ' финансирующий науку Фазы III из операционного потока.',
+      'inv.finMuted': ' финансирующий науку Фазы I/IIa из операционного потока.',
       'inv.colMetric': 'Показатель (млн ₽)',
       'inv.r1': 'Совокупная выручка',
       'inv.r2': 'R&D и клинические исследования',
@@ -363,12 +363,12 @@
       'inv.r4': 'Операционная EBITDA',
       'inv.r5': 'Рентабельность EBITDA',
       'inv.r6': 'Денежные средства',
-      'inv.pr1Title': 'Завершить набор в ALPHA-BREAST',
-      'inv.pr1Body': 'Расширить рекрутинг Фазы III в 14 онкоцентрах при единой калибровке дозиметрии NEMA.',
+      'inv.pr1Title': 'Завершить дозиметрию Фазы I/IIa',
+      'inv.pr1Body': 'Завершить когорту почечной безопасности (Gy) ALPHA-BREAST в 6 аккредитованных центрах с калибровкой NEMA.',
       'inv.pr2Title': 'Расширить авиадоставку в регионы',
       'inv.pr2Body': 'Масштабировать отправку ¹⁷⁷Lu и ²²⁵Ac за пределы Москвы через карго-хабы Внуково и Шереметьево.',
-      'inv.pr3Title': 'Продвинуть PB-401 mAb и FAPI',
-      'inv.pr3Body': 'Представить данные Фазы II по биспецифическому PD-1/LAG-3 и трейсеру ¹⁸F-FAPI в 2027 году.',
+      'inv.pr3Title': 'Продвинуть IIT и доклинику',
+      'inv.pr3Body': 'Получить первые данные пилотного исследования ¹⁸F-FAPI и завершить токсикологию PB-401 mAb.',
       'inv.ctaTitle': 'Инвесторам и дата-рум',
       'inv.ctaSub': 'Запросить модельное финансовое приложение, сводку аудита QP или брифинг.',
       'inv.ctaBtn': 'Связаться с отделом инвесторов →',
@@ -1296,6 +1296,19 @@
       }
       $$('.nav-link[data-section]').forEach(a => a.classList.toggle('is-active', a.dataset.section === activeId));
     }, { passive: true });
+
+    // Pause WebGL2 3D sphere iframe when scrolled off-screen to save GPU & battery
+    const sphereFrame = $('#sphere-iframe');
+    if (sphereFrame && 'IntersectionObserver' in window) {
+      const sObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          try {
+            sphereFrame.contentWindow?.postMessage({ type: entry.isIntersecting ? 'resume' : 'pause' }, '*');
+          } catch {}
+        });
+      }, { threshold: 0.05 });
+      sObs.observe(sphereFrame);
+    }
 
     // Scroll reveals
     const observer = new IntersectionObserver(entries => {

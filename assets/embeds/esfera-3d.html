@@ -377,10 +377,31 @@ const up = e => { pointers.delete(e.pointerId); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('dblclick', () => { Object.assign(st, DEF); touch(); });
 
-// ---------------------------------------------------------------- render loop (UI-free, transparent, animated cut)
+// ---------------------------------------------------------------- render loop (UI-free, transparent, animated cut, pauses when hidden/offscreen)
 let baked = false;
+let paused = document.hidden;
+let rafRunning = false;
+
+function schedule(){
+  if(!paused && !rafRunning){
+    rafRunning = true;
+    requestAnimationFrame(loop);
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  paused = document.hidden;
+  if(!paused) schedule();
+});
+window.addEventListener('message', e => {
+  if(!e.data || typeof e.data !== 'object') return;
+  if(e.data.type === 'pause'){ paused = true; }
+  else if(e.data.type === 'resume'){ paused = false; schedule(); }
+});
+
 function loop(now){
-  requestAnimationFrame(loop);
+  rafRunning = false;
+  if(paused) return;
+  schedule();
   if(!baked){ baked = bakeStep(); if(!baked) return; t0Anim = now; touch(); }
   if(!W) return;
 
@@ -431,7 +452,7 @@ function loop(now){
   frame++;
 }
 resize();
-requestAnimationFrame(loop);
+schedule();
 })();
 </script>
 </body>
