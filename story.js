@@ -225,4 +225,92 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   render();
+
+  // ==================== DISCRETE STEP-LOCK SCROLL FOR PROLOGUE ====================
+  // One wheel gesture or arrow press glides smoothly straight to the next/previous act,
+  // releasing naturally into the essay below after Act 5.
+  if (track && acts.length >= 5) {
+    const ACT_CENTERS = [0.06, 0.31, 0.54, 0.75, 0.93];
+    let stepLocked = false;
+    let currentActIdx = 0;
+
+    function getTrackMetrics() {
+      const headerH = 64;
+      const topAbs = track.getBoundingClientRect().top + window.scrollY - headerH;
+      const maxScroll = Math.max(1, track.offsetHeight - (window.innerHeight - headerH));
+      return { topAbs, maxScroll };
+    }
+
+    function animateScrollTo(targetY, duration = 680) {
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      if (Math.abs(delta) < 2) { stepLocked = false; return; }
+      const t0 = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - t0) / duration);
+        // Smooth easeInOutCubic
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo(0, startY + delta * ease);
+        if (t < 1) {
+          window.requestAnimationFrame(tick);
+        } else {
+          setTimeout(() => { stepLocked = false; }, 160);
+        }
+      }
+      window.requestAnimationFrame(tick);
+    }
+
+    function stepPrologue(dir) {
+      const { topAbs, maxScroll } = getTrackMetrics();
+      const y = window.scrollY;
+      // Only intercept when clearly inside the sticky prologue track
+      if (y < topAbs - 24 || y > topAbs + maxScroll + 12) return false;
+
+      const p = clamp01((y - topAbs) / maxScroll);
+      let nearest = 0;
+      let best = Infinity;
+      ACT_CENTERS.forEach((c, i) => {
+        const d = Math.abs(p - c);
+        if (d < best) { best = d; nearest = i; }
+      });
+      currentActIdx = nearest;
+
+      const nextIdx = currentActIdx + dir;
+      // Let scroll leave the prologue naturally at either end
+      if (nextIdx < 0 || nextIdx >= ACT_CENTERS.length) return false;
+
+      stepLocked = true;
+      currentActIdx = nextIdx;
+      animateScrollTo(topAbs + ACT_CENTERS[nextIdx] * maxScroll);
+      return true;
+    }
+
+    window.addEventListener('wheel', (e) => {
+      if (prefersReduced.matches || isMobile.matches) return;
+      if (Math.abs(e.deltaY) < 12) return;
+      const { topAbs, maxScroll } = getTrackMetrics();
+      const y = window.scrollY;
+      if (y < topAbs - 24 || y > topAbs + maxScroll + 12) return;
+
+      if (stepLocked) {
+        e.preventDefault();
+        return;
+      }
+      const dir = e.deltaY > 0 ? 1 : -1;
+      if (stepPrologue(dir)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (prefersReduced.matches || isMobile.matches) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) return;
+      let dir = 0;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') dir = 1;
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
+      if (!dir) return;
+      if (stepLocked) { e.preventDefault(); return; }
+      if (stepPrologue(dir)) { e.preventDefault(); }
+    });
+  }
 })();
