@@ -11,13 +11,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230story2">
+  <link rel="stylesheet" href="styles.css?v=20261230dark1">
 </head>
-<body data-page="story">
+<body data-page="story" class="story-noir">
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
   <div class="story-progress" id="story-progress" aria-hidden="true"></div>
 
-  <header class="site-header" id="site-header" role="banner">
+  <header class="site-header site-header-dark" id="site-header" role="banner">
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Protva Biotech Home">
         <img src="assets/images/logo-protva.png" alt="" class="brand-logo" width="28" height="28">
@@ -56,17 +56,17 @@
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Full-Bleed Darkroom Scrollytelling Track -->
+  <main id="main-content" class="story-dark-main">
+    <!-- ==================== PROLOGUE: 1913 DARKROOM SCROLLYTELLING ==================== -->
     <section class="story-dark-track" id="story-dark-track" aria-label="Origin story">
-      <div class="story-dark-sticky">
+      <div class="story-dark-sticky" id="story-dark-sticky">
         <div class="story-dark-topbar">
           <a href="index.html" class="story-dark-back" data-i18n="story.back">← Back to overview</a>
           <span class="story-dark-caption" data-i18n="story.plateCaption">J. J. Thomson · 4. The Parabolas of Neon · 1913</span>
         </div>
 
         <div class="story-acts">
-          <article class="story-act is-visible">
+          <article class="story-act story-act-left is-visible" data-side="left">
             <span class="story-act-tag" data-i18n="story.a1Tag">1913 · Cambridge</span>
             <h1 data-i18n="story.a1Title">Two lines changed what matter meant.</h1>
             <p data-i18n="story.a1Body">
@@ -74,7 +74,7 @@
             </p>
           </article>
 
-          <article class="story-act">
+          <article class="story-act story-act-right" data-side="right">
             <span class="story-act-tag" data-i18n="story.a2Tag">2018 · Moscow</span>
             <h2 data-i18n="story.a2Title">A century later, a dose ran out of time.</h2>
             <p data-i18n="story.a2Body">
@@ -82,7 +82,7 @@
             </p>
           </article>
 
-          <article class="story-act">
+          <article class="story-act story-act-left" data-side="left">
             <span class="story-act-tag" data-i18n="story.a3Tag">2019 · Obninsk</span>
             <h2 data-i18n="story.a3Title">We already knew how to split the atom. We hadn’t learned to beat its clock.</h2>
             <p data-i18n="story.a3Body">
@@ -90,7 +90,7 @@
             </p>
           </article>
 
-          <article class="story-act">
+          <article class="story-act story-act-right" data-side="right">
             <span class="story-act-tag" data-i18n="story.a4Tag">2019 · The Charter</span>
             <h2 data-i18n="story.a4Title">One condition before anything was built.</h2>
             <p data-i18n="story.a4Body">
@@ -98,7 +98,7 @@
             </p>
           </article>
 
-          <article class="story-act">
+          <article class="story-act story-act-left" data-side="left">
             <span class="story-act-tag" data-i18n="story.a5Tag">Named after a river</span>
             <h2 data-i18n="story.a5Title">Always moving. Never waiting.</h2>
             <p data-i18n="story.a5Body">
@@ -124,53 +124,147 @@
       </div>
     </section>
 
-    <!-- Release into Daylight -->
-    <section class="story-daylight">
+    <!-- ==================== CHAPTERS: FULL-DARK ALTERNATING SCROLL ESSAY ==================== -->
+    <section class="story-chapters" aria-label="Detailed story">
       <div class="container">
-        <div class="story-daylight-head">
-          <span class="eyebrow story-eyebrow" data-i18n="story.ch2Eyebrow">Today in Obninsk</span>
-          <h2 class="statement-heading" style="max-width: 24ch; margin-bottom: 0;">
+        <!-- Divider Intro -->
+        <div class="story-essay-intro story-scroll-reveal">
+          <span class="story-act-tag" data-i18n="story.essayTag">From a canceled morning to a living network</span>
+          <h2 class="story-essay-heading">
             <span data-i18n="story.closeHeading">Everything started with two white curves.</span>
-            <span class="muted-clause" data-i18n="story.closeMuted"> Today it runs across four wings in Obninsk and twenty-four oncology centers.</span>
+            <span class="story-muted-dark" data-i18n="story.closeMuted"> Today it runs across four wings in Obninsk and twenty-four oncology centers.</span>
           </h2>
-          <p class="story-daylight-lead" data-i18n="story.closeLead">
-            What began as a single notebook sentence on Lenina Avenue became an integrated radiopharmaceutical campus where isotope irradiation, closed cassette synthesis, sterile biologics, and decay-aware dispatch share one clock.
-          </p>
+          <dl class="story-noir-metrics">
+            <div>
+              <dd class="tabular" data-i18n="story.m1Val">4 wings</dd>
+              <dt data-i18n="story.m1Lab">One continuous instrument</dt>
+            </div>
+            <div>
+              <dd class="tabular" data-i18n="story.m2Val">&lt; 4 h</dd>
+              <dt data-i18n="story.m2Lab">Cyclotron to clinic</dt>
+            </div>
+            <div>
+              <dd class="tabular" data-i18n="story.m3Val">642</dd>
+              <dt data-i18n="story.m3Lab">People holding the line</dt>
+            </div>
+          </dl>
         </div>
 
-        <dl class="story-daylight-metrics">
-          <div>
-            <dd class="tabular" data-i18n="story.m1Val">4 wings</dd>
-            <dt data-i18n="story.m1Lab">One continuous instrument</dt>
+        <!-- Chapter 01: Text Left / Image Right -->
+        <article class="story-pair story-scroll-reveal">
+          <div class="story-pair-copy">
+            <span class="story-act-tag" data-i18n="story.c1Tag">Chapter 01 · The Clock</span>
+            <h3 data-i18n="story.c1Title">When the medicine itself is made of time.</h3>
+            <p data-i18n="story.c1P1">
+              In conventional pharmacy, a tablet can wait on a shelf for two years. In nuclear medicine, a diagnostic isotope like gallium-68 loses half its strength every sixty-eight minutes. Every red light on the M3 highway, every delayed signature, and every extra transfer quietly steals part of a patient’s scan.
+            </p>
+            <p data-i18n="story.c1P2">
+              In 2018, watching that morning cancelation in Moscow made one truth impossible to ignore: synthesizing a clean molecule inside a hospital or lab is only half the work. The real engineering problem is building a system where decay is treated as a first-class design constraint—counted backward from the exact minute of infusion.
+            </p>
           </div>
-          <div>
-            <dd class="tabular" data-i18n="story.m2Val">&lt; 4 h</dd>
-            <dt data-i18n="story.m2Lab">Cyclotron to clinic</dt>
-          </div>
-          <div>
-            <dd class="tabular" data-i18n="story.m3Val">642</dd>
-            <dt data-i18n="story.m3Lab">People holding the line</dt>
-          </div>
-        </dl>
+          <figure class="story-pair-media" data-parallax="-22">
+            <img src="assets/images/alpha-therapy-petct.jpg" alt="Axial PET/CT oncology imaging scan" loading="lazy">
+            <figcaption data-i18n="story.c1Cap">Axial PET/CT imaging — where timing determines diagnostic contrast and dose accuracy.</figcaption>
+          </figure>
+        </article>
 
-        <div class="story-diptych">
-          <figure>
+        <!-- Chapter 02: Image Left / Text Right -->
+        <article class="story-pair story-pair-reverse story-scroll-reveal">
+          <figure class="story-pair-media" data-parallax="22">
             <img src="assets/images/hq-obninsk.jpg" alt="Protva Biotech campus in Obninsk" loading="lazy">
-            <figcaption data-i18n="story.cap1">Bldg. A–D · Obninsk, Kaluga Region</figcaption>
+            <figcaption data-i18n="story.c2Cap">Buildings A–D · 139 Lenina Ave, Obninsk Science City, Kaluga Region.</figcaption>
           </figure>
-          <figure>
-            <img src="assets/images/lab-hotcells.jpg" alt="Radiochemistry and hot-cell laboratory inside Protva Biotech Building B" loading="lazy">
-            <figcaption data-i18n="story.cap2">Radiochemistry &amp; hot-cell laboratory · Bldg. B</figcaption>
-          </figure>
-        </div>
+          <div class="story-pair-copy">
+            <span class="story-act-tag" data-i18n="story.c2Tag">Chapter 02 · Why Obninsk</span>
+            <h3 data-i18n="story.c2Title">A city built by physicists, turned toward oncology.</h3>
+            <p data-i18n="story.c2P1">
+              Obninsk sits along a quiet bend of the Protva river, ninety minutes southwest of Moscow’s major oncology centers. For seventy years, its institutes trained generations of nuclear physicists, dosimetrists, and radiochemists who understood radiation not as an abstraction, but as a daily craft.
+            </p>
+            <p data-i18n="story.c2P2">
+              Putting Protva Biotech here meant building four connected wings around a single corridor: computational discovery, cyclotron irradiation and hot-cell synthesis, ISO Class 5 sterile fill-finish, and dedicated Type-A cold-chain dispatch bays facing the highway east.
+            </p>
+          </div>
+        </article>
 
-        <!-- Chapter IV: Chronology 2019–2026 -->
-        <div class="story-section-band">
+        <!-- Chapter 03: Text Left / Image Right -->
+        <article class="story-pair story-scroll-reveal">
+          <div class="story-pair-copy">
+            <span class="story-act-tag" data-i18n="story.c3Tag">Chapter 03 · Behind Lead Glass</span>
+            <h3 data-i18n="story.c3Title">Automation bought back both purity and safety.</h3>
+            <p data-i18n="story.c3P1">
+              Early radiochemistry relied on manual glass rigs, practiced hands, and unavoidable operator exposure. One tired wrist or slight pH drift could spoil an entire day’s run and push a clinic’s morning schedule into chaos.
+            </p>
+            <p data-i18n="story.c3P2">
+              Inside Building B, fourteen leaded hot-cells were redesigned around closed, single-use sterile cassettes. Between batches, the system switches cleanly between ¹⁷⁷Lu, ⁶⁸Ga, and ¹⁸F without opening the line—holding radiochemical purity above 95% while cutting whole-body operator dose by more than sixty percent across sixty-four consecutive validation runs.
+            </p>
+          </div>
+          <figure class="story-pair-media" data-parallax="-20">
+            <img src="assets/images/lab-hotcells.jpg" alt="Radiochemistry hot-cell laboratory in Building B" loading="lazy">
+            <figcaption data-i18n="story.c3Cap">Building B · Fourteen leaded hot-cells linked directly to the 18/9 MeV cyclotron.</figcaption>
+          </figure>
+        </article>
+
+        <!-- Chapter 04: Image Left / Text Right -->
+        <article class="story-pair story-pair-reverse story-scroll-reveal">
+          <figure class="story-pair-media" data-parallax="20">
+            <img src="assets/images/closed-cassette-synthesis.webp" alt="Automated closed-cassette radiochemistry synthesizer" loading="lazy">
+            <figcaption data-i18n="story.c4Cap">Single-use closed synthesis cassette inside shielded isolation.</figcaption>
+          </figure>
+          <div class="story-pair-copy">
+            <span class="story-act-tag" data-i18n="story.c4Tag">Chapter 04 · The Charter</span>
+            <h3 data-i18n="story.c4Title">The right to say no is written into the wall.</h3>
+            <p data-i18n="story.c4P1">
+              When urgency rises, laboratories face a quiet temptation: shave a minute off review, relax a threshold, ship first and document later. Protva Biotech’s founders refused to leave that tension to personal courage alone.
+            </p>
+            <p data-i18n="story.c4P2">
+              Under the company’s operating charter, both the Qualified Person (QP) and the Radiation Safety Director hold unilateral veto authority funded outside commercial operations. If endotoxin, pH, sterility, or integrity falls outside specification, the release locks automatically. No hospital call or schedule pressure can reopen it.
+            </p>
+          </div>
+        </article>
+
+        <!-- Chapter 05: Text Left / Image Right -->
+        <article class="story-pair story-scroll-reveal">
+          <div class="story-pair-copy">
+            <span class="story-act-tag" data-i18n="story.c5Tag">Chapter 05 · Precision at the Edge</span>
+            <h3 data-i18n="story.c5Title">Delivering energy across a few cell diameters.</h3>
+            <p data-i18n="story.c5P1">
+              As the pipeline matured beyond diagnostics, the same discipline expanded into therapy: lutetium-177 ligands for metastatic prostate cancer, bispecific checkpoint antibodies engineered in ISO Class 5 bioreactors, and actinium-225 alpha-therapy built for refractory HER2-positive solid tumors.
+            </p>
+            <p data-i18n="story.c5P2">
+              Alpha particles travel less than a hundred micrometers through soft tissue—roughly three to five cells. Paired with a targeting nanobody, that short physical range concentrates ionization inside the tumor core while helping spare bone marrow and healthy organs nearby.
+            </p>
+          </div>
+          <figure class="story-pair-media story-pair-media-contain" data-parallax="-18">
+            <img src="assets/images/pb-177lu-psma-3d.png" alt="3D molecular complex of PB-177Lu-PSMA" loading="lazy">
+            <figcaption data-i18n="story.c5Cap">PB-177Lu-PSMA · Targeted radioligand complex engineered for selective tumor uptake.</figcaption>
+          </figure>
+        </article>
+
+        <!-- Chapter 06: Image Left / Text Right -->
+        <article class="story-pair story-pair-reverse story-scroll-reveal">
+          <figure class="story-pair-media" data-parallax="18">
+            <img src="assets/images/product-vial.jpg" alt="Sterile oncology radioligand vial" loading="lazy">
+            <figcaption data-i18n="story.c6Cap">Calibrated Type-A vial dispatched for a morning oncology infusion window.</figcaption>
+          </figure>
+          <div class="story-pair-copy">
+            <span class="story-act-tag" data-i18n="story.c6Tag">Chapter 06 · Every Morning</span>
+            <h3 data-i18n="story.c6Title">Turning fleeting physics into a calm morning.</h3>
+            <p data-i18n="story.c6P1">
+              Before dawn, the M3 corridor is still dark when the first shielded vans leave Obninsk. Passive NFC loggers record temperature every sixty seconds inside each Type-A drum. By the time a hospital pharmacist breaks the serialized seal, the vial matches the exact activity calculated hours earlier—down to the infusion chair.
+            </p>
+            <p data-i18n="story.c6P2">
+              Six hundred forty-two people work here so that a patient sitting quietly in a clinic room never has to think about cyclotrons, decay constants, or road traffic. Like the river Protva beside the campus, the promise is simple: keep moving, stay clear, arrive on time.
+            </p>
+          </div>
+        </article>
+
+        <!-- Chronology Band (Dark Hairline) -->
+        <div class="story-section-band story-section-band-dark story-scroll-reveal">
           <div class="story-band-head">
-            <span class="eyebrow" data-i18n="story.tlEyebrow">Chronology · 2019–2026</span>
+            <span class="story-act-tag" data-i18n="story.tlEyebrow">Chronology · 2019–2026</span>
             <h3 data-i18n="story.tlTitle">Seven years building around a half-life.</h3>
           </div>
-          <ol class="story-chronology" role="list">
+          <ol class="story-chronology story-chronology-dark" role="list">
             <li>
               <span class="story-chrono-year tabular">2019</span>
               <span class="story-chrono-place" data-i18n="story.tl1Place">Obninsk · Charter</span>
@@ -214,46 +308,22 @@
           </ol>
         </div>
 
-        <!-- Chapter V: Three Charter Principles -->
-        <div class="story-section-band">
-          <div class="story-band-head">
-            <span class="eyebrow" data-i18n="story.prEyebrow">Operating Charter</span>
-            <h3 data-i18n="story.prTitle">Three rules that have never changed.</h3>
-          </div>
-          <div class="story-principles">
-            <article>
-              <span class="story-pr-num tabular">01</span>
-              <h4 data-i18n="story.pr1Title">Physics sets the schedule</h4>
-              <p data-i18n="story.pr1Body">Every batch starts from the patient’s infusion window and counts backward—never the other way around.</p>
-            </article>
-            <article>
-              <span class="story-pr-num tabular">02</span>
-              <h4 data-i18n="story.pr2Title">Quality holds an independent veto</h4>
-              <p data-i18n="story.pr2Body">Both the Qualified Person and Radiation Safety Director can halt release independently of commercial schedules.</p>
-            </article>
-            <article>
-              <span class="story-pr-num tabular">03</span>
-              <h4 data-i18n="story.pr3Title">Clarity at the bedside</h4>
-              <p data-i18n="story.pr3Body">Sealed Type-A containment, verified telemetry, and honest release records so clinicians never have to guess.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="story-close-cta">
+        <!-- Dark Closing CTA -->
+        <div class="story-close-cta story-close-cta-dark story-scroll-reveal">
           <div>
             <h3 data-i18n="story.nextTitle">See what that promise became</h3>
             <p data-i18n="story.nextSub">Explore the oncology pipeline and the facility built around the clock.</p>
           </div>
           <div class="story-next-actions">
-            <a href="index.html#facilities" class="ghost-btn ghost-btn-dark" data-i18n="story.nextBtnSecondary">Manufacturing</a>
-            <a href="index.html#pipeline" class="ghost-btn ghost-btn-dark story-btn-primary" data-i18n="hero.ctaPrimary">Explore pipeline →</a>
+            <a href="index.html#facilities" class="ghost-btn ghost-btn-light" data-i18n="story.nextBtnSecondary">Manufacturing</a>
+            <a href="index.html#pipeline" class="ghost-btn story-btn-accent" data-i18n="hero.ctaPrimary">Explore pipeline →</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" role="contentinfo">
+  <footer class="site-footer site-footer-dark" role="contentinfo">
     <div class="container footer-grid">
       <div class="footer-brand-row">
         <a href="index.html" class="brand">
@@ -275,26 +345,28 @@
     <div class="container footer-institutions">
       <span class="mono-micro footer-inst-label" data-i18n="footer.instLabel">Co-funded by</span>
       <div class="inst-row">
-        <a href="https://admoblkaluga.ru" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="Government of Kaluga Region">
-          <img src="assets/images/logo-kaluga-crest.svg" alt="Official Coat of Arms of Kaluga Region" class="inst-logo" loading="lazy">
-          <span class="inst-text">
-            <strong data-i18n="footer.inst1Title">Правительство Калужской области</strong>
-            <small data-i18n="footer.inst1Sub">admoblkaluga.ru · Regional authority</small>
-          </span>
-        </a>
-        <a href="https://mbkaluga.ru" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="Moy Biznes Kaluga">
-          <img src="assets/images/logo-moy-biznes.svg" alt="Official Moy Biznes logo" class="inst-logo" loading="lazy">
-        </a>
-        <a href="https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="National Projects of Russia">
-          <img src="assets/images/logo-national-projects.svg" alt="Official National Projects of Russia logo" class="inst-logo" loading="lazy">
-        </a>
+        <div class="inst-dark-strip">
+          <a href="https://admoblkaluga.ru" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="Government of Kaluga Region">
+            <img src="assets/images/logo-kaluga-crest.svg" alt="Official Coat of Arms of Kaluga Region" class="inst-logo" loading="lazy">
+            <span class="inst-text">
+              <strong data-i18n="footer.inst1Title">Правительство Калужской области</strong>
+              <small data-i18n="footer.inst1Sub">admoblkaluga.ru · Regional authority</small>
+            </span>
+          </a>
+          <a href="https://mbkaluga.ru" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="Moy Biznes Kaluga">
+            <img src="assets/images/logo-moy-biznes.svg" alt="Official Moy Biznes logo" class="inst-logo" loading="lazy">
+          </a>
+          <a href="https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/" target="_blank" rel="noopener noreferrer" class="inst-badge" aria-label="National Projects of Russia">
+            <img src="assets/images/logo-national-projects.svg" alt="Official National Projects of Russia logo" class="inst-logo" loading="lazy">
+          </a>
+        </div>
 
         <p class="footer-legal-inline" data-i18n="footer.legal">© 2026 Protva Biotech JSC.</p>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261230story2" defer></script>
-  <script src="story.js?v=20261230" defer></script>
+  <script src="app.js?v=20261230dark1" defer></script>
+  <script src="story.js?v=20261230dark1" defer></script>
 </body>
 </html>

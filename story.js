@@ -1,6 +1,6 @@
 /* =====================================================================
-   Protva Biotech JSC — Story Page Darkroom Scrollytelling
-   Smooth scroll-progress choreography for the 1913 Neon Parabolas plate.
+   Protva Biotech JSC — Story Page Full-Dark Scrollytelling
+   Alternating sticky prologue + scroll-driven parallax essay chapters.
    ===================================================================== */
 (function () {
   'use strict';
@@ -11,33 +11,31 @@
   const edgeFill = document.getElementById('story-edge-fill');
   const cue = document.getElementById('story-dark-cue');
   const progressBar = document.getElementById('story-progress');
-
-  if (!track || !plate || acts.length === 0) return;
+  const revealEls = Array.from(document.querySelectorAll('.story-scroll-reveal'));
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+  const caption = document.querySelector('.story-dark-caption');
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isMobile = window.matchMedia('(max-width: 860px)');
 
-  const caption = document.querySelector('.story-dark-caption');
   // Keyframes for the 1913 plate [progress, scale, xPercent, yPercent, opacity]
+  // Alternates gently from RIGHT (+26%) to LEFT (-26%) to frame left/right acts!
   const PLATE_KEYS = [
-    [0.00, 0.92, 0,   0,  1.00],
-    [0.25, 1.04, 2,   0,  1.00],
-    [0.50, 1.14, 2,  -1,  0.96],
-    [0.75, 1.08, 0,  -3,  0.95],
-    [1.00, 0.92, 0,   0,  0.86]
+    [0.00, 0.94,  24,  0, 1.00],
+    [0.14, 0.98,  24,  0, 1.00],
+    [0.29, 1.00, -24, -1, 0.98],
+    [0.41, 1.02, -24, -1, 0.98],
+    [0.52, 1.06,  24, -2, 0.96],
+    [0.64, 1.04,  24, -2, 0.96],
+    [0.74, 1.00, -24, -1, 0.95],
+    [0.83, 0.98, -24, -1, 0.95],
+    [0.94, 0.94,  22,  0, 0.90],
+    [1.00, 0.92,  22,  0, 0.84]
   ];
 
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
-  }
-
-  function clamp01(v) {
-    return v < 0 ? 0 : v > 1 ? 1 : v;
-  }
-
-  function smoothstep(t) {
-    return t * t * (3 - 2 * t);
-  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function smoothstep(t) { return t * t * (3 - 2 * t); }
 
   function samplePlate(p) {
     for (let i = 0; i < PLATE_KEYS.length - 1; i++) {
@@ -58,37 +56,44 @@
   }
 
   function updateActs(p) {
-    const count = acts.length;
-    const span = 1 / count;
-    const centers = [0.06, 0.30, 0.52, 0.73, 0.91];
+    const centers = [0.06, 0.31, 0.54, 0.75, 0.93];
+    const half = 0.095;
 
     acts.forEach((act, i) => {
-      const center = centers[i] ?? (i + 0.5) * span;
-      const half = 0.095;
+      const center = centers[i] ?? (i + 0.5) / acts.length;
       const dist = Math.abs(p - center);
-
       let opacity = 0;
       let y = 0;
 
       if (i === 0 && p <= center) {
         opacity = 1;
-        y = 0;
-      } else if (i === count - 1 && p >= center) {
+      } else if (i === acts.length - 1 && p >= center) {
         opacity = 1;
-        y = 0;
       } else if (dist < half) {
         const norm = dist / half;
-        // Hold crisp readability around each act's center, fade out cleanly before the next act enters
-        const fade = norm < 0.32 ? 1 : smoothstep(1 - (norm - 0.32) / 0.68);
-        opacity = fade;
-        const signed = (p - center) / half;
-        y = signed * -20;
+        opacity = norm < 0.35 ? 1 : smoothstep(1 - (norm - 0.35) / 0.65);
+        y = ((p - center) / half) * -22;
       }
 
       act.style.opacity = opacity.toFixed(3);
       act.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
       act.classList.toggle('is-visible', opacity > 0.35);
     });
+  }
+
+  // Reveal alternating essay chapters smoothly on scroll
+  if (revealEls.length && 'IntersectionObserver' in window && !prefersReduced.matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-revealed'));
   }
 
   let ticking = false;
@@ -103,53 +108,50 @@
     }
 
     if (prefersReduced.matches || isMobile.matches) {
-      plate.style.transform = '';
-      plate.style.opacity = '';
-      acts.forEach(a => {
-        a.style.opacity = '';
-        a.style.transform = '';
-      });
+      if (plate) { plate.style.transform = ''; plate.style.opacity = ''; }
+      acts.forEach((a) => { a.style.opacity = ''; a.style.transform = ''; });
+      parallaxEls.forEach((el) => { el.style.transform = ''; });
       return;
     }
 
-    const rect = track.getBoundingClientRect();
-    const headerH = 64;
-    const maxScroll = track.offsetHeight - (window.innerHeight - headerH);
-    const scrolled = headerH - rect.top;
-    const p = maxScroll > 0 ? clamp01(scrolled / maxScroll) : 0;
+    // 1. Sticky prologue choreography
+    if (track && plate && acts.length) {
+      const rect = track.getBoundingClientRect();
+      const headerH = 64;
+      const maxScroll = track.offsetHeight - (window.innerHeight - headerH);
+      const scrolled = headerH - rect.top;
+      const p = maxScroll > 0 ? clamp01(scrolled / maxScroll) : 0;
 
-    const state = samplePlate(p);
-    plate.style.transform = `translate3d(${state.x.toFixed(2)}%, ${state.y.toFixed(2)}%, 0) scale(${state.scale.toFixed(4)})`;
-    plate.style.opacity = state.opacity.toFixed(3);
+      const s = samplePlate(p);
+      plate.style.transform = `translate3d(${s.x.toFixed(2)}vw, ${s.y.toFixed(2)}%, 0) scale(${s.scale.toFixed(4)})`;
+      plate.style.opacity = s.opacity.toFixed(3);
 
-    updateActs(p);
+      updateActs(p);
 
-    if (edgeFill) {
-      edgeFill.style.transform = `scaleY(${p.toFixed(4)})`;
+      if (edgeFill) edgeFill.style.transform = `scaleY(${p.toFixed(4)})`;
+      if (cue) cue.style.opacity = p < 0.06 ? '1' : '0';
+      if (caption) caption.style.opacity = p > 0.94 ? '0.2' : '';
     }
-    if (cue) {
-      cue.classList.toggle('is-hidden', p > 0.08);
-    }
-    if (caption) {
-      caption.style.opacity = p > 0.14 && p < 0.88 ? '0' : '1';
-    }
+
+    // 2. Scroll-driven vertical parallax on alternating chapter media
+    const vh = window.innerHeight || 900;
+    parallaxEls.forEach((el) => {
+      const amount = parseFloat(el.dataset.parallax || '18');
+      const r = el.getBoundingClientRect();
+      const centerRatio = clamp01((r.top + r.height * 0.5) / vh);
+      const shift = (centerRatio - 0.5) * -amount * 1.6;
+      el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+    });
   }
 
-  function requestRender() {
+  function onScroll() {
     if (!ticking) {
       ticking = true;
       window.requestAnimationFrame(render);
     }
   }
 
-  window.addEventListener('scroll', requestRender, { passive: true });
-  window.addEventListener('resize', requestRender, { passive: true });
-  if (prefersReduced.addEventListener) {
-    prefersReduced.addEventListener('change', requestRender);
-  }
-  if (isMobile.addEventListener) {
-    isMobile.addEventListener('change', requestRender);
-  }
-
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   render();
 })();
