@@ -131,15 +131,19 @@
       updateActs(p);
 
       // Crossfade between archival scientific plates:
-      // 1913 Neon Parabolas (Acts 1–2) -> Cloud Chamber Tracks (Acts 3–5)
+      // 1913 Neon Parabolas (Acts 1–2) -> Cloud Chamber Tracks (Acts 3–4) -> Protva River (Act 5)
       if (plateImgs.length >= 2) {
-        const activePlate = p >= 0.42 ? 1 : 0;
+        const activePlate = (plateImgs.length >= 3 && p >= 0.84) ? 2 : (p >= 0.42 ? 1 : 0);
         plateImgs.forEach((img, idx) => img.classList.toggle('is-active', idx === activePlate));
         if (caption) {
           const isRu = document.documentElement.lang === 'ru';
-          caption.textContent = activePlate === 0
-            ? (isRu ? 'Дж. Дж. Томсон · 4. Параболы неона · 1913' : 'J. J. Thomson · 4. The Parabolas of Neon · 1913')
-            : (isRu ? 'Камера Вильсона · Треки частиц' : 'Wilson Cloud Chamber · Particle Tracks');
+          if (activePlate === 0) {
+            caption.textContent = isRu ? 'Дж. Дж. Томсон · 4. Параболы неона · 1913' : 'J. J. Thomson · 4. The Parabolas of Neon · 1913';
+          } else if (activePlate === 1) {
+            caption.textContent = isRu ? 'Камера Вильсона · Треки частиц' : 'Wilson Cloud Chamber · Particle Tracks';
+          } else {
+            caption.textContent = isRu ? 'Река Протва · Калужская область' : 'Protva River · Kaluga Region';
+          }
         }
       }
 
