@@ -7,6 +7,7 @@
 
   const track = document.getElementById('story-dark-track');
   const plate = document.getElementById('story-plate-wrap');
+  const plateImgs = Array.from(document.querySelectorAll('.story-plate-img'));
   const acts = Array.from(document.querySelectorAll('.story-act'));
   const edgeFill = document.getElementById('story-edge-fill');
   const cue = document.getElementById('story-dark-cue');
@@ -128,6 +129,19 @@
       plate.style.opacity = s.opacity.toFixed(3);
 
       updateActs(p);
+
+      // Crossfade between archival scientific plates:
+      // 1913 Neon Parabolas (Acts 1–2) -> Cloud Chamber Tracks (Acts 3–5)
+      if (plateImgs.length >= 2) {
+        const activePlate = p >= 0.42 ? 1 : 0;
+        plateImgs.forEach((img, idx) => img.classList.toggle('is-active', idx === activePlate));
+        if (caption) {
+          const isRu = document.documentElement.lang === 'ru';
+          caption.textContent = activePlate === 0
+            ? (isRu ? 'Дж. Дж. Томсон · 4. Параболы неона · 1913' : 'J. J. Thomson · 4. The Parabolas of Neon · 1913')
+            : (isRu ? 'Камера Вильсона · Треки частиц' : 'Wilson Cloud Chamber · Particle Tracks');
+        }
+      }
 
       if (edgeFill) edgeFill.style.transform = `scaleY(${p.toFixed(4)})`;
       if (cue) cue.style.opacity = p < 0.06 ? '1' : '0';
