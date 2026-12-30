@@ -1288,24 +1288,24 @@
       $$('.nav-link[data-section]').forEach(a => a.classList.toggle('is-active', a.dataset.section === activeId));
     }, { passive: true });
 
-    // Native 60fps sphere video played slightly slower (0.65x) in continuous autoplay
+    // Native 60fps sphere video played slightly slower (0.5x) in continuous autoplay
     const sphereVideo = $('#sphere-video');
     if (sphereVideo) {
       sphereVideo.muted = true;
       sphereVideo.defaultMuted = true;
       sphereVideo.playsInline = true;
       sphereVideo.loop = true;
-      sphereVideo.playbackRate = 0.65;
+      sphereVideo.playbackRate = 0.5;
 
       const tryPlaySphere = () => {
         sphereVideo.muted = true;
-        sphereVideo.playbackRate = 0.65;
+        sphereVideo.playbackRate = 0.5;
         const p = sphereVideo.play();
         if (p && typeof p.catch === 'function') {
           p.catch(() => {
             const resume = () => {
               sphereVideo.muted = true;
-              sphereVideo.playbackRate = 0.65;
+              sphereVideo.playbackRate = 0.5;
               sphereVideo.play().catch(() => {});
             };
             ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(ev => {
@@ -1316,7 +1316,7 @@
       };
 
       sphereVideo.addEventListener('canplay', tryPlaySphere, { once: true });
-      sphereVideo.addEventListener('loadedmetadata', () => { sphereVideo.playbackRate = 0.65; }, { once: true });
+      sphereVideo.addEventListener('loadedmetadata', () => { sphereVideo.playbackRate = 0.5; }, { once: true });
       tryPlaySphere();
     }
 
