@@ -276,7 +276,7 @@
       ]
     },
     bispecific: {
-      img: 'assets/images/cleanroom-lab.jpg',
+      img: 'assets/images/bispecific-antibody.jpg',
       code: { en: 'PB-401 mAb · PHASE II', ru: 'PB-401 mAb · ФАЗА II' },
       stat: { en: '≥ 99.1%', ru: '≥ 99,1%' },
       title: { en: 'Dual Checkpoint Bispecific Antibodies', ru: 'Биспецифические антитела двойной блокады' },
