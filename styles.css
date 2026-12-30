@@ -997,7 +997,12 @@ body.story-noir .story-plate-stage {
   height: 100%;
   object-fit: contain;
   opacity: 0;
-  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  --plate-x: 0%;
+  --plate-base-scale: 1;
+  --plate-anim-scale: 1;
+  transform: translateX(var(--plate-x)) scale(calc(var(--plate-base-scale) * var(--plate-anim-scale)));
+  transform-origin: center center;
+  will-change: opacity, transform, filter;
 }
 .story-plate-img.is-active {
   opacity: 1;
@@ -1016,12 +1021,11 @@ body.story-noir .story-plate-stage {
   mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
 }
 .story-plate-img[data-plate="1"] {
-  transform: scale(1.38);
-  transform-origin: center center;
+  --plate-base-scale: 1.38;
 }
 .story-plate-img[data-plate="4"] {
-  transform: translateX(-10%) scale(1.78);
-  transform-origin: center center;
+  --plate-x: -10%;
+  --plate-base-scale: 1.78;
 }
 
 /* Full-dark alternating essay chapters */

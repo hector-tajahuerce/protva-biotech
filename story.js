@@ -130,16 +130,41 @@
 
       updateActs(p);
 
-      // Crossfade across all 5 distinct scientific/origin plates matching each act:
-      // 0: 1913 Neon Parabolas | 1: Fluorescence Micrograph | 2: Cloud Chamber
-      // 3: Sterile Membrane Filter | 4: Aerial Protva River
+      // Continuous scroll-driven optical crossfade (opacity + gentle blur + zoom)
+      // across all 5 distinct scientific/origin plates matching each act center
       if (plateImgs.length >= 5) {
-        const activePlate =
-          p >= 0.84 ? 4 :
-          p >= 0.645 ? 3 :
-          p >= 0.425 ? 2 :
-          p >= 0.185 ? 1 : 0;
-        plateImgs.forEach((img, idx) => img.classList.toggle('is-active', idx === activePlate));
+        const centers = [0.06, 0.31, 0.54, 0.75, 0.93];
+        const halfWindow = 0.17;
+        let bestIdx = 0;
+        let bestOpacity = -1;
+
+        plateImgs.forEach((img, idx) => {
+          const c = centers[idx];
+          const signed = (p - c) / halfWindow;
+          const dist = Math.abs(signed);
+
+          let op = 0;
+          if (idx === 0 && p <= c) {
+            op = 1;
+          } else if (idx === plateImgs.length - 1 && p >= c) {
+            op = 1;
+          } else if (dist < 1) {
+            // Hold crisp at center, dissolve smoothly through overlapping tails
+            const fade = dist < 0.32 ? 1 : smoothstep(1 - (dist - 0.32) / 0.68);
+            op = fade;
+          }
+
+          const blurPx = (1 - op) * 8.5;
+          const animScale = 1 + (1 - op) * (signed < 0 ? 0.06 : -0.04);
+          img.style.opacity = op.toFixed(3);
+          img.style.setProperty('--plate-anim-scale', animScale.toFixed(4));
+          const contrastPrefix = idx === 2 ? 'contrast(1.06) ' : '';
+          img.style.filter = blurPx > 0.25 ? `${contrastPrefix}blur(${blurPx.toFixed(1)}px)` : (contrastPrefix.trim() || '');
+          img.classList.toggle('is-active', op > 0.05);
+
+          if (op > bestOpacity) { bestOpacity = op; bestIdx = idx; }
+        });
+
         if (caption) {
           const isRu = document.documentElement.lang === 'ru';
           const CAPS_EN = [
@@ -156,7 +181,7 @@
             'Стерильная фильтрационная мембрана · Контроль GMP',
             'Река Протва · Калужская область'
           ];
-          caption.textContent = (isRu ? CAPS_RU : CAPS_EN)[activePlate];
+          caption.textContent = (isRu ? CAPS_RU : CAPS_EN)[bestIdx];
         }
       }
 
