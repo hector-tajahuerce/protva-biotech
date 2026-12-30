@@ -1035,6 +1035,10 @@ body.story-noir .story-plate-stage {
 .story-pair-reverse {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 }
+.story-pair-copy {
+  position: relative;
+  z-index: 2;
+}
 .story-pair-copy h3 {
   margin: 12px 0 18px;
   font-size: clamp(1.55rem, 2.6vw, 2.25rem);
@@ -1069,13 +1073,26 @@ body.story-noir .story-plate-stage {
   background: #080E1A;
   padding: 16px;
 }
+.story-pair-media-floating {
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
 .story-pair-media-floating img {
   border: 0;
   border-radius: 0;
   background: transparent;
   object-fit: contain;
   padding: 0;
+  transform: scale(1.32);
+  transform-origin: center center;
+  pointer-events: none;
   filter: drop-shadow(0 0 28px rgba(154, 170, 254, 0.14));
+}
+.story-pair-media-floating figcaption {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
 }
 .story-pair-media figcaption {
   margin-top: 12px;
