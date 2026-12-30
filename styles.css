@@ -1069,6 +1069,14 @@ body.story-noir .story-plate-stage {
   background: #080E1A;
   padding: 16px;
 }
+.story-pair-media-floating img {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  padding: 0;
+  filter: drop-shadow(0 0 28px rgba(154, 170, 254, 0.14));
+}
 .story-pair-media figcaption {
   margin-top: 12px;
   font-size: 0.78rem;
