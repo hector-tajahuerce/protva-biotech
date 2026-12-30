@@ -358,24 +358,19 @@ function camera(){
   return { pos, F, R: Rr, U };
 }
 
-// ---------------------------------------------------------------- input
-const pointers = new Map(); let pinch0 = 0, dist0 = 0;
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
-  if(pointers.size === 2){ const [a,b] = [...pointers.values()]; pinch0 = Math.hypot(a[0]-b[0], a[1]-b[1]); dist0 = st.dist; } });
+// ---------------------------------------------------------------- input (rotate only, zoom locked)
+const pointers = new Map();
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); });
 canvas.addEventListener('pointermove', e => {
   if(!pointers.has(e.pointerId)) return;
   const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
   if(pointers.size === 1){
     st.theta -= (e.clientX-prev[0])*0.006; st.phi = Math.max(-1.5, Math.min(1.5, st.phi + (e.clientY-prev[1])*0.006));
-  } else if(pointers.size === 2){
-    const [a,b] = [...pointers.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]);
-    st.dist = Math.max(0.25, Math.min(9, dist0*pinch0/Math.max(d,1)));
+    touch();
   }
-  touch();
 });
 const up = e => { pointers.delete(e.pointerId); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-canvas.addEventListener('wheel', e => { e.preventDefault(); st.dist = Math.max(0.25, Math.min(9, st.dist*Math.exp(e.deltaY*0.0012))); touch(); }, { passive:false });
 canvas.addEventListener('dblclick', () => { Object.assign(st, DEF); touch(); });
 
 // ---------------------------------------------------------------- render loop (UI-free, transparent, animated cut)
