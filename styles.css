@@ -1281,6 +1281,98 @@ body.story-noir .site-footer {
   border-top-color: transparent;
 }
 
+/* ==================== INVESTORS LETTER & CONTACT MODAL ==================== */
+.footer-link-btn {
+  border: 0; background: transparent; padding: 0; cursor: pointer;
+  font-size: 0.88rem; color: var(--ink-secondary); font-family: inherit;
+}
+.footer-link-btn:hover { color: var(--ink); }
+
+.inv-hero { padding-top: clamp(96px, 12vw, 148px); padding-bottom: clamp(48px, 6vw, 72px); }
+.inv-head { max-width: 72ch; }
+.inv-title {
+  margin: 14px 0 18px;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.inv-subtitle { margin: 0; font-size: 1.08rem; line-height: 1.6; color: var(--ink-secondary); max-width: 58ch; }
+.inv-metrics { margin-top: 64px; }
+
+.inv-letter-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.inv-toc { position: sticky; top: calc(var(--header-h) + 32px); }
+.inv-sign-side { margin: 18px 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink-secondary); }
+.inv-sign-side strong { color: var(--ink); font-weight: 600; }
+.inv-date { margin: 28px 0 0; }
+
+.inv-letter-body { max-width: 66ch; }
+.inv-salutation { font-size: 1.18rem; font-weight: 600; color: var(--ink); margin: 0 0 22px; }
+.inv-letter-body p { margin: 0 0 20px; font-size: 1.02rem; line-height: 1.75; color: var(--ink-secondary); }
+.inv-letter-body h2 {
+  margin: 40px 0 12px;
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.inv-letter-body .inv-note {
+  margin-top: 36px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.inv-table strong { color: var(--ink); font-weight: 700; }
+.inv-priorities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin-top: 72px;
+}
+.inv-priorities h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 600; color: var(--ink); }
+.inv-priorities p { margin: 0; font-size: 0.94rem; line-height: 1.62; color: var(--ink-secondary); }
+.inv-cta-row { margin-top: 72px; }
+
+/* Borderless hairline contact form inside modal */
+.contact-form { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 20px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field span {
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-secondary);
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%; border: 0; border-bottom: 1px solid var(--hairline-strong);
+  background: transparent; color: var(--ink); font-family: inherit; font-size: 0.96rem;
+  padding: 8px 0; border-radius: 0; outline: none;
+  transition: border-color var(--dur-fast);
+  cursor: text; caret-color: auto;
+}
+.form-field select { cursor: pointer; }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus { border-bottom-color: var(--accent); }
+.form-field textarea { resize: vertical; min-height: 76px; }
+.contact-form-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px; margin-top: 6px;
+}
+.contact-status { margin: 0; font-size: 0.84rem; color: var(--ok); max-width: 34ch; }
+.contact-status.is-error { color: var(--err); }
+
+@media (max-width: 860px) {
+  .inv-letter-grid, .inv-priorities { grid-template-columns: 1fr; }
+  .inv-toc { position: static; margin-bottom: 12px; }
+}
+
 .story-close-cta {
   display: flex;
   flex-wrap: wrap;

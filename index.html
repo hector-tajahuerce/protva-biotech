@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261230final1">
+  <link rel="stylesheet" href="styles.css?v=20261230final20">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
@@ -31,6 +31,7 @@
         <a href="#facilities" class="nav-link" data-section="facilities" data-i18n="nav.facilities">Manufacturing</a>
         <a href="#publications" class="nav-link" data-section="publications" data-i18n="nav.publications">Research</a>
         <a href="story.html" class="nav-link" data-i18n="nav.story">Our Story</a>
+        <a href="investors.html" class="nav-link" data-i18n="nav.investors">Investors</a>
       </nav>
 
       <div class="header-tools">
@@ -59,6 +60,7 @@
       <a href="#facilities" class="mobile-nav-link" data-i18n="nav.facilities">Manufacturing</a>
       <a href="#publications" class="mobile-nav-link" data-i18n="nav.publications">Research</a>
       <a href="story.html" class="mobile-nav-link" data-i18n="nav.story">Our Story</a>
+      <a href="investors.html" class="mobile-nav-link" data-i18n="nav.investors">Investors</a>
     </div>
   </header>
 
@@ -346,7 +348,10 @@
                 <h3 data-i18n="pub.ctaTitle">Clinical &amp; Research Partnerships</h3>
                 <p data-i18n="pub.ctaSub">For investigator-initiated trials, isotope supply agreements, or institutional inquiries.</p>
               </div>
-              <a href="story.html" class="ghost-btn ghost-btn-dark" data-i18n="pub.ctaBtn">Read our story →</a>
+              <div class="story-next-actions">
+                <a href="investors.html" class="ghost-btn ghost-btn-dark" data-i18n="pub.ctaInvestors">Investor letter</a>
+                <button type="button" class="ghost-btn ghost-btn-dark story-btn-primary" data-open-contact="clinical" data-i18n="pub.ctaContact">Contact us →</button>
+              </div>
             </div>
           </div>
         </div>
@@ -370,7 +375,8 @@
         <a href="#pipeline" data-i18n="nav.pipeline">Pipeline</a>
         <a href="#organization" data-i18n="nav.org">Organization</a>
         <a href="story.html" data-i18n="nav.story">Our Story</a>
-        <a href="docs/CORPORATE_DOSSIER.md" data-i18n="footer.dossier">Dossier</a>
+        <a href="investors.html" data-i18n="nav.investors">Investors</a>
+        <button type="button" class="footer-link-btn" data-open-contact="general" data-i18n="nav.contact">Contact</button>
       </div>
     </div>
 
@@ -420,11 +426,48 @@
     <div id="compound-modal-body" class="modal-body"></div>
   </dialog>
 
+  <dialog id="contact-modal" class="modal" aria-labelledby="contact-modal-title">
+    <div class="modal-head">
+      <div>
+        <span class="mono-micro accent-text" data-i18n="contact.eyebrow">Protva Biotech · Obninsk</span>
+        <h2 id="contact-modal-title" data-i18n="contact.title">Get in touch</h2>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="contact-modal" aria-label="Close">&times;</button>
+    </div>
+    <form id="contact-form" class="contact-form" novalidate>
+      <label class="form-field">
+        <span data-i18n="contact.name">Full name</span>
+        <input type="text" name="name" required autocomplete="name" placeholder="Dr. Anna Petrova" data-i18n-placeholder="contact.namePh">
+      </label>
+      <label class="form-field">
+        <span data-i18n="contact.email">Institutional email</span>
+        <input type="email" name="email" required autocomplete="email" placeholder="a.petrova@center.org" data-i18n-placeholder="contact.emailPh">
+      </label>
+      <label class="form-field">
+        <span data-i18n="contact.topic">Inquiry topic</span>
+        <select name="topic" id="contact-topic">
+          <option value="clinical" data-i18n="contact.tClinical">Clinical Trials &amp; Oncology Centers</option>
+          <option value="supply" data-i18n="contact.tSupply">Isotope &amp; Cold-Chain Supply</option>
+          <option value="investors" data-i18n="contact.tInvestors">Investor Relations &amp; Data Room</option>
+          <option value="general" data-i18n="contact.tGeneral">Regulatory, Press &amp; General</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <span data-i18n="contact.message">Message</span>
+        <textarea name="message" rows="3" required placeholder="Share your clinic, trial protocol, or inquiry details…" data-i18n-placeholder="contact.msgPh"></textarea>
+      </label>
+      <div class="contact-form-foot">
+        <p class="contact-status" id="contact-status" aria-live="polite"></p>
+        <button type="submit" class="ghost-btn ghost-btn-dark story-btn-primary" data-i18n="contact.send">Send inquiry →</button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden>
     <span id="toast-msg"></span>
     <button type="button" id="toast-undo" class="toast-undo" hidden data-i18n="common.undo">Undo</button>
   </div>
 
-  <script src="app.js?v=20261230final1" defer></script>
+  <script src="app.js?v=20261230final20" defer></script>
 </body>
 </html>

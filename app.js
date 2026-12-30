@@ -24,6 +24,7 @@
     en: {
       title: 'Protva Biotech — Obninsk Radiopharmaceuticals & Biologics',
       storyTitle: 'Our Story — Protva Biotech',
+      investorsTitle: 'Investor Letter — Protva Biotech',
       'nav.skip': 'Skip to main content',
       'brand.name': 'Protva Biotech',
       'nav.innovation': 'Science',
@@ -32,6 +33,65 @@
       'nav.facilities': 'Manufacturing',
       'nav.publications': 'Research',
       'nav.story': 'Our Story',
+      'nav.investors': 'Investors',
+      'nav.contact': 'Contact',
+      'pub.ctaInvestors': 'Investor letter',
+      'pub.ctaContact': 'Contact us →',
+      'contact.eyebrow': 'Protva Biotech · Obninsk',
+      'contact.title': 'Get in touch',
+      'contact.name': 'Full name',
+      'contact.namePh': 'Dr. Anna Petrova',
+      'contact.email': 'Institutional email',
+      'contact.emailPh': 'a.petrova@center.org',
+      'contact.topic': 'Inquiry topic',
+      'contact.tClinical': 'Clinical Trials & Oncology Centers',
+      'contact.tSupply': 'Isotope & Cold-Chain Supply',
+      'contact.tInvestors': 'Investor Relations & Data Room',
+      'contact.tGeneral': 'Regulatory, Press & General',
+      'contact.message': 'Message',
+      'contact.msgPh': 'Share your clinic, trial protocol, or inquiry details…',
+      'contact.send': 'Send inquiry →',
+      'contact.errFields': 'Please complete your name, a valid email, and message.',
+      'contact.sentDemo': 'Inquiry saved locally for preview. Connect a form endpoint to deliver live.',
+      'inv.eyebrow': 'Q4 2026 Shareholder Letter · December 2026',
+      'inv.title': 'Turning fleeting physics into repeatable clinical capacity.',
+      'inv.subtitle': 'An annual update on clinical milestones, GMP manufacturing reliability, capital discipline, and our modeled FY2026 financial position.',
+      'inv.m1': 'FY2026E Revenue (+38% YoY)',
+      'inv.m2': 'Operating EBITDA Margin',
+      'inv.m3': 'Cash & Liquidity Position',
+      'inv.m4': 'On-Time Cold-Chain SLA',
+      'inv.from': 'From the Desk of',
+      'inv.ceoRole': 'Chief Executive Officer',
+      'inv.cfoRole': 'Chief Financial Officer',
+      'inv.date': 'Obninsk · 30 Dec 2026',
+      'inv.salutation': 'Dear Shareholders and Partners,',
+      'inv.p1': '2026 was the year Protva Biotech transitioned from building a complex facility to running it like a clock. Across our four wings in Obninsk, disciplined execution lowered per-batch synthesis cost, expanded our clinical reach to 24 oncology centers, and kept every operational schedule subordinate to one charter rule: Quality and Radiation Safety hold an independent veto.',
+      'inv.h1': 'Scientific & Clinical Execution',
+      'inv.p2': 'Our lead targeted alpha-therapy candidate, PB-225Ac-HER2, crossed its pre-specified Phase III interim dosimetry milestone across 14 accredited centers—confirming reproducible kidney-sparing margins below the cumulative 23 Sv threshold. Meanwhile, our automated closed-cassette ¹⁷⁷Lu process logged 64 consecutive GMP validation runs above 95% radiochemical purity while reducing whole-body operator dose by more than 60%.',
+      'inv.h2': 'Commercial Reliability & Unit Economics',
+      'inv.p3': 'Dedicated Type-A cold-chain lanes along the M3 corridor reduced median transit time for short-lived ⁶⁸Ga and ¹⁸F tracers below 3.6 hours. By eliminating shared courier delays, we cut isotope over-production dramatically—directly expanding gross margin and enabling a 99.4% on-time activity-window SLA.',
+      'inv.h3': 'Financial Position & 2027 Outlook',
+      'inv.p4': 'Modeled FY2026 revenue reached ₽ 4.82 billion (+38% year-over-year), driven by routine PB-177Lu-PSMA and PB-68Ga-DOTATATE deliveries and milestone reimbursements. Operating EBITDA expanded to 24.6% (₽ 1.19 billion), while cash and equivalents closed the year at ₽ 3.10 billion—providing over 18 months of fully funded R&D and Phase III clinical execution without dilutive financing.',
+      'inv.note': 'Note: Figures on this page are illustrative demonstration projections prepared for the Protva Biotech concept website and do not constitute audited financial statements or an offering of securities.',
+      'inv.finEyebrow': 'Financial Summary',
+      'inv.finStrong': 'Disciplined growth,',
+      'inv.finMuted': ' funding Phase III science from operating cash flow.',
+      'inv.colMetric': 'Metric (₽ millions)',
+      'inv.r1': 'Total Revenue',
+      'inv.r2': 'R&D & Clinical Trials',
+      'inv.r3': 'GMP Ops & Cold-Chain',
+      'inv.r4': 'Operating EBITDA',
+      'inv.r5': 'EBITDA Margin',
+      'inv.r6': 'Cash & Equivalents',
+      'inv.pr1Title': 'Complete ALPHA-BREAST enrollment',
+      'inv.pr1Body': 'Scale Phase III recruitment across 14 accredited oncology centers while maintaining harmonized NEMA phantom dosimetry.',
+      'inv.pr2Title': 'Expand regional air-freight lanes',
+      'inv.pr2Body': 'Extend longer-lived ¹⁷⁷Lu and ²²⁵Ac dispatches beyond Moscow via Vnukovo and Sheremetyevo cargo hubs.',
+      'inv.pr3Title': 'Advance PB-401 mAb & FAPI',
+      'inv.pr3Body': 'Read out Phase II data for both our bispecific PD-1/LAG-3 program and ¹⁸F-FAPI companion tracer in 2027.',
+      'inv.ctaTitle': 'Investor Relations & Data Room',
+      'inv.ctaSub': 'Request the modeled financial appendix, QP audit summary, or institutional briefing.',
+      'inv.ctaBtn': 'Contact Investor Relations →',
       'hero.title': 'Precision isotopes.<br>Engineered for oncology.',
       'hero.subtitle': 'Radiopharmaceutical synthesis, ISO Class 5 sterile biologics, and decay-calibrated delivery to oncology clinics in under four hours.',
       'hero.ctaPrimary': 'Explore pipeline →',
@@ -218,6 +278,7 @@
     ru: {
       title: 'Протва Биотех — Радиофармацевтика и биопрепараты, Обнинск',
       storyTitle: 'Наша история — Протва Биотех',
+      investorsTitle: 'Письмо инвесторам — Протва Биотех',
       'nav.skip': 'Перейти к основному содержимому',
       'brand.name': 'Протва Биотех',
       'nav.innovation': 'Наука',
@@ -226,6 +287,65 @@
       'nav.facilities': 'Производство',
       'nav.publications': 'Публикации',
       'nav.story': 'Наша история',
+      'nav.investors': 'Инвесторам',
+      'nav.contact': 'Контакты',
+      'pub.ctaInvestors': 'Письмо инвесторам',
+      'pub.ctaContact': 'Связаться с нами →',
+      'contact.eyebrow': 'Протва Биотех · Обнинск',
+      'contact.title': 'Связаться с нами',
+      'contact.name': 'Имя и фамилия',
+      'contact.namePh': 'Д-р Анна Петрова',
+      'contact.email': 'Корпоративный e-mail',
+      'contact.emailPh': 'a.petrova@center.org',
+      'contact.topic': 'Тема обращения',
+      'contact.tClinical': 'Клинические исследования и онкоцентры',
+      'contact.tSupply': 'Поставки изотопов и логистика',
+      'contact.tInvestors': 'Отношения с инвесторами и дата-рум',
+      'contact.tGeneral': 'Регуляторика, пресса и общие вопросы',
+      'contact.message': 'Сообщение',
+      'contact.msgPh': 'Опишите вашу клинику, протокол исследования или вопрос…',
+      'contact.send': 'Отправить запрос →',
+      'contact.errFields': 'Пожалуйста, укажите имя, корректный e-mail и сообщение.',
+      'contact.sentDemo': 'Запрос сохранён локально для предпросмотра. Подключите почтовый сервис для отправки.',
+      'inv.eyebrow': 'Письмо акционерам · IV кв. 2026',
+      'inv.title': 'Превращая физику полураспада в воспроизводимую клиническую мощность.',
+      'inv.subtitle': 'Годовой обзор клинических вех, надёжности GMP-производства, дисциплины капитала и модельных финансовых показателей 2026 года.',
+      'inv.m1': 'Выручка 2026E (+38% г/г)',
+      'inv.m2': 'Рентабельность EBITDA',
+      'inv.m3': 'Денежная позиция и ликвидность',
+      'inv.m4': 'SLA холодовой цепи вовремя',
+      'inv.from': 'От руководства',
+      'inv.ceoRole': 'Генеральный директор',
+      'inv.cfoRole': 'Финансовый директор',
+      'inv.date': 'Обнинск · 30 дек 2026',
+      'inv.salutation': 'Уважаемые акционеры и партнёры,',
+      'inv.p1': '2026 год стал для Протва Биотех переходом от строительства сложного комплекса к его отлаженной работе как единого часового механизма. В четырёх корпусах Обнинска производственная дисциплина снизила себестоимость серии, расширила сеть до 24 онкоцентров и сохранила главное правило устава: качество и радиационная безопасность имеют независимое право вето.',
+      'inv.h1': 'Научные и клинические результаты',
+      'inv.p2': 'Флагманский кандидат таргетной альфа-терапии PB-225Ac-HER2 прошёл промежуточный дозиметрический рубеж Фазы III в 14 аккредитованных центрах — подтвердив воспроизводимый запас безопасности по почкам ниже порога 23 Зв. Параллельно автоматизированный кассетный процесс ¹⁷⁷Lu прошёл 64 последовательные серии валидации GMP с чистотой выше 95% при снижении дозы на персонал более чем на 60%.',
+      'inv.h2': 'Коммерческая надёжность и юнит-экономика',
+      'inv.p3': 'Выделенные маршруты типа A по трассе М3 сократили медианное время доставки короткоживущих трейсеров ⁶⁸Ga и ¹⁸F ниже 3,6 часа. Исключив задержки общих курьеров, мы существенно снизили перепроизводство изотопов — напрямую расширив валовую маржу и выйдя на 99,4% попадания в окно инфузии.',
+      'inv.h3': 'Финансовое положение и прогноз на 2027 год',
+      'inv.p4': 'Модельная выручка 2026 года достигла 4,82 млрд ₽ (+38% г/г) за счёт регулярных поставок PB-177Lu-PSMA и PB-68Ga-DOTATATE. Операционная EBITDA выросла до 24,6% (1,19 млрд ₽), а денежные средства на конец года составили 3,10 млрд ₽ — более 18 месяцев полностью обеспеченного финансирования R&D и Фазы III без размытия капитала.',
+      'inv.note': 'Примечание: показатели на этой странице являются иллюстративными модельными прогнозами для демонстрационного сайта Протва Биотех и не являются аудированной отчётностью или предложением ценных бумаг.',
+      'inv.finEyebrow': 'Финансовая сводка',
+      'inv.finStrong': 'Дисциплинированный рост,',
+      'inv.finMuted': ' финансирующий науку Фазы III из операционного потока.',
+      'inv.colMetric': 'Показатель (млн ₽)',
+      'inv.r1': 'Совокупная выручка',
+      'inv.r2': 'R&D и клинические исследования',
+      'inv.r3': 'GMP-операции и холодовая цепь',
+      'inv.r4': 'Операционная EBITDA',
+      'inv.r5': 'Рентабельность EBITDA',
+      'inv.r6': 'Денежные средства',
+      'inv.pr1Title': 'Завершить набор в ALPHA-BREAST',
+      'inv.pr1Body': 'Расширить рекрутинг Фазы III в 14 онкоцентрах при единой калибровке дозиметрии NEMA.',
+      'inv.pr2Title': 'Расширить авиадоставку в регионы',
+      'inv.pr2Body': 'Масштабировать отправку ¹⁷⁷Lu и ²²⁵Ac за пределы Москвы через карго-хабы Внуково и Шереметьево.',
+      'inv.pr3Title': 'Продвинуть PB-401 mAb и FAPI',
+      'inv.pr3Body': 'Представить данные Фазы II по биспецифическому PD-1/LAG-3 и трейсеру ¹⁸F-FAPI в 2027 году.',
+      'inv.ctaTitle': 'Инвесторам и дата-рум',
+      'inv.ctaSub': 'Запросить модельное финансовое приложение, сводку аудита QP или брифинг.',
+      'inv.ctaBtn': 'Связаться с отделом инвесторов →',
       'hero.title': 'Точные изотопы.<br>Для онкологии.',
       'hero.subtitle': 'Синтез радиофармпрепаратов, стерильный розлив ISO класс 5 и калиброванная доставка в онкоцентры менее чем за 4 часа.',
       'hero.ctaPrimary': 'Открыть портфель →',
@@ -709,8 +829,8 @@
      ------------------------------------------------------------------- */
   function renderStaticI18n() {
     document.documentElement.lang = currentLang;
-    const isStory = document.body.dataset.page === 'story';
-    document.title = isStory ? t('storyTitle') : t('title');
+    const page = document.body.dataset.page;
+    document.title = page === 'story' ? t('storyTitle') : page === 'investors' ? t('investorsTitle') : t('title');
 
     $$('[data-i18n]').forEach(el => {
       const val = t(el.dataset.i18n);
@@ -1094,6 +1214,45 @@
       $('#fac-prev')?.addEventListener('click', () => goToSlide(activeIndex() - 1));
       $('#fac-next')?.addEventListener('click', () => goToSlide(activeIndex() + 1));
       carousel.addEventListener('scroll', () => setDot(activeIndex()), { passive: true });
+    }
+
+    // Contact modal triggers + honest client-side form handling
+    const contactModal = $('#contact-modal');
+    const contactForm = $('#contact-form');
+    const contactStatus = $('#contact-status');
+    const contactTopic = $('#contact-topic');
+
+    $$('[data-open-contact]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!contactModal) return;
+        const topic = btn.dataset.openContact || 'general';
+        if (contactTopic) contactTopic.value = topic;
+        if (contactStatus) { contactStatus.textContent = ''; contactStatus.classList.remove('is-error'); }
+        contactModal.showModal();
+      });
+    });
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const data = new FormData(contactForm);
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const message = String(data.get('message') || '').trim();
+        if (!name || !email.includes('@') || !message) {
+          if (contactStatus) {
+            contactStatus.textContent = t('contact.errFields');
+            contactStatus.classList.add('is-error');
+          }
+          return;
+        }
+        if (contactStatus) {
+          contactStatus.textContent = t('contact.sentDemo');
+          contactStatus.classList.remove('is-error');
+        }
+        contactForm.reset();
+        showToast(t('contact.sentDemo'));
+      });
     }
 
     // Sticky header border + Scroll-spy
