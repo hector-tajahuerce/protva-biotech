@@ -344,7 +344,7 @@ new ResizeObserver(resize).observe(canvas);
 
 // ---------------------------------------------------------------- state & camera
 const DEF = { theta: 0.5, phi: 0.22, dist: 4.35 };
-const st = { ...DEF, mode: 1, cut: 0.3, den: 1.5, light: 42, dof: 0, rot: true };
+const st = { ...DEF, mode: 0, cut: 0.3, den: 1.5, light: 42, dof: 0, rot: true };
 let frame = 0, lastInteract = 0, t0Anim = performance.now();
 function touch(){ lastInteract = performance.now(); frame = 0; }
 const FOV = 30*Math.PI/180, FL = 1/Math.tan(FOV/2);
@@ -394,8 +394,7 @@ function loop(now){
   const scale = 0.72;
   const rw = Math.max(2, Math.round(W*scale)), rh = Math.max(2, Math.round(H*scale));
   const cam = camera();
-  const el = 35*Math.PI/180, az = st.light*Math.PI/180;
-  const K = norm([0,1,2].map(i => Math.cos(el)*(Math.sin(az)*cam.R[i] - Math.cos(az)*cam.F[i]) + Math.sin(el)*cam.U[i]));
+  const K = cam.F;
 
   const read = targets[cur], write = targets[1-cur];
   gl.useProgram(renderP.p);
@@ -411,10 +410,10 @@ function loop(now){
   gl.uniform1f(u.uFl, FL); gl.uniform1f(u.uFrame, 0); gl.uniform1f(u.uBlend, 1.0);
   gl.uniform1f(u.uCut, st.cut >= 1.12 ? 10.0 : st.cut); gl.uniform1f(u.uDensity, st.den);
   gl.uniform1f(u.uAperture, 0); gl.uniform1f(u.uFocus, st.dist);
-  gl.uniform1i(u.uMode, 1);
+  gl.uniform1i(u.uMode, 0);
   gl.uniform3fv(u.uKeyDir, K);
-  gl.uniform3f(u.uKeyCol, 1.95, 1.82, 1.62); gl.uniform3f(u.uAmb, 0.08, 0.09, 0.12);
-  gl.uniform1f(u.uScatter, 0.85); gl.uniform1f(u.uG, 0.3); gl.uniform1f(u.uSpec, 1.0);
+  gl.uniform3f(u.uKeyCol, 0.80, 0.72, 0.58); gl.uniform3f(u.uAmb, 0.20, 0.17, 0.12);
+  gl.uniform1f(u.uScatter, 0.07); gl.uniform1f(u.uG, 0.45); gl.uniform1f(u.uSpec, 0.25);
   gl.uniform4fv(u.uDebris, debris); gl.uniform1i(u.uNumDebris, nd);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   cur = 1-cur;
@@ -426,7 +425,7 @@ function loop(now){
   gl.useProgram(dispP.p);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, write.t); gl.uniform1i(dispP.u.uImg, 0);
   gl.uniform2f(dispP.u.uUvScale, rw/W, rh/H);
-  gl.uniform1f(dispP.u.uExposure, 1.12);
+  gl.uniform1f(dispP.u.uExposure, 1.15);
   gl.uniform1f(dispP.u.uVig, 0.0);
   gl.uniform1f(dispP.u.uTime, frame);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
