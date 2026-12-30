@@ -108,7 +108,7 @@
       'footer.instLabel': 'Co-funded by',
       'footer.inst1Title': 'Government of Kaluga Region',
       'footer.inst1Sub': 'admoblkaluga.ru · Regional authority',
-      'footer.legal': '© 2026 Protva Biotech JSC (АО «Протва Биотех»).',
+      'footer.legal': '© 2026 Protva Biotech JSC.',
       'search.title': 'Search Protva Biotech',
       'search.label': 'Search',
       'search.ph': 'PSMA, Alpha-therapy, GMP, Story…',
