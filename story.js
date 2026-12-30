@@ -154,7 +154,7 @@
             op = fade;
           }
 
-          const blurPx = (1 - op) * 8.5;
+          const blurPx = (1 - op) * 5.8;
           const animScale = 1 + (1 - op) * (signed < 0 ? 0.06 : -0.04);
           img.style.opacity = op.toFixed(3);
           img.style.setProperty('--plate-anim-scale', animScale.toFixed(4));
@@ -241,20 +241,20 @@
       return { topAbs, maxScroll };
     }
 
-    function animateScrollTo(targetY, duration = 680) {
+    function animateScrollTo(targetY, duration = 1180) {
       const startY = window.scrollY;
       const delta = targetY - startY;
       if (Math.abs(delta) < 2) { stepLocked = false; return; }
       const t0 = performance.now();
       function tick(now) {
         const t = Math.min(1, (now - t0) / duration);
-        // Smooth easeInOutCubic
-        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        // Ultra-smooth sine ease for silky deceleration and launch
+        const ease = 0.5 - Math.cos(t * Math.PI) * 0.5;
         window.scrollTo(0, startY + delta * ease);
         if (t < 1) {
           window.requestAnimationFrame(tick);
         } else {
-          setTimeout(() => { stepLocked = false; }, 160);
+          setTimeout(() => { stepLocked = false; }, 220);
         }
       }
       window.requestAnimationFrame(tick);
