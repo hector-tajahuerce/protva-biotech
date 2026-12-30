@@ -1288,7 +1288,7 @@
       $$('.nav-link[data-section]').forEach(a => a.classList.toggle('is-active', a.dataset.section === activeId));
     }, { passive: true });
 
-    // Native 60fps sphere video played slightly slower (0.65x) for a calmer loop; pause off-screen
+    // Native 60fps sphere video played slightly slower (0.65x) in continuous autoplay
     const sphereVideo = $('#sphere-video');
     if (sphereVideo) {
       sphereVideo.muted = true;
@@ -1296,21 +1296,28 @@
       sphereVideo.playsInline = true;
       sphereVideo.loop = true;
       sphereVideo.playbackRate = 0.65;
-      sphereVideo.play().catch(() => {});
 
-      if ('IntersectionObserver' in window) {
-        const sObs = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
+      const tryPlaySphere = () => {
+        sphereVideo.muted = true;
+        sphereVideo.playbackRate = 0.65;
+        const p = sphereVideo.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            const resume = () => {
+              sphereVideo.muted = true;
               sphereVideo.playbackRate = 0.65;
               sphereVideo.play().catch(() => {});
-            } else {
-              sphereVideo.pause();
-            }
+            };
+            ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(ev => {
+              window.addEventListener(ev, resume, { once: true, passive: true });
+            });
           });
-        }, { threshold: 0.05 });
-        sObs.observe(sphereVideo);
-      }
+        }
+      };
+
+      sphereVideo.addEventListener('canplay', tryPlaySphere, { once: true });
+      sphereVideo.addEventListener('loadedmetadata', () => { sphereVideo.playbackRate = 0.65; }, { once: true });
+      tryPlaySphere();
     }
 
     // Scroll reveals
