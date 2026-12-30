@@ -874,6 +874,62 @@ button, input { font-family: inherit; }
   .story-viewer-frame { max-height: 440px; }
 }
 
+.story-eyebrow { display: block; margin-bottom: 14px; }
+.story-daylight-lead { margin: 20px 0 0; font-size: 1.02rem; line-height: 1.65; color: var(--ink-secondary); max-width: 60ch; }
+.story-viewer-copy p.story-viewer-note { margin-top: 14px; font-size: 0.92rem; color: var(--ink-secondary); }
+
+.story-section-band {
+  margin: 0 0 64px;
+  padding-top: 56px;
+  border-top: 1px solid var(--hairline);
+}
+.story-band-head { margin-bottom: 36px; }
+.story-band-head h3 {
+  margin: 10px 0 0;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.story-chronology {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+.story-chronology li {
+  display: grid;
+  grid-template-columns: 110px 180px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.story-chrono-year { font-size: 0.98rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.story-chrono-place { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
+.story-chrono-body h4 { margin: 0 0 6px; font-size: 1.1rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.story-chrono-body p { margin: 0; font-size: 0.94rem; line-height: 1.6; color: var(--ink-secondary); max-width: 62ch; }
+
+.story-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+}
+.story-principles article {
+  padding-top: 20px;
+  border-top: 1.5px solid var(--ink);
+}
+.story-pr-num { display: block; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+.story-principles h4 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.story-principles p { margin: 0; font-size: 0.93rem; line-height: 1.6; color: var(--ink-secondary); }
+
+@media (max-width: 860px) {
+  .story-chronology li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+  .story-principles { grid-template-columns: 1fr; gap: 28px; }
+}
+
 .story-close-cta {
   display: flex;
   flex-wrap: wrap;
