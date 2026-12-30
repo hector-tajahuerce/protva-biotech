@@ -54,7 +54,7 @@
       'pipe.eyebrow': 'Pipeline',
       'pipe.stmtStrong': 'Six precision oncology programs,',
       'pipe.stmtMuted': ' from companion PET tracers to targeted alpha-therapy.',
-      'pipe.flagBadge': 'PB-177Lu-PSMA · Concept Approved',
+      'pipe.flagBadge': 'PB-177Lu-PSMA · Approved',
       'pipe.flagDesc': 'Targeted radioligand therapy for metastatic castration-resistant prostate cancer (mCRPC). Produced on-site with ≥ 95% radiochemical purity and live decay-calibrated dosing across 24 centers.',
       'pipe.halfLife': 'Half-life',
       'pipe.flagHalf': '6.65 d',
@@ -186,7 +186,7 @@
       'pipe.eyebrow': 'Портфель',
       'pipe.stmtStrong': 'Шесть программ в онкологии,',
       'pipe.stmtMuted': ' от ПЭТ-трейсеров до таргетной альфа-терапии.',
-      'pipe.flagBadge': 'PB-177Lu-PSMA · Концепт одобрен',
+      'pipe.flagBadge': 'PB-177Lu-PSMA · Одобрен',
       'pipe.flagDesc': 'Таргетная радиолигандная терапия мКРРПЖ. Радиохимическая чистота ≥ 95%, калибровка активности под слот инфузии в 24 центрах.',
       'pipe.halfLife': 'Полураспад',
       'pipe.flagHalf': '6,65 дн.',
@@ -359,7 +359,7 @@
       halfLife: { en: '6.65 d', ru: '6,65 дн.' }, purity: '≥ 95.0%', isotope: '¹⁷⁷Lu',
       indication: { en: 'mCRPC Prostate Cancer', ru: 'мКРРПЖ (рак простаты)' },
       modality: { en: 'Targeted Radioligand (¹⁷⁷Lu)', ru: 'Радиолиганд (¹⁷⁷Lu)' },
-      stageLabel: { en: 'Approved (Concept)', ru: 'Одобрен (концепт)' },
+      stageLabel: { en: 'Approved', ru: 'Одобрен' },
       summary: {
         en: 'First-line radioligand therapy targeting PSMA-expressing metastatic prostate lesions. Delivered ready-to-infuse in calibrated Type-A shielded vials.',
         ru: 'Радиолигандная терапия PSMA-позитивных метастазов рака предстательной железы. Поставляется готовой к инфузии в экранированных флаконах типа A.'
@@ -370,7 +370,7 @@
       halfLife: { en: '68 min', ru: '68 мин' }, purity: '≥ 96.5%', isotope: '⁶⁸Ga',
       indication: { en: 'Neuroendocrine Tumors (NET)', ru: 'Нейроэндокринные опухоли' },
       modality: { en: 'PET/CT Diagnostic (⁶⁸Ga)', ru: 'ПЭТ/КТ диагностика (⁶⁸Ga)' },
-      stageLabel: { en: 'Approved (Concept)', ru: 'Одобрен (концепт)' },
+      stageLabel: { en: 'Approved', ru: 'Одобрен' },
       summary: {
         en: 'High-affinity somatostatin receptor PET tracer paired with rapid morning dispatch inside Moscow and Kaluga regions.',
         ru: 'Высокоаффинный ПЭТ-трейсер рецепторов соматостатина с утренней экспресс-доставкой по Калужской области и Москве.'
