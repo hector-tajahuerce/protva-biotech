@@ -80,7 +80,7 @@ button, input { font-family: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 1rem; letter-spacing: -0.02em; color: var(--ink); }
-.brand-logo { display: block; width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; mix-blend-mode: multiply; }
+.brand-logo { display: block; width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
 
 .primary-nav { display: flex; align-items: center; gap: 26px; }
 .nav-link {
