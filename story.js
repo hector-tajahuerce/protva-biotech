@@ -49,7 +49,7 @@
     [1.00, 0.94,  22,  0]
   ];
 
-  const ACT_CENTERS = [0.06, 0.29, 0.52, 0.74, 0.94];
+  const ACT_CENTERS = [0.06, 0.30, 0.53, 0.76, 0.94];
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -130,9 +130,9 @@
       act.classList.toggle('is-visible', op > 0.35);
     });
 
-    // Plates crossfade smoothly (GPU-only opacity + micro-scale, zero heavy blur lag)
+    // Plates crossfade in tight sync with each act (stay fully solid through each act)
     if (plateImgs.length >= 5) {
-      const plateHalf = 0.19;
+      const plateHalf = 0.135;
       let bestIdx = 0;
       let bestOp = -1;
 
@@ -147,7 +147,7 @@
         } else if (idx === plateImgs.length - 1 && p >= c) {
           op = 1;
         } else if (dist < 1) {
-          op = dist < 0.3 ? 1 : smoothstep(1 - (dist - 0.3) / 0.7);
+          op = dist < 0.42 ? 1 : smoothstep(1 - (dist - 0.42) / 0.58);
         }
 
         const animScale = 1 + (1 - op) * (signed < 0 ? 0.04 : -0.03);
