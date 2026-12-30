@@ -205,8 +205,8 @@ button, input { font-family: inherit; }
 /* Borderless Metrics */
 .minimal-metrics {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 48px 0 0; padding-top: 28px;
-  border-top: 1px solid var(--hairline); gap: 24px;
+  margin: 56px 0 0; padding-top: 8px;
+  gap: 28px;
 }
 .minimal-metrics-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .minimal-metrics dd { margin: 0 0 4px; font-size: clamp(1.5rem, 2.4vw, 2.2rem); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
@@ -216,8 +216,8 @@ button, input { font-family: inherit; }
 /* ==================== CAMPUS EXPLORER (BOXLESS UNDERLINE TABS) ==================== */
 .campus-minimal { margin-top: clamp(64px, 8vw, 104px); }
 .underline-tabs {
-  display: flex; flex-wrap: wrap; gap: 32px;
-  border-bottom: 1px solid var(--hairline); margin-bottom: 36px;
+  display: flex; flex-wrap: wrap; gap: 36px;
+  margin-bottom: 44px;
 }
 .u-tab {
   border: 0; background: transparent; padding: 0 0 16px; cursor: pointer;
@@ -237,15 +237,14 @@ button, input { font-family: inherit; }
 .clean-caption { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .campus-stage-meta h3 { margin: 0 0 12px; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
 .campus-stage-meta p { margin: 0 0 28px; color: var(--ink-secondary); max-width: 48ch; }
-.inline-meta-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding-top: 20px; border-top: 1px solid var(--hairline); }
+.inline-meta-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding-top: 12px; }
 .inline-meta-list dt { font-family: var(--font-sans); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-secondary); font-weight: 600; }
 .inline-meta-list dd { margin: 4px 0 0; font-weight: 600; font-size: 0.92rem; color: var(--ink); }
 
 /* ==================== PIPELINE (BORDERLESS HAIRLINE TABLE) ==================== */
 .flagship-strip {
   display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center;
-  padding: 28px 0 40px; margin-bottom: 36px;
-  border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+  padding: 16px 0 48px; margin-bottom: 40px;
 }
 .flagship-thumb { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 8px; }
 .flagship-copy p { margin: 8px 0 16px; color: var(--ink-secondary); max-width: 56ch; }
@@ -276,7 +275,7 @@ button, input { font-family: inherit; }
   letter-spacing: 0.08em; color: var(--ink-secondary); border-bottom: 1px solid var(--hairline-strong); font-weight: 600;
 }
 .hairline-table td {
-  padding: 18px 16px 18px 0; border-bottom: 1px solid var(--hairline);
+  padding: 20px 16px 20px 0;
   font-size: 0.94rem; color: var(--ink-secondary); vertical-align: middle;
 }
 .hairline-table th:last-child, .hairline-table td:last-child { padding-right: 0; width: 40px; }
@@ -326,8 +325,8 @@ button, input { font-family: inherit; }
 }
 .org-detail-minimal h3 { margin: 4px 0 8px; font-size: 1.2rem; font-weight: 600; }
 /* ==================== CLEAN EXPANDABLE ORG DIRECTORY (NO PHOTOS / NO BOXES) ==================== */
-.org-directory { border-top: 1px solid var(--hairline-strong); margin-top: 8px; }
-.org-row-wrap { border-bottom: 1px solid var(--hairline); }
+.org-directory { margin-top: 16px; }
+.org-row-wrap { margin-bottom: 6px; }
 .org-row-btn {
   width: 100%; border: 0; background: transparent; padding: 20px 0; cursor: pointer;
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 90px 28px;
@@ -344,17 +343,17 @@ button, input { font-family: inherit; }
 .org-row-panel[hidden] { display: none; }
 .org-row-panel p { margin: 0; color: var(--ink-secondary); font-size: 0.94rem; max-width: 56ch; }
 .subunits-minimal { list-style: none; margin: 0; padding: 0; }
-.subunits-minimal li { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--hairline); font-size: 0.88rem; color: var(--ink-secondary); }
+.subunits-minimal li { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; font-size: 0.88rem; color: var(--ink-secondary); }
 .subunits-minimal li:last-child { border-bottom: 0; }
 .subunits-minimal strong { color: var(--ink); font-family: var(--font-mono); font-size: 0.82rem; }
 .footnote { margin: 20px 0 0; font-size: 0.8rem; color: var(--ink-secondary); max-width: 72ch; }
 
 /* ==================== PUBLICATIONS, COLLABS & STORY PAGE ==================== */
-.pub-list { border-top: 1px solid var(--hairline-strong); }
+.pub-list { margin-top: 12px; }
 .pub-row {
   display: grid; grid-template-columns: 155px minmax(0, 1fr) auto;
   gap: 24px; align-items: baseline;
-  padding: 28px 0; border-bottom: 1px solid var(--hairline);
+  padding: 24px 0 36px;
 }
 .pub-row h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.32; }
 .pub-row p { margin: 0; font-size: 0.92rem; color: var(--ink-secondary); max-width: 58ch; }
@@ -362,7 +361,7 @@ button, input { font-family: inherit; }
 .pub-paper-link:hover { border-bottom-color: var(--accent); }
 .pub-tag { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); white-space: nowrap; }
 
-.partner-strip { margin-top: 40px; padding: 24px 0; border-bottom: 1px solid var(--hairline); }
+.partner-strip { margin-top: 48px; padding: 16px 0 28px; }
 .partner-names { margin: 8px 0 0; font-size: 0.96rem; color: var(--ink); font-weight: 500; line-height: 1.6; max-width: 68ch; }
 
 .contact-inline-row {
@@ -533,7 +532,7 @@ button, input { font-family: inherit; }
 .inline-arrow-link:hover { border-bottom-color: var(--accent); }
 
 /* ==================== QUIET FOOTER ==================== */
-.site-footer { background: var(--bg); padding: 64px 0 44px; border-top: 1px solid var(--hairline); }
+.site-footer { background: var(--bg); padding: 72px 0 48px; }
 .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 32px; padding-bottom: 36px; }
 .footer-brand-row { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .footer-address { margin: 0; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.55; white-space: normal; }
@@ -848,7 +847,6 @@ button, input { font-family: inherit; }
   gap: clamp(28px, 5vw, 72px);
   margin: 0 0 64px;
   padding: 56px 0;
-  border-top: 1px solid var(--hairline);
 }
 .story-viewer-copy h3 { margin: 10px 0 14px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); max-width: 18ch; }
 .story-viewer-copy p { margin: 0; font-size: 0.98rem; line-height: 1.65; color: var(--ink-secondary); max-width: 44ch; }
