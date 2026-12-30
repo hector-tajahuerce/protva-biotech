@@ -1005,6 +1005,8 @@ body.story-noir .story-plate-stage {
 .story-plate-screen {
   mix-blend-mode: screen;
   filter: contrast(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 52%, transparent 98%);
+  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 52%, transparent 98%);
 }
 .story-plate-img[data-plate="2"] {
   transform: translateX(-10%) scale(1.78);
