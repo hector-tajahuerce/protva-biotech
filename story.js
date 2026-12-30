@@ -241,7 +241,7 @@
       return { topAbs, maxScroll };
     }
 
-    function animateScrollTo(targetY, duration = 1180) {
+    function animateScrollTo(targetY, duration = 1320) {
       const startY = window.scrollY;
       const delta = targetY - startY;
       if (Math.abs(delta) < 2) { stepLocked = false; return; }
