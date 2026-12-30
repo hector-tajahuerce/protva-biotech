@@ -104,8 +104,8 @@
   function applyPrologue(p) {
     if (!plate || !acts.length) return;
 
-    const s = samplePlate(p);
-    plate.style.transform = `translate3d(${s.x.toFixed(2)}vw, ${s.y.toFixed(2)}%, 0) scale(${s.scale.toFixed(4)})`;
+    // Keep the plate container centered — each plate fades out/in on its own fixed side
+    plate.style.transform = 'none';
 
     // Acts crossfade smoothly (GPU-only opacity + gentle vertical drift)
     const actHalf = 0.135;

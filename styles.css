@@ -1000,15 +1000,24 @@ body.story-noir .story-plate-stage {
   --plate-x: 0%;
   --plate-base-scale: 1;
   --plate-anim-scale: 1;
-  transform: translateX(var(--plate-x)) scale(calc(var(--plate-base-scale) * var(--plate-anim-scale)));
+  transform: translate3d(var(--plate-x), 0, 0) scale(calc(var(--plate-base-scale) * var(--plate-anim-scale)));
   transform-origin: center center;
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
+}
+/* Alternate fixed side per act: right -> left -> right -> left -> right (fade out/in instead of sliding) */
+.story-plate-img[data-plate="0"],
+.story-plate-img[data-plate="2"] {
+  --plate-x: 42%;
+}
+.story-plate-img[data-plate="1"] {
+  --plate-x: -42%;
+  --plate-base-scale: 1.38;
+}
+.story-plate-img[data-plate="3"] {
+  --plate-x: -42%;
 }
 .story-plate-img.is-active {
   opacity: 1;
-}
-.story-plate-screen-pure {
-  mix-blend-mode: screen;
 }
 .story-plate-screen {
   mix-blend-mode: screen;
@@ -1020,11 +1029,8 @@ body.story-noir .story-plate-stage {
   -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
   mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 96%);
 }
-.story-plate-img[data-plate="1"] {
-  --plate-base-scale: 1.38;
-}
 .story-plate-img[data-plate="4"] {
-  --plate-x: -10%;
+  --plate-x: 34%;
   --plate-base-scale: 1.78;
 }
 
