@@ -13,6 +13,7 @@
   const progressBar = document.getElementById('story-progress');
   const revealEls = Array.from(document.querySelectorAll('.story-scroll-reveal'));
   const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+  const chronoItems = Array.from(document.querySelectorAll('.story-chronology-dark li'));
   const caption = document.querySelector('.story-dark-caption');
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -142,6 +143,20 @@
       const shift = (centerRatio - 0.5) * -amount * 1.6;
       el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
     });
+
+    // 3. Highlight active chronology milestone closest to viewport center
+    if (chronoItems.length) {
+      const targetY = vh * 0.52;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      chronoItems.forEach((li, idx) => {
+        const r = li.getBoundingClientRect();
+        const mid = r.top + r.height * 0.5;
+        const d = Math.abs(mid - targetY);
+        if (d < bestDist) { bestDist = d; bestIdx = idx; }
+      });
+      chronoItems.forEach((li, idx) => li.classList.toggle('is-active', idx === bestIdx));
+    }
   }
 
   function onScroll() {
