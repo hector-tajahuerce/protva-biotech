@@ -531,25 +531,26 @@ button, input { font-family: inherit; }
 .inline-arrow-link:hover { border-bottom-color: var(--accent); }
 
 /* ==================== QUIET FOOTER ==================== */
-.site-footer { background: var(--bg); padding: 72px 0 48px; border-top: 1px solid var(--hairline); }
-.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 32px; padding-bottom: 40px; }
-.footer-address { margin: 12px 0 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.6; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 0.88rem; color: var(--ink-secondary); }
+.site-footer { background: var(--bg); padding: 48px 0 36px; border-top: 1px solid var(--hairline); }
+.footer-grid { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 24px; }
+.footer-brand-row { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.footer-address { margin: 0; font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.footer-links { display: flex; flex-wrap: nowrap; gap: 20px; font-size: 0.86rem; color: var(--ink-secondary); flex-shrink: 0; }
 .footer-links a:hover { color: var(--ink); }
-.footer-institutions { padding: 28px 0 32px; border-top: 1px solid var(--hairline); }
-.footer-inst-label { display: block; margin-bottom: 18px; }
-.inst-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; }
+.footer-institutions { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 20px 0; border-top: 1px solid var(--hairline); }
+.footer-inst-label { display: block; margin: 0; white-space: nowrap; flex-shrink: 0; }
+.inst-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex: 1; }
 .inst-badge {
-  display: inline-flex; align-items: center; gap: 14px;
-  color: var(--ink-secondary); padding: 6px 0;
+  display: inline-flex; align-items: center; gap: 12px;
+  color: var(--ink-secondary); padding: 2px 0; flex-shrink: 0;
   transition: opacity var(--dur-fast);
 }
 .inst-badge:hover { opacity: 0.78; }
 .inst-logo { display: block; height: 44px; width: auto; max-width: 190px; object-fit: contain; flex-shrink: 0; }
 .inst-text { display: flex; flex-direction: column; line-height: 1.25; }
-.inst-text strong { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
-.inst-text small { font-size: 0.76rem; color: var(--ink-secondary); margin-top: 2px; }
-.footer-legal { padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 0.78rem; color: var(--ink-secondary); }
+.inst-text strong { font-size: 0.86rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.inst-text small { font-size: 0.74rem; color: var(--ink-secondary); margin-top: 2px; white-space: nowrap; }
+.footer-legal { padding-top: 18px; border-top: 1px solid var(--hairline); font-size: 0.78rem; color: var(--ink-secondary); }
 .footer-legal p { margin: 0; max-width: none; white-space: normal; }
 
 /* ==================== CLEAN LIGHT MODALS & TOAST ==================== */
@@ -581,13 +582,17 @@ button, input { font-family: inherit; }
   .editorial-split { grid-template-columns: 1fr; gap: 20px; }
   .split-label { position: static; }
   .campus-stage, .leader-row, .portal-minimal-grid, .org-detail-minimal, .flagship-strip { grid-template-columns: 1fr; }
-  .minimal-metrics, .org-grid-minimal, .doc-triptych, .inst-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .minimal-metrics, .org-grid-minimal, .doc-triptych { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { flex-wrap: wrap; }
+  .footer-brand-row { flex-wrap: wrap; gap: 10px 20px; }
+  .footer-address { white-space: normal; }
 }
 
 @media (max-width: 680px) {
   .container, .header-inner { width: calc(100% - 32px); }
   .hero-section { padding: 8px 12px 0; }
-  .minimal-metrics, .minimal-metrics-3, .org-row-btn, .org-row-panel, .pub-row, .story-timeline li, .doc-triptych, .xaira-list li, .inst-row { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
+  .footer-institutions, .inst-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .minimal-metrics, .minimal-metrics-3, .org-row-btn, .org-row-panel, .pub-row, .story-timeline li, .doc-triptych, .xaira-list li { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
   .org-row-fte, .org-row-plus { text-align: left; }
   .minimal-input { width: 100%; }
 }
