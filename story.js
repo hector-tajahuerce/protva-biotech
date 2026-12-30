@@ -287,7 +287,7 @@
 
     window.addEventListener('wheel', (e) => {
       if (prefersReduced.matches || isMobile.matches) return;
-      if (Math.abs(e.deltaY) < 12) return;
+      if (Math.abs(e.deltaY) < 4) return;
       const { topAbs, maxScroll } = getTrackMetrics();
       const y = window.scrollY;
       if (y < topAbs - 24 || y > topAbs + maxScroll + 12) return;

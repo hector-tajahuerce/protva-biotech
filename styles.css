@@ -622,7 +622,7 @@ button, input { font-family: inherit; }
 
 .story-dark-track {
   position: relative;
-  height: 310vh;
+  height: 220vh;
   background: #050911;
   color: #F2F5FA;
 }
