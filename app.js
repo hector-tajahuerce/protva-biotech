@@ -337,7 +337,7 @@
       ]
     },
     kinetics: {
-      img: 'assets/images/coldchain-dispatch.jpg',
+      img: 'assets/images/decay-curve.png',
       code: { en: 'HALF-LIFE LOGISTICS · TYPE-A', ru: 'ЛОГИСТИКА ПОЛУРАСПАДА · ТИП A' },
       stat: { en: '< 4 hrs', ru: '< 4 ч' },
       title: { en: 'Decay-Aware Shielded Delivery Protocol', ru: 'Экранированная доставка с учётом распада' },
