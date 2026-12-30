@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructura microscópica · Render volumétrico 3D</title>
+<style>
+  :root {
+    --background: #0b0c0f;
+    --foreground: #f2f5fa;
+    --card: rgba(11, 18, 32, 0.88);
+    --border: rgba(255, 255, 255, 0.16);
+    --muted-foreground: rgba(242, 245, 250, 0.68);
+    --primary: #2f66d0;
+    --primary-foreground: #ffffff;
+    --error: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+  #wrap { position: relative; width: 100%; height: 100vh; min-height: 520px; overflow: hidden; background: #0b0c0f; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #c:active { cursor: grabbing; }
+  input[type=range] { width: 100%; accent-color: var(--primary); margin-top: 4px; cursor: pointer; }
+  button { font-family: inherit; color: var(--foreground); background: transparent; cursor: pointer; }
+  .absolute { position: absolute; }
+  .inset-0 { inset: 0; }
+  .inset-4 { inset: 16px; }
+  .top-3 { top: 12px; }
+  .left-3 { left: 12px; }
+  .right-3 { right: 12px; }
+  .bottom-3 { bottom: 12px; }
+  .flex { display: flex; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-start { align-items: flex-start; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .gap-x-4 { column-gap: 16px; }
+  .gap-y-2 { row-gap: 8px; }
+  .w-full { width: 100%; }
+  .w-72 { width: 288px; }
+  .h-2 { height: 8px; }
+  .h-full { height: 100%; }
+  .max-w-3xl { max-width: 768px; }
+  .ml-auto { margin-left: auto; }
+  .mb-2 { margin-bottom: 8px; }
+  .px-3 { padding-left: 12px; padding-right: 12px; }
+  .px-4 { padding-left: 16px; padding-right: 16px; }
+  .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+  .py-2 { padding-top: 8px; padding-bottom: 8px; }
+  .py-3 { padding-top: 12px; padding-bottom: 12px; }
+  .p-3 { padding: 12px; }
+  .p-4 { padding: 16px; }
+  .rounded { border-radius: 6px; }
+  .rounded-md { border-radius: 8px; }
+  .rounded-lg { border-radius: 12px; }
+  .border { border: 1px solid var(--border); }
+  .overflow-hidden { overflow: hidden; }
+  .overflow-auto { overflow: auto; }
+  .pointer-events-none { pointer-events: none; }
+  .pointer-events-auto { pointer-events: auto; }
+  .backdrop-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .text-xs { font-size: 12px; line-height: 1.4; }
+  .text-sm { font-size: 14px; line-height: 1.4; }
+  .font-semibold { font-weight: 600; }
+  .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .whitespace-pre-wrap { white-space: pre-wrap; }
+  .hidden { display: none; }
+  .bg-\[var\(--card\)\] { background: var(--card); }
+  .bg-\[var\(--card\)\]\/80 { background: rgba(11, 18, 32, 0.78); }
+  .bg-\[var\(--card\)\]\/85 { background: rgba(11, 18, 32, 0.84); }
+  .bg-\[var\(--border\)\] { background: var(--border); }
+  .bg-\[var\(--primary\)\] { background: var(--primary); border-color: var(--primary); }
+  .text-\[var\(--foreground\)\] { color: var(--foreground); }
+  .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+  .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+  .border-\[var\(--border\)\] { border-color: var(--border); }
+  .border-\[var\(--error\)\] { border-color: var(--error); }
+  #sliders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #bMore { display: none; }
+  @media (max-width: 640px) {
+    #sliders { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #sliders:not(.hidden) { display: grid; }
+    #bMore { display: inline-block; }
+  }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+<div id="wrap">
+  <canvas id="c"></canvas>
+
+  <!-- Title -->
+  <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-3 pointer-events-none">
+    <div class="bg-[var(--card)]/80 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 pointer-events-auto">
+      <div class="text-sm font-semibold">Estructura esférica · Render volumétrico</div>
+      <div class="text-xs text-[var(--muted-foreground)]">Arrastra para rotar · Rueda o pellizco para zoom (puedes entrar) · Doble clic para reiniciar</div>
+    </div>
+    <div id="status" class="bg-[var(--card)]/80 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 text-xs font-mono tabular-nums pointer-events-auto">…</div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading" class="absolute inset-0 flex items-center justify-center">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-3 text-sm w-72">
+      <div class="mb-2">Generando tejido volumétrico…</div>
+      <div class="h-2 w-full rounded bg-[var(--border)] overflow-hidden"><div id="bar" class="h-full bg-[var(--primary)]" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div id="err" class="hidden absolute inset-4 bg-[var(--card)] border border-[var(--error)] rounded-lg p-4 text-xs font-mono whitespace-pre-wrap overflow-auto"></div>
+
+  <!-- Controls -->
+  <div class="absolute bottom-3 left-3 right-3 flex justify-center pointer-events-none">
+    <div class="pointer-events-auto bg-[var(--card)]/85 backdrop-blur border border-[var(--border)] rounded-lg p-3 w-full max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <div class="flex rounded-md overflow-hidden border border-[var(--border)] text-xs">
+          <button id="mBright" class="px-3 py-1.5">Microscopio</button>
+          <button id="mStudio" class="px-3 py-1.5">Estudio 3D</button>
+        </div>
+        <button id="bRot" class="px-3 py-1.5 text-xs rounded-md border border-[var(--border)]">Auto‑rotación: no</button>
+        <button id="bReset" class="px-3 py-1.5 text-xs rounded-md border border-[var(--border)]">Reiniciar vista</button>
+        <button id="bShot" class="px-3 py-1.5 text-xs rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">Capturar PNG</button>
+        <button id="bMore" class="sm:hidden ml-auto px-3 py-1.5 text-xs rounded-md border border-[var(--border)]">Ajustes</button>
+      </div>
+      <div id="sliders" class="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-2 text-xs text-[var(--muted-foreground)]">
+        <label>Corte de sección <span id="vCut" class="font-mono text-[var(--foreground)]"></span>
+          <input id="sCut" type="range" min="-1.1" max="1.15" step="0.01" value="1.15" class="accent-[var(--primary)]"></label>
+        <label>Densidad <span id="vDen" class="font-mono text-[var(--foreground)]"></span>
+          <input id="sDen" type="range" min="0.3" max="3" step="0.05" value="1.4" class="accent-[var(--primary)]"></label>
+        <label>Ángulo de luz <span id="vLight" class="font-mono text-[var(--foreground)]"></span>
+          <input id="sLight" type="range" min="-180" max="180" step="1" value="45" class="accent-[var(--primary)]"></label>
+        <label>Profundidad de campo <span id="vDof" class="font-mono text-[var(--foreground)]"></span>
+          <input id="sDof" type="range" min="0" max="0.12" step="0.005" value="0" class="accent-[var(--primary)]"></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const errBox = document.getElementById('err');
+function fail(msg){ errBox.textContent = msg; errBox.classList.remove('hidden'); document.getElementById('loading').style.display='none'; throw new Error(msg); }
+
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2', { antialias:false, preserveDrawingBuffer:true, alpha:false });
+if(!gl) fail('Tu navegador no soporta WebGL2, necesario para el render volumétrico.');
+const extF = gl.getExtension('EXT_color_buffer_float');
+
+// ---------------------------------------------------------------- shaders
+const VS = `#version 300 es
+out vec2 vUv;
+void main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); vUv = p; gl_Position = vec4(p*2.0-1.0, 0.0, 1.0); }`;
+
+const NOISE = `
+float hash13(vec3 p3){ p3 = fract(p3*0.1031); p3 += dot(p3, p3.zyx+31.32); return fract((p3.x+p3.y)*p3.z); }
+float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*0.1031); p3 += dot(p3, p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+vec3 hash33(vec3 p3){ p3 = fract(p3*vec3(0.1031,0.1030,0.0973)); p3 += dot(p3, p3.yxz+33.33); return fract((p3.xxy+p3.yxx)*p3.zyx); }
+float vnoise(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f*f*(3.0-2.0*f);
+  return mix(mix(mix(hash13(i),hash13(i+vec3(1,0,0)),f.x), mix(hash13(i+vec3(0,1,0)),hash13(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash13(i+vec3(0,0,1)),hash13(i+vec3(1,0,1)),f.x), mix(hash13(i+vec3(0,1,1)),hash13(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fbm(vec3 p){ float a=0.5, s=0.0; for(int i=0;i<5;i++){ s += a*vnoise(p); p = p*2.03 + vec3(1.7,9.2,3.1); a *= 0.5; } return s/0.96875; }
+`;
+
+// Bakes the inner cell mass (granular cortex + cells) into a 3D texture
+const BAKE_FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform float uZ;
+const float B = 0.9;
+${NOISE}
+vec2 voronoi(vec3 x, out float cid){
+  vec3 p = floor(x), f = fract(x); float d1 = 8.0, d2 = 8.0; vec3 id1 = vec3(0.0);
+  for(int k=-1;k<=1;k++) for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){
+    vec3 b = vec3(float(i),float(j),float(k));
+    vec3 r = b + 0.1 + hash33(p+b)*0.8 - f; float d = dot(r,r);
+    if(d<d1){ d2=d1; d1=d; id1=p+b; } else if(d<d2){ d2=d; }
+  }
+  cid = hash13(id1*1.37+3.1);
+  return vec2(sqrt(d1), sqrt(d2));
+}
+void main(){
+  vec3 p = vec3(mix(-B,B,vUv.x), mix(-B,B,vUv.y), uZ);
+  float s = length(p); vec3 n = p/max(s,1e-4);
+  float Rb = 0.835 + 0.024*(fbm(n*2.5+4.0)-0.5) + 0.008*(vnoise(n*18.0)-0.5);
+  float depth = Rb - s;
+  if(depth < -0.012){ o = vec4(0.0); return; }
+  float inside = smoothstep(-0.006, 0.006, depth);
+  // pigmented granular cortex, thicker toward the top like the micrograph
+  float th = 0.10 + 0.07*fbm(n*3.0+1.3) + 0.04*smoothstep(-0.2,0.9,n.y);
+  float cortex = smoothstep(th+0.035, th-0.03, depth);
+  float g1 = fbm(p*30.0);
+  float g2 = vnoise(p*80.0);
+  float gran = smoothstep(0.40, 0.75, g1*0.7 + g2*0.45);
+  // interior cells
+  vec3 q = p*6.0 + 0.45*vec3(fbm(p*3.0+1.0), fbm(p*3.0+7.0), fbm(p*3.0+13.0));
+  float cid; vec2 v = voronoi(q, cid);
+  float border = 1.0 - smoothstep(0.015, 0.075, v.y - v.x);
+  float core = smoothstep(0.55, 0.05, v.x);
+  float spots = smoothstep(0.80, 0.92, vnoise(p*24.0 + cid*10.0));
+  float interior = 0.02 + 1.5*border + 1.6*spots + 0.06*(1.0-core);
+  float cort = 1.6 + 4.5*gran;
+  float dens = inside * mix(interior, cort, cortex);
+  o = vec4(clamp(dens/6.5, 0.0, 1.0), cortex, border*(1.0-cortex), cid);
+}`;
+
+const RENDER_FS = `#version 300 es
+precision highp float;
+precision highp sampler3D;
+in vec2 vUv; out vec4 o;
+uniform sampler3D uVol;
+uniform sampler2D uPrev;
+uniform vec2 uRes;
+uniform vec3 uCamPos, uCamF, uCamR, uCamU;
+uniform float uFl, uFrame, uBlend, uCut, uDensity, uAperture, uFocus;
+uniform int uMode;
+uniform vec3 uKeyDir, uKeyCol, uAmb;
+uniform float uScatter, uG, uSpec;
+uniform vec4 uDebris[48];
+uniform int uNumDebris;
+const float B = 0.9;
+const float RB = 1.115;
+const float MR[3] = float[3](0.952, 0.986, 1.042);
+const float MW[3] = float[3](0.004, 0.003, 0.007);
+${NOISE}
+
+vec2 sph(vec3 ro, vec3 rd, float r){ float b = dot(ro,rd); float c = dot(ro,ro)-r*r; float h = b*b-c; if(h<0.0) return vec2(-1.0); h = sqrt(h); return vec2(-b-h, -b+h); }
+bool clipped(vec3 p){ return p.z > uCut; }
+
+vec3 background(vec3 rd){
+  if(uMode==0){ return vec3(0.86,0.74,0.53); }
+  float h = smoothstep(-0.6, 0.9, rd.y);
+  return mix(vec3(0.010,0.011,0.015), vec3(0.045,0.052,0.066), h);
+}
+vec3 env(vec3 d){
+  if(uMode==0) return vec3(0.86,0.74,0.53)*1.1;
+  float k = pow(max(dot(d,uKeyDir),0.0), 40.0);
+  return background(d) + uKeyCol*k*0.9 + vec3(0.25,0.28,0.34)*pow(max(d.y,0.0),3.0)*0.4;
+}
+float hg(float g, float c){ float g2 = g*g; return (1.0-g2)/pow(1.0+g2-2.0*g*c, 1.5); }
+
+float shadowT(vec3 p){
+  float od = 0.0; vec3 q = p;
+  for(int i=0;i<7;i++){
+    q += uKeyDir*0.05;
+    if(dot(q,q) > 0.76) break;
+    if(!clipped(q)) od += texture(uVol, q/(2.0*B)+0.5).r;
+  }
+  return exp(-od*6.5*uDensity*0.05*0.8);
+}
+
+// returns total density; sig = extinction, alb = albedo
+float medium(vec3 p, out vec3 sig, out vec3 alb){
+  sig = vec3(0.0); alb = vec3(0.0); float dsum = 0.0;
+  if(clipped(p)) return 0.0;
+  float s = length(p);
+  if(s < 0.865){
+    vec4 v = texture(uVol, p/(2.0*B)+0.5);
+    float d = v.r*6.5*uDensity;
+    if(d > 0.0005){
+      vec3 ext = mix(mix(vec3(0.11,0.15,0.30), vec3(0.60,0.80,0.62), v.b), vec3(0.30,0.62,1.45), v.g);
+      vec3 al  = mix(mix(vec3(0.88,0.80,0.60), vec3(0.50,0.34,0.36), v.b), vec3(0.48,0.27,0.07), v.g);
+      al *= 0.9 + 0.2*v.a;
+      sig += d*ext; alb += d*al; dsum += d;
+    }
+  }
+  if(s > 0.952 && s < 1.042){ float z = 0.22; sig += z*vec3(0.45,0.42,0.52); alb += z*vec3(0.30,0.32,0.30); dsum += z; }
+  else if(s > 0.84 && s <= 0.952){ float z = 0.015; sig += z*vec3(0.4,0.45,0.6); alb += z*vec3(0.92); dsum += z; }
+  if(s > 0.99){
+    float dd = 0.0;
+    for(int i=0;i<48;i++){
+      if(i >= uNumDebris) break;
+      vec4 db = uDebris[i]; float l = length(p-db.xyz);
+      if(l < db.w*1.7){ dd += smoothstep(db.w, db.w*0.25, l + (vnoise(p*140.0+float(i)*7.0)-0.5)*db.w*1.1); }
+    }
+    if(dd > 0.0){ dd = min(dd,1.0)*70.0; sig += dd*vec3(0.85,1.25,1.9); alb += dd*vec3(0.30,0.19,0.09); dsum += dd; }
+  }
+  alb /= max(dsum, 1e-5);
+  return dsum;
+}
+
+void membrane(vec3 ro, vec3 rd, float t, int m, inout vec3 col, inout vec3 T){
+  vec3 p = ro + rd*t;
+  if(clipped(p)) return;
+  vec3 n = normalize(p);
+  float c = abs(dot(rd,n));
+  float len = MW[m]/max(c, 0.035);
+  vec3 Tm = exp(-len*vec3(2.1,1.95,2.4));
+  float F = 0.02 + 0.98*pow(1.0-c, 5.0);
+  vec3 nn = dot(rd,n) < 0.0 ? n : -n;
+  vec3 spec = F*env(reflect(rd, nn))*uSpec;
+  col += T*(spec + (1.0-Tm)*vec3(0.80,0.84,0.80)*(uAmb + uKeyCol*0.15)*uScatter);
+  T *= Tm*(1.0-F*0.6);
+}
+
+void main(){
+  vec2 fc = gl_FragCoord.xy;
+  float jx = fract(hash12(fc) + uFrame*0.6180339);
+  float jy = fract(hash12(fc+19.19) + uFrame*0.7548776);
+  vec2 uv = (fc + vec2(jx,jy) - 0.5*uRes)/uRes.y;
+  vec3 rd = normalize(uCamF*uFl + uCamR*uv.x*2.0 + uCamU*uv.y*2.0);
+  vec3 ro = uCamPos;
+  if(uAperture > 0.0){
+    float a = fract(hash12(fc+3.7) + uFrame*0.5698403)*6.2831853;
+    float r = sqrt(fract(hash12(fc+11.3) + uFrame*0.4142136))*uAperture;
+    vec3 fp = uCamPos + rd*(uFocus/dot(rd,uCamF));
+    ro = uCamPos + (uCamR*cos(a) + uCamU*sin(a))*r;
+    rd = normalize(fp - ro);
+  }
+
+  vec3 col = vec3(0.0); vec3 T = vec3(1.0);
+  vec2 tb = sph(ro, rd, RB);
+  if(tb.y > 0.0){
+    float t0 = max(tb.x, 0.0), t1 = tb.y;
+    float ht[6]; int hm[6]; int nh = 0;
+    for(int m=0;m<3;m++){
+      vec2 h = sph(ro, rd, MR[m]);
+      if(h.y > 0.0){
+        if(h.x > t0){ ht[nh] = h.x; hm[nh] = m; nh++; }
+        ht[nh] = h.y; hm[nh] = m; nh++;
+      }
+    }
+    for(int i=1;i<6;i++){
+      if(i >= nh) break;
+      float kt = ht[i]; int km = hm[i]; int j = i-1;
+      while(j >= 0 && ht[j] > kt){ ht[j+1] = ht[j]; hm[j+1] = hm[j]; j--; }
+      ht[j+1] = kt; hm[j+1] = km;
+    }
+    float ph = mix(1.0, hg(uG, dot(rd, uKeyDir)), 0.75);
+    float dt = 0.0105;
+    float t = t0 + dt*fract(hash12(fc+7.7) + uFrame*0.5698403);
+    int hi = 0;
+    for(int i=0;i<260;i++){
+      if(t > t1) break;
+      while(hi < nh && ht[hi] < t){ membrane(ro, rd, ht[hi], hm[hi], col, T); hi++; }
+      vec3 p = ro + rd*t;
+      vec3 sig, alb;
+      float d = medium(p, sig, alb);
+      if(d > 0.0003){
+        float sh = dot(p,p) < 0.76 ? shadowT(p) : 1.0;
+        vec3 Lin = uKeyCol*sh*ph + uAmb;
+        vec3 S = sig*alb*uScatter*Lin;
+        vec3 Tr = exp(-sig*dt);
+        col += T*S*(1.0-Tr)/max(sig, vec3(1e-5));
+        T *= Tr;
+        if(max(T.r, max(T.g, T.b)) < 0.003) break;
+      }
+      t += dt;
+    }
+    while(hi < nh){ if(ht[hi] < t1) membrane(ro, rd, ht[hi], hm[hi], col, T); hi++; }
+  }
+  col += T*background(rd);
+  vec3 prev = texelFetch(uPrev, ivec2(fc), 0).rgb;
+  o = vec4(mix(prev, col, uBlend), 1.0);
+}`;
+
+const DISPLAY_FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform sampler2D uImg; uniform vec2 uUvScale; uniform float uExposure, uTime, uVig;
+float h(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*0.1031); p3 += dot(p3, p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
+void main(){
+  vec3 c = texture(uImg, vUv*uUvScale).rgb*uExposure;
+  c = aces(c);
+  c = pow(c, vec3(1.0/2.2));
+  float v = smoothstep(1.25, 0.35, length(vUv-0.5)*1.5);
+  c *= mix(1.0, v, uVig);
+  c += (h(gl_FragCoord.xy + uTime*61.0)-0.5)*0.012;
+  o = vec4(c, 1.0);
+}`;
+
+function compile(type, src){
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) fail('Error de shader:\n' + gl.getShaderInfoLog(s));
+  return s;
+}
+function program(fs){
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if(!gl.getProgramParameter(p, gl.LINK_STATUS)) fail('Error de enlace:\n' + gl.getProgramInfoLog(p));
+  const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<n;i++){ const info = gl.getActiveUniform(p, i); const name = info.name.replace(/\[0\]$/, ''); u[name] = gl.getUniformLocation(p, info.name); }
+  return { p, u };
+}
+const bakeP = program(BAKE_FS), renderP = program(RENDER_FS), dispP = program(DISPLAY_FS);
+const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+
+// ---------------------------------------------------------------- 3D volume
+const N = 192;
+const vol = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_3D, vol);
+gl.texStorage3D(gl.TEXTURE_3D, 1, gl.RGBA8, N, N, N);
+gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+for(const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, w, gl.CLAMP_TO_EDGE);
+const bakeFb = gl.createFramebuffer();
+let bakedZ = 0;
+function bakeStep(){
+  gl.useProgram(bakeP.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, bakeFb);
+  gl.viewport(0, 0, N, N);
+  const end = Math.min(N, bakedZ + 8);
+  for(; bakedZ < end; bakedZ++){
+    gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, vol, 0, bakedZ);
+    gl.uniform1f(bakeP.u.uZ, -0.9 + (bakedZ+0.5)/N*1.8);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  document.getElementById('bar').style.width = (bakedZ/N*100).toFixed(0) + '%';
+  if(bakedZ >= N){ document.getElementById('loading').style.display = 'none'; return true; }
+  return false;
+}
+
+// ---------------------------------------------------------------- debris on the shell
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(7);
+const debris = new Float32Array(48*4); let nd = 0;
+function randDir(){ const u = R()*2-1, a = R()*Math.PI*2, s = Math.sqrt(1-u*u); return [s*Math.cos(a), u, s*Math.sin(a)]; }
+while(nd < 46){
+  const d = randDir(); const r = 1.035 + R()*0.03; const rad = 0.008 + Math.pow(R(),2.2)*0.03;
+  const parts = R() < 0.35 ? 3 : 1;
+  for(let k=0;k<parts && nd<48;k++){
+    const j = k===0 ? [0,0,0] : [(R()-.5)*rad*2.2, (R()-.5)*rad*2.2, (R()-.5)*rad*2.2];
+    const rr = k===0 ? rad : rad*(0.5+R()*0.4);
+    let x = d[0]*r + j[0], y = d[1]*r + j[1], z = d[2]*r + j[2];
+    const L = Math.hypot(x,y,z), lim = 1.105 - rr; if(L > lim){ x *= lim/L; y *= lim/L; z *= lim/L; }
+    debris.set([x,y,z,rr], nd*4); nd++;
+  }
+}
+
+// ---------------------------------------------------------------- accumulation targets
+let W = 0, H = 0, targets = [], cur = 0;
+function makeTarget(w, h){
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  if(extF) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  return { t, f };
+}
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const w = Math.max(2, Math.round(canvas.clientWidth*dpr)), h = Math.max(2, Math.round(canvas.clientHeight*dpr));
+  if(w === W && h === H) return;
+  W = w; H = h; canvas.width = W; canvas.height = H;
+  for(const tg of targets){ gl.deleteTexture(tg.t); gl.deleteFramebuffer(tg.f); }
+  targets = [makeTarget(W,H), makeTarget(W,H)];
+  touch();
+}
+new ResizeObserver(resize).observe(canvas);
+
+// ---------------------------------------------------------------- state & camera
+const DEF = { theta: 0.5, phi: 0.22, dist: 5.0 };
+const st = { ...DEF, mode: 0, cut: 1.15, den: 1.4, light: 45, dof: 0, rot: false };
+let frame = 0, lastInteract = 0, wasMoving = false;
+function touch(){ lastInteract = performance.now(); frame = 0; }
+const FOV = 30*Math.PI/180, FL = 1/Math.tan(FOV/2);
+function norm(v){ const l = Math.hypot(v[0],v[1],v[2]); return [v[0]/l, v[1]/l, v[2]/l]; }
+function cross(a,b){ return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+function camera(){
+  const cp = Math.cos(st.phi);
+  const pos = [st.dist*cp*Math.sin(st.theta), st.dist*Math.sin(st.phi), st.dist*cp*Math.cos(st.theta)];
+  const F = norm([-pos[0], -pos[1], -pos[2]]);
+  const Rr = norm(cross(F, [0,1,0])); const U = cross(Rr, F);
+  return { pos, F, R: Rr, U };
+}
+
+// ---------------------------------------------------------------- input
+const pointers = new Map(); let pinch0 = 0, dist0 = 0;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if(pointers.size === 2){ const [a,b] = [...pointers.values()]; pinch0 = Math.hypot(a[0]-b[0], a[1]-b[1]); dist0 = st.dist; } });
+canvas.addEventListener('pointermove', e => {
+  if(!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  if(pointers.size === 1){
+    st.theta -= (e.clientX-prev[0])*0.006; st.phi = Math.max(-1.5, Math.min(1.5, st.phi + (e.clientY-prev[1])*0.006));
+  } else if(pointers.size === 2){
+    const [a,b] = [...pointers.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+    st.dist = Math.max(0.25, Math.min(9, dist0*pinch0/Math.max(d,1)));
+  }
+  touch();
+});
+const up = e => { pointers.delete(e.pointerId); };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); st.dist = Math.max(0.25, Math.min(9, st.dist*Math.exp(e.deltaY*0.0012))); touch(); }, { passive:false });
+canvas.addEventListener('dblclick', () => { Object.assign(st, DEF); touch(); });
+
+// ---------------------------------------------------------------- UI
+const $ = id => document.getElementById(id);
+function setMode(m){
+  st.mode = m;
+  const on = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+  $('mBright').className = 'px-3 py-1.5 ' + (m===0 ? on : '');
+  $('mStudio').className = 'px-3 py-1.5 ' + (m===1 ? on : '');
+  $('sLight').disabled = m===0; $('sLight').parentElement.style.opacity = m===0 ? 0.45 : 1;
+  touch();
+}
+$('mBright').onclick = () => setMode(0);
+$('mStudio').onclick = () => setMode(1);
+$('bRot').onclick = () => { st.rot = !st.rot; $('bRot').textContent = 'Auto‑rotación: ' + (st.rot ? 'sí' : 'no'); touch(); };
+$('bReset').onclick = () => { Object.assign(st, DEF); touch(); };
+$('bMore').onclick = () => $('sliders').classList.toggle('hidden');
+$('bShot').onclick = () => { const a = document.createElement('a'); a.download = 'render_3d.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+function bind(id, key, fmt){ const el = $(id), out = $('v'+id.slice(1)); const f = () => { st[key] = parseFloat(el.value); out.textContent = fmt(st[key]); touch(); }; el.oninput = f; f(); }
+bind('sCut', 'cut', v => v >= 1.12 ? 'sin corte' : v.toFixed(2));
+bind('sDen', 'den', v => v.toFixed(2) + '×');
+bind('sLight', 'light', v => v + '°');
+bind('sDof', 'dof', v => v === 0 ? 'nítido' : v.toFixed(3));
+setMode(0);
+
+// ---------------------------------------------------------------- render loop
+const MAXS = 128;
+let baked = false;
+function loop(now){
+  requestAnimationFrame(loop);
+  if(!baked){ baked = bakeStep(); if(!baked) return; touch(); }
+  if(!W) return;
+  if(st.rot){ st.theta += 0.0035; lastInteract = now; frame = 0; }
+  const moving = now - lastInteract < 160;
+  if(wasMoving && !moving) frame = 0;
+  wasMoving = moving;
+  if(frame >= MAXS){ return; }
+
+  const scale = moving ? 0.5 : 1.0;
+  const rw = Math.max(2, Math.round(W*scale)), rh = Math.max(2, Math.round(H*scale));
+  const cam = camera();
+  const el = 35*Math.PI/180, az = st.light*Math.PI/180;
+  let K;
+  if(st.mode === 0) K = cam.F;
+  else K = norm([0,1,2].map(i => Math.cos(el)*(Math.sin(az)*cam.R[i] - Math.cos(az)*cam.F[i]) + Math.sin(el)*cam.U[i]));
+
+  const read = targets[cur], write = targets[1-cur];
+  gl.useProgram(renderP.p);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, write.f);
+  gl.viewport(0, 0, rw, rh);
+  const u = renderP.u;
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, read.t); gl.uniform1i(u.uPrev, 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, vol); gl.uniform1i(u.uVol, 1);
+  gl.uniform2f(u.uRes, rw, rh);
+  gl.uniform3fv(u.uCamPos, cam.pos); gl.uniform3fv(u.uCamF, cam.F); gl.uniform3fv(u.uCamR, cam.R); gl.uniform3fv(u.uCamU, cam.U);
+  gl.uniform1f(u.uFl, FL); gl.uniform1f(u.uFrame, frame); gl.uniform1f(u.uBlend, 1/(frame+1));
+  gl.uniform1f(u.uCut, st.cut >= 1.12 ? 10.0 : st.cut); gl.uniform1f(u.uDensity, st.den);
+  gl.uniform1f(u.uAperture, moving ? 0 : st.dof); gl.uniform1f(u.uFocus, st.dist);
+  gl.uniform1i(u.uMode, st.mode);
+  gl.uniform3fv(u.uKeyDir, K);
+  if(st.mode === 0){
+    gl.uniform3f(u.uKeyCol, 0.80, 0.72, 0.58); gl.uniform3f(u.uAmb, 0.20, 0.17, 0.12);
+    gl.uniform1f(u.uScatter, 0.07); gl.uniform1f(u.uG, 0.45); gl.uniform1f(u.uSpec, 0.25);
+  } else {
+    gl.uniform3f(u.uKeyCol, 1.9, 1.75, 1.55); gl.uniform3f(u.uAmb, 0.03, 0.035, 0.05);
+    gl.uniform1f(u.uScatter, 0.8); gl.uniform1f(u.uG, 0.3); gl.uniform1f(u.uSpec, 1.0);
+  }
+  gl.uniform4fv(u.uDebris, debris); gl.uniform1i(u.uNumDebris, nd);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  cur = 1-cur;
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, W, H);
+  gl.useProgram(dispP.p);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, write.t); gl.uniform1i(dispP.u.uImg, 0);
+  gl.uniform2f(dispP.u.uUvScale, rw/W, rh/H);
+  gl.uniform1f(dispP.u.uExposure, st.mode===0 ? 1.15 : 1.0);
+  gl.uniform1f(dispP.u.uVig, st.mode===0 ? 0.3 : 0.5);
+  gl.uniform1f(dispP.u.uTime, frame);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  frame++;
+  $('status').textContent = moving ? 'Vista previa' : (frame >= MAXS ? 'Render completo ✓' : `Refinando ${frame}/${MAXS}`);
+}
+resize();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
